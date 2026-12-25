@@ -4,7 +4,13 @@
 
 ## TL;DR
 
-In a controlled test of X’s published code, **raising a reply’s predicted engagement dropped its author from 1st to 101st.** We proved in Lean that our revised scoring rule protects the author’s best score without reducing the number of authors at any cutoff. Later filters can undo the gain.
+We used X’s published code to score 102 candidate tweets for one reader’s For You feed. **Rank is a tweet’s position when we sort those candidates from highest to lowest score.** Later filters can change what the reader actually sees.
+
+In our test, your original tweet ranked first and a reply you wrote ranked last. We slightly increased the predicted chance that the reader would respond to your reply. That shifted X’s repeat-author penalty from your reply to your original tweet.
+
+**Your reply rose to 101st. Your original tweet fell to 102nd.** All 100 other tweets now outranked both of yours.
+
+We proved in Lean that our revised scoring rule protects your best score without reducing the number of distinct authors at any cutoff. Both guarantees apply before filtering.
 
 We tried to stay as close as possible to X’s stated goals of showing [recent, relevant posts](https://help.x.com/en/resources/recommender-systems/for-you-home-timeline-recommendations) and [avoiding too many consecutive posts by one author](https://committees.parliament.uk/publications/52491/documents/291727/default/#page=19). Our [review of X’s statements, code and experiments](Relative-Drop/X-Ranking-Evidence.md) found no public rule for how X weighs those goals.
 
