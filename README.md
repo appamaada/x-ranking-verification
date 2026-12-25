@@ -4,13 +4,11 @@
 
 ## TL;DR
 
-We used X’s published code to score 102 candidate tweets for one reader’s For You feed. **Rank is a tweet’s position when we sort those candidates from highest to lowest score.** Later filters can change what the reader actually sees.
+In our model of X’s published For You scoring rule, **raising the starting score of one reply can lower your highest final score across all your tweets by [up to 25%](Reply-Paradox/ReplyParadox/Bound.lean#L43-L75).**
 
-In our test, your original tweet ranked first and a reply you wrote ranked last. We slightly increased the predicted chance that the reader would respond to your reply. That shifted X’s repeat-author penalty from your reply to your original tweet.
+We proved in Lean that **we can prevent this loss without reducing author diversity**. Under our rule, with the tweets and weights fixed, increasing any of your starting scores can never lower your best final score. At every cutoff, our ranking contains at least as many distinct authors as X’s ranking of the same tweets.
 
-**Your reply rose to 101st. Your original tweet fell to 102nd.** All 100 other tweets now outranked both of yours.
-
-We proved in Lean that our revised scoring rule protects your best score without reducing the number of distinct authors at any cutoff. Both guarantees apply before filtering.
+These guarantees hold at the scoring stage. Later filters can undo them.
 
 We tried to stay as close as possible to X’s stated goals of showing [recent, relevant posts](https://help.x.com/en/resources/recommender-systems/for-you-home-timeline-recommendations) and [avoiding too many consecutive posts by one author](https://committees.parliament.uk/publications/52491/documents/291727/default/#page=19). Our [review of X’s statements, code and experiments](Relative-Drop/X-Ranking-Evidence.md) found no public rule for how X weighs those goals.
 
@@ -24,7 +22,7 @@ In the [scorer we tested](https://github.com/xai-org/x-algorithm/blob/0045f53148
 | Your reply | 7.9 → 8.1 | 3.703125 | 6.075 | 3.796875 |
 | Each of 100 other authors’ tweets | 7 | 7 | **7** | 7 |
 
-Your reply takes the exemption from your original, then loses a quarter of its own points. All 100 rivals pass you. In the [Rust test](First-Slot/verification.txt#L81-L86), the smallest representable increase in the predicted chance of someone replying to your reply caused the same drop.
+Your reply takes the exemption from your original, then loses a quarter of its own points. All 100 rivals pass you. As a [cross-check in Rust](First-Slot/verification.txt#L81-L86), we reproduced the same reversal with the smallest representable increase in the predicted chance of someone responding to your reply.
 
 Our first fix ranked all your tweets by what they’d score on their own. [That could push another author out of the top two](Reply-Paradox/README.md#what-diversity-means-here). [Our revised rule](First-Slot/README.md) keeps both penalties. It swaps the repetition penalties of just two tweets, and only if your strongest tweet on its own outscores the one currently exempt.
 
