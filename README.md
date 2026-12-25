@@ -4,8 +4,7 @@
 
 ## TL;DR
 
-- In a controlled test of X’s published code, **raising a reply’s predicted engagement dropped its author from 1st to 101st.** We proved in Lean that our revised scoring rule protects the author’s best score without reducing the number of authors at any cutoff. Later filters can undo the gain.
-- **We moved five tweets in an offline copy of Sacha’s 105-tweet For You feed.** Every stretch of 12 then had 12 different authors. We proved 12 was optimal under a ten-place limit per tweet, with each author’s first position and tweet order fixed.
+In a controlled test of X’s published code, **raising a reply’s predicted engagement dropped its author from 1st to 101st.** We proved in Lean that our revised scoring rule protects the author’s best score without reducing the number of authors at any cutoff. Later filters can undo the gain.
 
 We tried to stay as close as possible to X’s stated goals of showing [recent, relevant posts](https://help.x.com/en/resources/recommender-systems/for-you-home-timeline-recommendations) and [avoiding too many consecutive posts by one author](https://committees.parliament.uk/publications/52491/documents/291727/default/#page=19). Our [review of X’s statements, code and experiments](Relative-Drop/X-Ranking-Evidence.md) found no public rule for how X weighs those goals.
 
@@ -44,7 +43,7 @@ We compared alternative selections on [six criteria](Six-Measures/README.md) of 
 
 ## What we could test on a real feed
 
-We couldn’t see X’s scores or rejected tweets. We kept every tweet X selected and changed only the order.
+We tested an offline copy of Sacha’s 105-tweet For You feed. We couldn’t see X’s scores or rejected tweets, so we kept every tweet X selected and changed only the order.
 
 In [246 of 1,338 historical snapshots](Feed-Pilot/README.md) from 2023, a single swap reduced adjacent repeats among the first 35 tweets. Sacha’s feed had **zero** adjacent repeats. Yet positions 34–36 read **A, B, A**.
 
@@ -59,7 +58,7 @@ Testing **every** window was our choice. We fixed each author’s first position
 | **10–42** | **656** | **11** |
 | 43 or more | 920 | 19 |
 
-At ten places, [we eliminated repeats in every stretch of 12](Rolling-Windows/Spacing.lean). Every allowed ordering still has a repeat in some stretch of 13. Improving a 657th window requires [a move of at least 43 places](Rolling-Windows/README.md).
+By moving five tweets at most ten places each, [we eliminated repeats in every stretch of 12](Rolling-Windows/Spacing.lean). Every ordering allowed at that limit still has a repeat in some stretch of 13. Improving a 657th window requires [a move of at least 43 places](Rolling-Windows/README.md).
 
 With 100 authors, only five tweets could move. Lean [proved the search complete](Rolling-Windows/Reduction.lean). At each limit, [one ordering matched or beat every alternative](Rolling-Windows/Main.lean#L16) on all three measures in every window. [A six-tweet counterexample](Rolling-Windows/Counterexample.lean) shows why other feeds can require trade-offs.
 
