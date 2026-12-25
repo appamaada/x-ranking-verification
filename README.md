@@ -12,7 +12,7 @@ X lets only your top tweet keep its full score and marks down the rest. When a r
 
 **In X’s published scorer, raising a reply’s or repost’s starting score can cut the highest final score among all your tweets by 25% for a reader who follows you.** That’s [the exact worst case](#why-exactly-25) in our model of the main For You scoring step.
 
-**We proved a way to prevent the drop.** In that model, our rule protects your best score while keeping at least as many different authors at every cutoff. We [proposed it to X](https://github.com/xai-org/x-algorithm/pull/310) on 25 December 2026.
+**The fix.** We’ve proved in Lean, for [an exact model](#what-formal-verification-established) of X’s scoring step, that X can show at least as many different authors as it does now and still guarantee that raising one tweet’s starting score never lowers the highest final score among all your tweets. We [proposed it to X](https://github.com/xai-org/x-algorithm/pull/310) on 25 December 2026.
 
 **The first Rust version broke two guarantees through rounding.** It could lose one author in the top 50 or slightly lower the total score. We fixed both failures and [used Lean to verify the two Rust functions that update the scores](Pull-Request/README.md). The ranking guarantees depend on how the surrounding code supplies those scores. Later filters can still change what a reader sees.
 
