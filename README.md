@@ -1,12 +1,12 @@
 # The reply paradox
 
-You publish a tweet. Then you write a reply. The model’s prediction that a reader will respond to your reply goes from `0.07999999999999999` to `0.08`. Those are neighboring numbers in the scorer’s floating-point format.
+## TL;DR
 
-**Your best tweet falls from first place to 101st.** Nobody else’s score changes.
+*“We” means [Sacha (@appamaada)](https://github.com/appamaada) and Codex, OpenAI’s coding agent.*
 
-We reproduced that reversal in a published version of X’s Rust scorer with synthetic predictions. We set out to fix it. Each time we proved something about a ranking rule, we tried to find the smallest example where the reader would still see a worse feed.
-
-Eventually we tried the opposite experiment. We took **105 consecutive posts from one real For You feed**, kept every tweet, and asked how much more variety a reader could get if no tweet moved more than ten places. There were 5,565 possible stretches of the feed. We could show more authors in **656** of them without making any stretch worse on three measures of author diversity. Lean proved that 657 was impossible under our rules.
+- **A better reply can cost you 100 places.** In a synthetic test of X’s published Rust scorer, the smallest possible increase in the predicted chance of someone responding to your reply dropped your best rank from **1st to 101st**.
+- **We proved a fix in Lean.** It prevents that reversal at the scoring stage without reducing the number of distinct authors at any cutoff. We also showed how X’s conversation filter can undo those guarantees.
+- **We proved the optimal way to space out repeat authors on a real feed.** We took 105 consecutive posts from Sacha’s For You feed and moved five tweets by at most ten places each. **656 of 5,565** contiguous stretches gained distinct authors. No stretch got worse on any of our three diversity measures. Under the same rules, **657 was impossible**.
 
 [Start with the three tweets](Reply-Paradox/README.md) · [Inspect the final proof](Rolling-Windows/Main.lean) · [Reproduce the results](#reproduce-the-results)
 
@@ -14,7 +14,11 @@ Eventually we tried the opposite experiment. We took **105 consecutive posts fro
 
 This started with [Asher Feldman’s post](https://x.com/asherdfeldman/status/2132595164946510249) and [his formalization of X’s scoring code](https://asherfeldman.com/blog/x-algorithm/). Feldman used Aeneas to translate an adapted Rust scorer into Lean and proved that its batch computation agrees with a mathematical specification under explicit assumptions. We wanted to know what that specification implied for someone posting on X.
 
-Consider three tweets. The reader follows both authors. In the [scoring configuration we studied](https://github.com/xai-org/x-algorithm/blob/0045f531483f4797cfba9f326aa1faec5931761d/xai-value-model/scoring.rs#L440-L492), two rules interact.
+You publish a tweet. Then you write a reply. The model’s prediction that a reader will respond to your reply goes from `0.07999999999999999` to `0.08`. Those are neighboring numbers in the scorer’s floating-point format.
+
+**Your best tweet falls from first place to 101st.** Nobody else’s score changes.
+
+To see why, consider three tweets with simpler numbers. The reader follows both authors. In the [scoring configuration we studied](https://github.com/xai-org/x-algorithm/blob/0045f531483f4797cfba9f326aa1faec5931761d/xai-value-model/scoring.rs#L440-L492), two rules interact.
 
 - To limit repetition, the second tweet from one author keeps 62.5% of its score.
 - A reply keeps 75% of its score.
