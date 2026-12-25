@@ -5,6 +5,7 @@ Three tweets. Final scores for your reply or repost, your original and Ada's ori
   Repost at 8. X [6.0, 5.0, 7.0], switch on [3.75, 8.0, 7.0]
   Reply at 8 in a topic feed. X [4.0, 5.0, 7.0], switch on [2.5, 8.0, 7.0]
 Five tweets. X ranks CACBC, switch on CABCC.
+Your original, your reply and Ada's original. X [10.0, 4.21875, 5.0], reply and repost cut off [10.0, 5.625, 5.0], switch on [10.0, 4.21875, 5.0]
 Switch off, any settings, NaN and infinity included. 2000000 feeds, 12992757 posts.
   0 feeds differ from X's scorer in any bit.
 Switch on, any settings, finite scores. 2000000 feeds, 277697 changed.

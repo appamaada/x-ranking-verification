@@ -317,6 +317,19 @@ fn main() {
         order(finals(published(&defaults(false), &five))),
         order(finals(changed(&defaults(true), &five)))
     );
+    let kept = [
+        post(0, 10.0, false, false),
+        post(0, 9.0, true, false),
+        post(1, 5.0, false, false),
+    ];
+    let mut no_cut = defaults(false);
+    no_cut.cut_replies_and_reposts = false;
+    println!(
+        "Your original, your reply and Ada's original. X {:?}, reply and repost cut off {:?}, switch on {:?}",
+        finals(published(&defaults(false), &kept)),
+        finals(published(&no_cut, &kept)),
+        finals(changed(&defaults(true), &kept))
+    );
 
     let (mut r, mut posts, mut different) = (Random(0x9E3779B97F4A7C15), 0, 0u64);
     for _ in 0..FEEDS {
