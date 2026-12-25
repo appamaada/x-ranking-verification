@@ -4,13 +4,13 @@
 
 ## TL;DR
 
-**We’ve proved in Lean that X can preserve author diversity and still guarantee that improving a reply never lowers your best tweet score.**
+**We’ve proved in Lean that X can preserve author diversity (a [stated objective](https://committees.parliament.uk/publications/52491/documents/291727/default/#page=19)) and still guarantee that improving a reply never lowers your best tweet score.**
 
-We take X’s main objective to be maximizing what it calls [“unregretted user minutes”](https://transparency.x.com/assets/dsa/dsa-sra/dsa-sra-2023/TIUC-DSA-SRA-Report-2023.pdf#page=65), the time you’re glad you spent on X. For You aims to show [recent, relevant tweets](https://help.x.com/en/resources/recommender-systems/for-you-home-timeline-recommendations), [balance familiar accounts with new discoveries](https://committees.parliament.uk/publications/52491/documents/291727/default/#page=19) and give readers enough context to understand replies.
+We take X’s main objective to be maximizing what it calls [“unregretted user minutes”](https://transparency.x.com/assets/dsa/dsa-sra/dsa-sra-2023/TIUC-DSA-SRA-Report-2023.pdf#page=65), the time you’re glad you spent on X. For You aims to show [recent, relevant tweets](https://help.x.com/en/resources/recommender-systems/for-you-home-timeline-recommendations), balance familiar accounts with new discoveries and give readers enough context to understand replies.
 
 X also penalizes repeated appearances by the same author to keep the feed varied. But the way it applies this penalty means that **raising the starting score of one reply can cut your best final score across all your tweets by as much as 25%.**
 
-We proved that 25% is the exact worst-case loss. We then devised a change that eliminates it while protecting one of X’s apparent subgoals, **author diversity**. X [counts distinct authors](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/home-mixer/side_effects/response_diversity_stats_side_effect.rs#L204-L305) near the top of the feed. Our rule guarantees at least as many distinct authors as X’s at **every** cutoff.
+We proved that 25% is the exact worst-case loss. We then devised a change that eliminates it. X already [counts distinct authors](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/home-mixer/side_effects/response_diversity_stats_side_effect.rs#L204-L305) near the top of the feed. We proved that our rule includes at least as many distinct authors as X’s at **every** cutoff.
 
 Both results hold for every input covered by [our model of X’s published Rust scorer](#what-formal-verification-established). Later filters can undo the guarantees.
 
@@ -57,7 +57,11 @@ Lean checked each step of our proofs. As a cross-check, [Rust and Lean agreed bi
 
 We [reviewed X’s public statements, code and experiments](Relative-Drop/X-Ranking-Evidence.md) to follow its objectives as closely as possible. We found no public formula for how X weighs them.
 
-Consider X’s [goal of limiting consecutive tweets by one author](https://committees.parliament.uk/publications/52491/documents/291727/default/#page=19). Compare **A B B A** with **A B A B**. Both lists have the same author count at every cutoff. Only the first puts two tweets by B together.
+In its [10 April 2025 response to the UK House of Commons, page 19](https://committees.parliament.uk/publications/52491/documents/291727/default/#page=19), X stated its goal explicitly.
+
+> Author Diversity: Avoid too many consecutive posts from a single author.
+
+**The goal is X’s. The guarantee at every cutoff is ours.** Counting authors captures only part of that goal. Compare **A B B A** with **A B A B**. Both lists have the same author count at every cutoff. Only the first puts two tweets by B together.
 
 Even the author count can fall after scoring. X [keeps one winner per conversation](After-Scoring/README.md). If the swap lets your original beat Ada’s reply in one thread and you already win another, a page with two authors now has one.
 
