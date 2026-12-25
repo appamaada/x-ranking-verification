@@ -8,7 +8,7 @@
 
 We take X’s main objective to be maximizing what it calls [“unregretted user minutes”](https://transparency.x.com/assets/dsa/dsa-sra/dsa-sra-2023/TIUC-DSA-SRA-Report-2023.pdf#page=65), the time you’re glad you spent on X. For You aims to show [recent, relevant tweets](https://help.x.com/en/resources/recommender-systems/for-you-home-timeline-recommendations), balance familiar accounts with new discoveries and give readers enough context to understand replies.
 
-X also penalizes repeated appearances by the same author to keep the feed varied. But the way it applies this penalty means that **raising the starting score of one reply or repost can cut your best final score across all your tweets by as much as 25%.**
+For each reader, X gives every tweet a [starting score](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/xai-value-model/scoring.rs#L132-L140): a weighted sum of how likely they are to like it, reply to it, share it and so on, before any penalties. X also penalizes repeated appearances by the same author to keep the feed varied. But the way it applies this penalty means that **raising the starting score of one reply or repost can cut your best final score across all your tweets by as much as 25%.**
 
 We proved that 25% is the exact worst-case loss in the main For You feed. We then devised a change that eliminates it. X already [counts distinct authors](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/home-mixer/side_effects/response_diversity_stats_side_effect.rs#L204-L305) near the top of the feed. We proved that our rule includes at least as many distinct authors as X’s at **every** cutoff. It can occasionally put more tweets by one author [back to back](#would-x-want-this-change). X’s [stated diversity goal](https://committees.parliament.uk/publications/52491/documents/291727/default/#page=19) is to avoid too many of those.
 
@@ -140,7 +140,7 @@ Opus 5.6, an AI model made by Anthropic, reviewed this repository on 25 December
 
 **What the review didn’t cover.** Opus 5.6 read the main scoring and feed theorems closely. For the other chapters, it checked only that the proofs compile and the tests pass. It couldn’t check our transcription of the 105-tweet feed, X’s live settings or what readers would prefer.
 
-After the review, Opus 5.6 wrote the [pull request to X and its check](Pull-Request/README.md), the [proof about total scores](First-Slot/ReplyParadox/Total.lean), [the back-to-back test](First-Slot/back_to_back.py) and this section. It also drafted the passages here on X’s latest release, the August change, why we kept the cut, reposts, topic feeds, back-to-back tweets and how the fix affects replies. Those additions haven’t been independently reviewed. This isn’t human peer review or an endorsement by Anthropic.
+After the review, Opus 5.6 wrote the [pull request to X and its check](Pull-Request/README.md), the [proof about total scores](First-Slot/ReplyParadox/Total.lean), [the back-to-back test](First-Slot/back_to_back.py) and this section. It also drafted the passages here on starting scores, X’s latest release, the August change, why we kept the cut, reposts, topic feeds, back-to-back tweets and how the fix affects replies. Those additions haven’t been independently reviewed. This isn’t human peer review or an endorsement by Anthropic.
 
 ## Reproduce the results
 
