@@ -37,11 +37,27 @@ The corrected values need not equal a literal swap of multipliers. This is a con
 
 A sum here is the mathematical sum of the values stored in the score array. A later floating-point accumulator may introduce its own rounding. We have no proof of the hash-map scan, the construction of the standalone and proposed scores, the array writes, compiler output, or X’s later ranking stages. The public source lacks the full configuration service for building `vm-ranker`. The branch for `multiplier_pre_offset` is unchanged.
 
-**A limit worth knowing.** If the old secondary score is zero, a strict reduction is impossible and the guard skips the update. For example, with the topic weight 0.5 and the smallest positive subnormal t, give one followed author two replies and an original in that order. Increasing their starting scores from (0, t, t) to (t, t, t) can still lower the best from t to zero through underflow. The conditional upgrade theorem excludes this case. The universal 25% statement in the main README belongs to the exact main-feed model.
+## Can a topic score round to zero?
+
+**With X’s published defaults, the two penalties cannot round a fresh positive score to zero.** [Lean proves](Lean/Upstream.lean) the smallest positive output of the [weighting formula](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/xai-value-model/scoring.rs#L371-L380) is about 1.246 × 10⁻¹⁹. Even after multiplying by 0.25 and then 0.5, rounding each time, at least 1.557 × 10⁻²⁰ remains.
+
+The tricky case is a negative raw score. X adds the magnitude of the negative weights, about 385.82. At that size, adjacent binary64 numbers are 2⁻⁴⁴ apart. The sum can be exactly zero, but the smallest positive difference is one such step. Lean follows that step through division by the total weight and multiplication by 0.001. Nonnegative raw scores get 0.001 added directly.
+
+**The weights can vary widely.** The theorem `topic_normal` proves that a fresh positive score stays at or above the smallest positive normal binary64 number (2⁻¹⁰²²) under these sufficient conditions.
+
+- X uses the same formula with finite values and rounds each operation to nearest.
+- The [negative weight magnitude](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/xai-value-model/weights.rs#L95-L129) is at least 2⁻⁴⁷⁸ and the total weight is positive and at most 2⁴⁷⁸.
+- The computed [repetition and topic multipliers](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/xai-value-model/scoring.rs#L20-L28) are at least 0.25 and 0.5 respectively.
+
+We modeled these operations by hand in Lean. [Rust tests](upstream.rs) check the proof’s constants against Home Mixer and VM Ranker, attain the exact default minimum from synthetic predictions and exercise both weight bounds together. This rules out one failure mode. It leaves the other conditions of `extracted_upgrade` in place.
+
+**Why keep the counterexample?** The scorer also [accepts precomputed scores](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/xai-value-model/scoring.rs#L529-L534). Take two replies and an original from one followed author, in that order. Let t = 2⁻¹⁰⁷⁴, the smallest positive binary64 number. Give the posts scores (0, t, t), then raise the first reply to t. The author’s best score drops from t to zero in both versions. The guard cannot lower a zero secondary score. We also reproduce this from fresh predictions by artificially raising the favorite weight to 2¹⁰²⁰.
+
+X [returns the weighted score separately from the final score](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/vm-ranker/scoring/mod.rs#L167-L181). Its [cache writer](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/home-mixer/side_effects/redis_post_candidate_cache_side_effect.rs#L43-L65) keeps only candidates with positive weighted scores. Reusing an unchanged default weighted score preserves the bound. We haven’t verified the cache round trip or live configuration, and we have no evidence of this failure on a live feed.
 
 ## Reproduce
 
-From the repository root, with Git, tar and Rust supporting edition 2024, run the Rust tests and [synthetic comparisons](results.txt).
+From the repository root, with Git, tar and Rust 1.88 or later, run the Rust tests and [synthetic comparisons](results.txt).
 
 ```sh
 git clone https://github.com/xai-org/x-algorithm
@@ -50,7 +66,7 @@ sh Pull-Request/check.sh x-algorithm
 sh After-Scoring/paradox.sh x-algorithm
 ```
 
-The test uses stand-ins for the hash map and an unused hashing dependency. It checks 13 Rust tests, both counterexamples and 102,348 one-step promotions with tied scores. The earlier two-million-upgrade tests use multiples of 1/256, so those tests alone missed the bug. On that grid, the main-feed defaults gave 38,054 best-score drops with the published rule and zero with the change. All 12,002,696 tested cutoffs passed. The switch-off run compares non-NaN score bits and treats all NaNs as equal. Across a separate two million varied settings and inputs, 19,132 batches differed from the prototype. Those runs include configurations outside the model. None of these counts estimates frequency on X.
+The script uses stand-ins for the hash map, an unused hashing dependency and the feature service. It runs 13 scorer tests and seven upstream checks, replays both rounding counterexamples and checks 102,348 one-step promotions with tied scores. The earlier two-million-upgrade tests use multiples of 1/256, so those tests alone missed the bug. On that grid, the main-feed defaults gave 38,054 best-score drops with the published rule and zero with the change. All 12,002,696 tested cutoffs passed. The switch-off run compares non-NaN score bits and treats all NaNs as equal. Across a separate two million varied settings and inputs, 19,132 batches differed from the prototype. Those runs include configurations outside the model. None of these counts estimates frequency on X.
 
 For Lean, [prepare Feldman’s pinned checkout](../First-Slot/README.md#reproduce) and set `X_FORMALIZE` to its absolute path. Replay the checked-in extraction with Lean 4.36.0 and its pinned Aeneas library.
 
