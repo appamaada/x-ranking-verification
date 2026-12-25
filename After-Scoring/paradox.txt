@@ -1,0 +1,23 @@
+Your original starts at 8 and Ada's at 7. The feed after X's scoring, sorting and filters.
+Reply in another thread
+  Starts at 7.875
+    X    your original 8, Ada 7, reply 3.69140625
+    Fix  your original 8, Ada 7, reply 3.69140625
+  Starts at 8
+    X    Ada 7, reply 6, your original 5
+    Fix  your original 8, Ada 7, reply 3.75
+Repost
+  Starts at 7.875
+    X    your original 8, Ada 7, repost 3.69140625
+    Fix  your original 8, Ada 7, repost 3.69140625
+  Starts at 8
+    X    Ada 7, repost 6, your original 5
+    Fix  your original 8, Ada 7, repost 3.75
+Reply under your original
+  Starts at 7.875
+    X    your original 8, Ada 7
+    Fix  your original 8, Ada 7
+  Starts at 8
+    X    Ada 7, reply 6
+    Fix  your original 8, Ada 7
+At 8.125 the outcomes are the same in all 6 input orders.
