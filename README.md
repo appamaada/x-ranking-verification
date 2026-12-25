@@ -4,7 +4,7 @@
 
 ## TL;DR
 
-**The problem.** X penalizes repeated tweets by the same author, but one of yours always escapes. It picks which one *before* it takes 25% off replies and reposts. A better reply or repost can take that place from your best tweet, then lose 25% itself.
+**The problem.** When several of your tweets compete for someone’s feed, X keeps your top one at full score and marks down the rest as repeats. It also takes 25% off replies and reposts, but only *after* choosing your top tweet. So if a reply or repost starts just above your best original, it becomes your top tweet and then loses 25%, while your original is marked down as a repeat. **Both end up scoring less than your original would have on its own.**
 
 **How we found it.** Building on [Asher Feldman’s Lean formalization](https://asherfeldman.com/blog/x-algorithm/) of X’s algorithm, we asked whether improving a tweet could ever hurt its author and discovered that the order in which X applies its penalties makes precisely that possible. We found it by reasoning about how the two penalties interact, [reproduced it in Rust](Reply-Paradox/README.md#reproducing-it-from-probabilities), and then used Lean to prove it, establish the [exact worst-case loss of 25%](#why-exactly-25), and verify our proposed fix under [the model’s assumptions](#what-formal-verification-established).
 
