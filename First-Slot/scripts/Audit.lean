@@ -24,3 +24,8 @@ open ReplyParadox
 #print axioms TopK.top_k_for
 #print axioms Total.top_k_total_for
 #print axioms Total.top_k_total
+#print axioms Binary64.finite_fields
+#print axioms Binary64.pair_sum_allowance_rat
+#print axioms Guarded.guarded_pair
+#print axioms Guarded.Change.best_le
+#print axioms Guarded.every_cutoff

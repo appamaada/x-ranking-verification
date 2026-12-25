@@ -21,3 +21,7 @@ Reply under your original
     X    Ada 7, reply 6
     Fix  your original 8, Ada 7
 At 8.125 the outcomes are the same in all 6 input orders.
+Rounded tie, switch false, top 2: 2 authors.
+Rounded tie, switch true, top 2: 2 authors.
+Rounded tie, switch false, top 50: 50 authors.
+Rounded tie, switch true, top 50: 50 authors.

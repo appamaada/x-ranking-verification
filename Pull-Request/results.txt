@@ -6,10 +6,12 @@ Three tweets. Final scores for your reply or repost, your original and Ada's ori
   Reply at 8 in a topic feed. X [4.0, 5.0, 7.0], switch on [2.5, 8.0, 7.0]
 Five tweets. X ranks CACBC, switch on CABCC.
 Your original, your reply and Ada's original. X [10.0, 4.21875, 5.0], reply and repost cut off [10.0, 5.625, 5.0], switch on [10.0, 4.21875, 5.0]
+Rounding regressions, X / prototype / guarded. Authors [[0, 1, 0], [0, 0, 1], [0, 1, 0]], totals [0.23156250000000006, 0.23156250000000003, 0.23156250000000006].
+Passed 102348 one-step promotions with an exact tie for second place.
 Switch off, any settings, NaN and infinity included. 2000000 feeds, 12992757 posts.
-  0 feeds differ from X's scorer in any bit.
-Switch on, any settings, finite scores. 2000000 feeds, 277697 changed.
-  0 feeds differ from the First Slot patch in any bit.
+  0 feeds differ from X's scorer (all NaNs treated as equal).
+Switch on, any settings, finite scores. 2000000 feeds, 258957 changed.
+  19132 feeds differ from the unguarded prototype (all NaNs treated as equal).
 Main For You feed. 2000000 feeds, one post improved in each.
   X lowered that author's best score 38054 times. Largest loss 25.00%.
   With the switch on it fell 0 times.

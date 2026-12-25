@@ -10,17 +10,19 @@ X lets only your top tweet keep its full score and marks down the rest. When a r
 
 **How we found it.** Building on [Asher Feldman’s Lean formalization](https://asherfeldman.com/blog/x-algorithm/) of X’s algorithm, we asked whether improving a tweet could ever hurt its author and discovered that the order in which X applies its penalties makes precisely that possible. We found it by reasoning about how the two penalties interact, [reproduced it in Rust](Reply-Paradox/README.md#reproducing-it-from-probabilities), and then used Lean to prove it, establish the [exact worst-case loss of 25%](#why-exactly-25), and verify our proposed fix under [the model’s assumptions](#what-formal-verification-established).
 
-**The fix.** We’ve proved in Lean that X can show at least as many different authors as it does now and still guarantee that improving a reply or repost never lowers your best tweet score. We [proposed it to X](https://github.com/xai-org/x-algorithm/pull/310) on 25 December 2026.
+**In X’s published scorer, raising a reply’s or repost’s starting score can cut your best tweet score by 25% for a reader who follows you.** That’s [the exact worst case](#why-exactly-25) in our model of the main For You scoring step.
+
+**We proved a way to prevent the drop.** In that model, our rule protects your best score while keeping at least as many different authors at every cutoff. We [proposed it to X](https://github.com/xai-org/x-algorithm/pull/310) on 25 December 2026.
+
+**The first Rust version broke two guarantees through rounding.** It could lose one author in the top 50 or slightly lower the total score. We fixed both failures and [used Lean to verify the two Rust functions that update the scores](Pull-Request/README.md). The ranking guarantees depend on how the surrounding code supplies those scores. Later filters can still change what a reader sees.
 
 We take X’s main objective to be maximizing what it calls [“unregretted user minutes”](https://transparency.x.com/assets/dsa/dsa-sra/dsa-sra-2023/TIUC-DSA-SRA-Report-2023.pdf#page=65), the time you’re glad you spent on X. For You aims to show [recent, relevant tweets](https://help.x.com/en/resources/recommender-systems/for-you-home-timeline-recommendations), balance familiar accounts with new discoveries and give readers enough context to understand replies.
 
-For each reader, X gives every tweet a [starting score](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/xai-value-model/scoring.rs#L132-L140): a weighted sum of how likely they are to like it, reply to it, share it and so on, before any penalties. X also penalizes repeated appearances by the same author to keep the feed varied. But the way it applies this penalty means that **raising the starting score of one reply or repost can cut your best final score across all your tweets by as much as 25%.**
-
-We proved that 25% is the exact worst-case loss in the main For You feed. We then devised a change that eliminates it. X already [counts distinct authors](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/home-mixer/side_effects/response_diversity_stats_side_effect.rs#L204-L305) near the top of the feed. We proved that our rule includes at least as many distinct authors as X’s at **every** cutoff. It can occasionally put more tweets by one author [back to back](#would-x-want-this-change). X’s [stated diversity goal](https://committees.parliament.uk/publications/52491/documents/291727/default/#page=19) is to avoid too many of those.
-
-Both results hold for every input covered by [our model of X’s published Rust scorer](#what-formal-verification-established). That scoring step is unchanged in [X’s latest public code](https://github.com/xai-org/x-algorithm/tree/303c941ad2758d42e51c1224782d25782e9dcdb6), released on 24 December 2026. Later filters can undo the guarantees.
+X already [counts distinct authors](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/home-mixer/side_effects/response_diversity_stats_side_effect.rs#L204-L305) near the top of the feed. Its [stated diversity goal](https://committees.parliament.uk/publications/52491/documents/291727/default/#page=19) is to avoid too many consecutive tweets from one author. The distinction matters. Our rule can put more tweets by one author [back to back](#would-x-want-this-change).
 
 ## One spot, three tweets
+
+A tweet’s [starting score](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/xai-value-model/scoring.rs#L529-L568) is its score for one reader just before these two penalties. X uses predictions such as likes, replies and time spent. It can reuse a cached score and apply earlier adjustments.
 
 A reader follows you and Ada. There’s room for one tweet. Your original starts at 8 points, your reply at 7.875 and Ada’s original at 7. Your original wins.
 
@@ -44,9 +46,9 @@ Reposts add a twist. X [counts a repost as your tweet](https://github.com/xai-or
 
 The 25% bound, our fix and its proofs cover any mix of originals, replies and reposts.
 
-## X’s later steps don’t undo it
+## The reversal survives the steps we tested
 
-After scoring, X [pushes near-duplicate and very similar tweets to the bottom](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/vm-ranker/scoring/mod.rs#L100-L105), sorts by score, keeps the top 50, filters them and mixes in ads. [None of these steps](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/README.md?plain=1#L141-L175) recalculates the repetition penalty with X’s default settings. We ran the example above through [X’s real code for scoring, sorting and filtering](After-Scoring/paradox.txt).
+After scoring, X [pushes near-duplicate and very similar tweets to the bottom](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/vm-ranker/scoring/mod.rs#L100-L105), sorts by score, keeps the top 50, filters them and mixes in ads. [None of these steps](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/README.md?plain=1#L141-L175) recalculates the repetition penalty with X’s default settings. We ran the example above through [X’s scorer, selector and four filters](After-Scoring/paradox.txt) with the updated PR switched off and on.
 
 | What improves from 7.875 to 8 | Your original under X’s rule | Your original with our fix |
 |---|---|---|
@@ -68,7 +70,7 @@ The [January](https://github.com/xai-org/x-algorithm/blob/aaa167b3de8a674587c535
 
 **Why X made the change.** We haven’t found a public explanation from X. Its code calls the cut a [“deboost”](https://github.com/xai-org/x-algorithm/blob/47c1bcdadfe4911568fd6db4f8838b194325beab/home-mixer/scorers/ranking_scorer.rs#L744-L751) for replies and reposts. Our best guess is that X wanted to favor original tweets. A month earlier, it had [boosted original tweets from people you mutually follow](https://github.com/xai-org/x-algorithm/blob/47c1bcdadfe4911568fd6db4f8838b194325beab/docs/BIDIRECTIONAL_BOOST_CHANGE.md?plain=1#L5).
 
-**Why not just reverse it?** That would remove the flaw. Turn the cut off in X’s latest scorer and [no author’s best score fell](Pull-Request/README.md#check-the-numbers) when we improved one tweet in each of 2 million random feeds. With the cut on, 38,054 did. X even [has a setting for it](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/vm-ranker/params.rs#L277-L282).
+**Why not just reverse it?** That would remove the flaw. Without the extra cut, all of a followed author’s tweets are treated alike. In [separate runs of two million synthetic feeds per setting](Pull-Request/README.md#reproduce), we raised one tweet’s starting score per feed. We saw 38,054 drops with the cut and none without it. X even [has a setting for it](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/vm-ranker/params.rs#L277-L282).
 
 But it would also throw away the cut itself, which X still [lists as part of its design](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/README.md?plain=1#L379). Without it, every reply and repost from an account the reader follows would score a third higher on the main feed.
 
@@ -80,21 +82,21 @@ None of your tweets can finish above your highest starting score. Raise any one 
 
 So your best final score must retain at least 75% of its previous value. [Lean checked that bound](Reply-Paradox/ReplyParadox/Bound.lean#L43-L75). The fall from 8 to 6 shows it’s exact.
 
-**Topic feeds can lose more.** There, X’s [default](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/vm-ranker/params.rs#L295-L300) takes 50% off replies and reposts instead of 25%. In the example above, your best score would fall from 8 to 5, a loss of 37.5%. Improving one tweet can’t cost more than that, because each of your other tweets moves down at most one step in the repetition penalty. Our Lean proofs of the 25% bound and the author count don’t cover topic feeds. The proof that our fix protects your best score does.
+**Topic feeds can lose more.** There, X’s [default](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/vm-ranker/params.rs#L295-L300) takes 50% off replies and reposts instead of 25%. In the example above, your best score would fall from 8 to 5, a loss of 37.5%. Improving one tweet can’t cost more than that, because each of your other tweets moves down at most one step in the repetition penalty. Our 25% proof applies to the main-feed model. The [general two-weight theorem](After-Scoring/ReplyParadox/General.lean#L317-L322) covers author counts for the exact topic model, with weights 0.5 and 1 and stable input order. The exact best-score proof also applies. [Underflow can still defeat the Rust upgrade guarantee](Pull-Request/README.md#what-lean-checked) at the smallest subnormal scores.
 
 ## We kept both penalties
 
 We first assigned repetition penalties in order of what each tweet would score on its own. That protected your best score, but [it could push another author out of the top two](Reply-Paradox/README.md#what-diversity-means-here).
 
-[Our fix](First-Slot/README.md) changes at most two scores per author. We compare your tweets after individual penalties, before any repetition penalty. If the strongest outscores the tweet currently exempt, the two swap repetition penalties. Ties change nothing.
+[Our exact rule](First-Slot/README.md) changes at most two scores per author. We compare your tweets after individual penalties, before any repetition penalty. If the strongest outscores the tweet currently exempt, the two swap repetition penalties. Ties change nothing. Lean proved three properties of this rule in exact arithmetic.
 
 - **Your best score can’t fall when you improve a tweet.** It [always equals your highest standalone score](First-Slot/ReplyParadox/Swap.lean#L175-L220). With the tweets and weights fixed, raising a starting score can’t lower that maximum.
 - **The author count can’t fall when we switch rules.** Give both rules the same tweets. At every cutoff, from the first tweet to the whole list, our ranking includes [at least as many distinct authors](First-Slot/ReplyParadox/TopK.lean#L241-L254).
 - **The top scores can’t add up to less.** Pick any cutoff. The final scores above it [total at least as much](First-Slot/ReplyParadox/Total.lean#L162-L166) under our rule as under X’s.
 
-**There’s no new penalty.** The swap moves X’s repetition penalty from your original to your reply. In the example above, your original rises from 5 to 8 and your reply falls from 6 to 3.75. Your better tweet always gains more than the reply loses. On the main feed, the swap only happens when the reply starts level with your original or ahead of it by less than a third. Your best score then gains at most a third. The same goes for reposts.
+**In the exact model**, the swap moves X’s repetition penalty from your original to your reply. In the example above, your original rises from 5 to 8 and your reply falls from 6 to 3.75. Your better tweet always gains more than the reply loses. On the main feed, the swap only happens when the reply starts level with your original or ahead of it by less than a third. Your best score then gains at most a third. The same goes for reposts.
 
-We [proposed the change to X](https://github.com/xai-org/x-algorithm/pull/310) on 25 December 2026, switched off by default. [One script](Pull-Request/README.md) reproduces the numbers in that pull request.
+The [Rust proposal](https://github.com/xai-org/x-algorithm/pull/310) is off by default. It checks the rounded scores and can adjust the lower one or skip a swap.
 
 ## What formal verification established
 
@@ -102,7 +104,11 @@ We [proposed the change to X](https://github.com/xai-org/x-algorithm/pull/310) o
 
 For the proofs, we wrote an [exact mathematical model](First-Slot/ReplyParadox/Repair.lean#L1-L70) of that scoring step using [X’s published defaults](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/vm-ranker/params.rs#L259-L306). Starting scores are nonnegative, individual multipliers range from 0.75 to 1, and input order resolves ties. X says it sets these defaults to its [main production values](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/README.md?plain=1#L436), though experiments can differ.
 
-Lean checked each step of our proofs. As a cross-check, [Rust and Lean agreed bit for bit on 512 batches](First-Slot/verification.txt#L190). We haven’t proved that the compiled Rust matches our model on every input.
+**The prototype.** [Rust and floating-point Lean agreed bit for bit on 512 batches](First-Slot/verification.txt#L190). Both implementations could still violate the exact model’s guarantees. On three tweets, the old patch changed the first two authors from A B to A A. One score rounded to an exact tie and input order decided the seat.
+
+**The revised PR.** The [new Rust code](Pull-Request/exempt-best-post.patch) requires the secondary score to fall strictly on a change and caps its loss at the leader’s gain. [Charon and Aeneas translated the two Rust functions](Pull-Request/Lean/Rounding.lean) into Lean. We proved they return safely on every bit pattern. Given the correct original leader, stable input positions and only those pair updates, [Lean proves](Pull-Request/Lean/Bridge.lean) that switching rules never lowers an author’s best score. At every cutoff, it preserves or increases both the author count and the exact sum of the rounded scores.
+
+**Improving one tweet is a separate comparison.** On each input, the author’s highest standalone score must already be attained or be passed to an eligible update. If that target rises or stays level, the verified update protects the author’s best score. We haven’t proved that the surrounding Rust always meets these conditions. The [proof and replays](Pull-Request/README.md) spell out the limits, including zero scores. The floating-point inputs, author grouping, writes back to the batch and compiled binary are outside the extraction.
 
 **Which version of X’s code?** Asher’s translation and those 512 batches use [X’s 11 December release](https://github.com/xai-org/x-algorithm/tree/0045f531483f4797cfba9f326aa1faec5931761d). The functions that apply both penalties, and the defaults we use, are identical in the [24 December release](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/xai-value-model/scoring.rs#L393-L572), the latest when we checked on 25 December 2026. [The same script](Pull-Request/README.md) runs the three tweets above through that release’s Rust scorer, with and without our fix, and gets the same scores.
 
@@ -166,7 +172,7 @@ Opus 5.6, an AI model made by Anthropic, reviewed this repository on 25 December
 
 **What the review didn’t cover.** Opus 5.6 read the main scoring and feed theorems closely. For the other chapters, it checked only that the proofs compile and the tests pass. It couldn’t check our transcription of the 105-tweet feed, X’s live settings or what readers would prefer.
 
-After the review, Opus 5.6 wrote the [pull request to X and its check](Pull-Request/README.md), the [proof about total scores](First-Slot/ReplyParadox/Total.lean), [the back-to-back test](First-Slot/back_to_back.py), the [test of X’s later steps](After-Scoring/paradox.sh) and this section. It also drafted the problem statement at the top and the passages here on starting scores, X’s later steps, X’s production settings, X’s latest release, the August change and X’s older algorithm, why we kept the cut, reposts, topic feeds, back-to-back tweets and how the fix affects replies. Those additions haven’t been independently reviewed. This isn’t human peer review or an endorsement by Anthropic.
+After the review, Opus 5.6 wrote the [pull request to X and its check](Pull-Request/README.md), the [proof about total scores](First-Slot/ReplyParadox/Total.lean), [the back-to-back test](First-Slot/back_to_back.py), the [test of X’s later steps](After-Scoring/paradox.sh) and this section. It also drafted the problem statement at the top and the passages here on starting scores, X’s later steps, X’s production settings, X’s latest release, the August change and X’s older algorithm, why we kept the cut, reposts, topic feeds, back-to-back tweets and how the fix affects replies. The subsequent rounding fixes, extracted proofs and revised text are outside the scope of that review. This isn’t human peer review or an endorsement by Anthropic.
 
 ## Reproduce the results
 
@@ -186,7 +192,7 @@ For all ten Lean chapters, run `sh verify.sh` with a Rust compiler supporting ed
 
 [Compatible upgrades](Greatest-Upgrade/README.md) · [Displayed repeats](Diminishing-Returns/README.md) · [Losses relative to X](Relative-Drop/README.md) · [General solver](Rolling-Windows/Arbitrary.lean) · [Six-tweet counterexample](Rolling-Windows/Counterexample.lean)
 
-Follow [First Slot’s setup instructions](First-Slot/README.md#reproduce) and export `X_FORMALIZE` as the absolute path of the prepared checkout. Fetch the second X revision while keeping the first checked out. This also runs the pull request check and the [test of X’s later steps](After-Scoring/paradox.sh).
+Follow [First Slot’s setup instructions](First-Slot/README.md#reproduce) and export `X_FORMALIZE` as the absolute path of the prepared checkout. Fetch the second X revision while keeping the first checked out. This runs the Rust check, checks the proofs against the saved Aeneas translation and runs the [test of X’s later steps](After-Scoring/paradox.sh). For a [fresh translation from Rust](Pull-Request/README.md#reproduce), also install the pinned Charon and Aeneas release and set `REEXTRACT=1`.
 
 ```sh
 git -C "$X_FORMALIZE/vendor/x-algorithm" fetch origin 303c941ad2758d42e51c1224782d25782e9dcdb6
