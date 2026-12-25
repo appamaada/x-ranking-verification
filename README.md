@@ -4,7 +4,7 @@
 
 ## TL;DR
 
-**The problem.** X lets only your top tweet keep its full score and marks down the rest. When a repost or reply takes the top spot, your original gets marked down. X then marks down the repost or reply too, for not being an original. A consequence of this is that **you can end up with two lower scores instead of one high one.** In the main feed, your highest score can fall by [as much as 25%](#why-exactly-25) for a reader who follows you. In X’s current algorithm, this behaviour [first appears in the 13 August 2026 release](#the-august-change-that-caused-it).
+**The problem.** X lets only your top tweet keep its full score and marks down the rest. When a repost or reply takes the top spot, your original gets marked down. X then marks down the repost or reply too, for not being an original. A consequence of this is that **you can end up with two lower scores instead of one high one.** In the main feed, your highest score can fall by [as much as 25%](#why-exactly-25) for a reader who follows you.
 
 **How we found it.** Each tweet has a starting score, X’s estimate of its appeal to one reader, and a final score after these penalties. Building on [Asher Feldman’s Lean formalization](https://asherfeldman.com/blog/x-algorithm/) of X’s algorithm, we asked whether raising one tweet’s starting score could ever lower the highest final score among all its author’s tweets. By reasoning about how the two penalties interact, we discovered that the order in which X applies them makes precisely that possible. We [reproduced it in Rust](Reply-Paradox/README.md#reproducing-it-from-probabilities), then used Lean to prove it and verify our proposed fix.
 
