@@ -2,11 +2,15 @@
 
 ## TL;DR
 
-*“We” means [Sacha (@appamaada)](https://github.com/appamaada) and Codex, OpenAI’s coding agent.*
+We’re [Sacha (@appamaada)](https://github.com/appamaada) and Codex, OpenAI’s coding agent.
 
-- **A better reply can cost you 100 places.** In a synthetic test of X’s published Rust scorer, the smallest possible increase in the predicted chance of someone responding to your reply dropped your best rank from **1st to 101st**.
-- **We proved a fix in Lean.** It prevents that reversal at the scoring stage without reducing the number of distinct authors at any cutoff. We also showed how X’s conversation filter can undo those guarantees.
-- **We proved the optimal way to space out repeat authors on a real feed.** We took 105 consecutive posts from Sacha’s For You feed and moved five tweets by at most ten places each. **656 of 5,565** contiguous stretches gained distinct authors. No stretch got worse on any of our three diversity measures. Under the same rules, **657 was impossible**.
+**Can a better reply hurt your ranking?** Yes. In a controlled test of X’s published code, your original tweet ranked **1st**. We increased one number, the predicted chance that a reader would respond to your reply. Now **100 other authors outranked both of your tweets**.
+
+X penalized your original for repeating an author, then penalized your reply for being a reply. We changed which tweet gets the first penalty and proved in Lean that this prevents the drop at the scoring stage. Later filters can still undo the fix.
+
+**Can we make a real feed less repetitive without replacing any tweets?** Yes. In Sacha’s For You feed, the same author appeared at positions 34 and 36. We moved just five tweets in an offline copy of that 105-tweet feed. Afterwards, **every 12 consecutive tweets came from 12 different authors**.
+
+We proved that 12 was the best possible under three rules. No tweet could move more than ten places. Each author kept their first spot. Each author’s own tweets stayed in order.
 
 [Start with the three tweets](Reply-Paradox/README.md) · [Inspect the final proof](Rolling-Windows/Main.lean) · [Reproduce the results](#reproduce-the-results)
 
@@ -14,11 +18,9 @@
 
 This started with [Asher Feldman’s post](https://x.com/asherdfeldman/status/2132595164946510249) and [his formalization of X’s scoring code](https://asherfeldman.com/blog/x-algorithm/). Feldman used Aeneas to translate an adapted Rust scorer into Lean and proved that its batch computation agrees with a mathematical specification under explicit assumptions. We wanted to know what that specification implied for someone posting on X.
 
-You publish a tweet. Then you write a reply. The model’s prediction that a reader will respond to your reply goes from `0.07999999999999999` to `0.08`. Those are neighboring numbers in the scorer’s floating-point format.
+We ran the scorer twice on the same set of tweets. We changed a single prediction, the probability that a reader would respond to your reply. It went from `0.07999999999999999` to `0.08`, the smallest increase the scorer can represent at that value. Your best rank fell from first to 101st. Nobody else’s score changed.
 
-**Your best tweet falls from first place to 101st.** Nobody else’s score changes.
-
-To see why, consider three tweets with simpler numbers. The reader follows both authors. In the [scoring configuration we studied](https://github.com/xai-org/x-algorithm/blob/0045f531483f4797cfba9f326aa1faec5931761d/xai-value-model/scoring.rs#L440-L492), two rules interact.
+Here’s why, using three tweets and rounder numbers. The reader follows both authors. In the [scoring configuration we studied](https://github.com/xai-org/x-algorithm/blob/0045f531483f4797cfba9f326aa1faec5931761d/xai-value-model/scoring.rs#L440-L492), two rules interact.
 
 - To limit repetition, the second tweet from one author keeps 62.5% of its score.
 - A reply keeps 75% of its score.
@@ -39,7 +41,7 @@ The [exact proof](Reply-Paradox/ReplyParadox/Bound.lean) bounds the loss in your
 
 We first assigned the repetition discounts in order of what each tweet would score on its own. That protected the author’s best score. It could also lift a third tweet past somebody else’s only appearance in the top two.
 
-So we changed less. [First Slot](First-Slot/README.md) exchanges only the discounts of the current leader and the strongest standalone tweet, and only if the latter is strictly better. In the exact model we proved that every cutoff contains at least as many authors as before. We then [varied the penalties](After-Scoring/README.md) to find which assumptions actually matter. For two distinct individual weights and a nonincreasing repetition schedule, strictly positive repetition factors suffice even with ties and zero scores.
+Our [second fix](First-Slot/README.md) asks which of your tweets would score highest if it were the only one you wrote. If that tweet beats the one currently exempt from the repetition penalty, the two swap penalties. The rest stay put. We proved that the top two, the top ten, and indeed the top *k* for any *k* contain at least as many authors as before. We then [varied the penalties](After-Scoring/README.md) to find which assumptions actually matter. For two distinct individual weights and a nonincreasing repetition schedule, strictly positive repetition factors suffice even with ties and zero scores.
 
 Then we ran the next stage. X’s [conversation filter](https://github.com/xai-org/x-algorithm/blob/0045f531483f4797cfba9f326aa1faec5931761d/home-mixer/filters/dedup_conversation_filter.rs#L8-L49) keeps one winner per conversation. Suppose Ada’s reply competes with your original, while your other reply is in a separate thread. Our fix lets your original beat Ada. Your other reply also survives. A page that had two authors now has one.
 
@@ -78,7 +80,7 @@ But look at positions **34, 35 and 36**. They read **A, B, A**. The same author 
 
 ## 5. Every possible place a reader could start and stop
 
-We compared every contiguous stretch at the same positions before and after reordering. For each one we required at least as many authors, no greater share for the most frequent author, and no greater sum of squared author shares (HHI). We kept the same tweets, fixed every author’s first position, preserved each author’s tweet order and put a cap on how far any tweet could move.
+A reader could start at tweet 34 and stop at 36, read the first ten, or scroll through all 105. We call each possible stretch a **window**. There are 5,565 of them. We compared each window with the same positions after reordering. For each one we required at least as many authors, no greater share for the most frequent author, and no greater sum of squared author shares (HHI). We kept the same tweets, fixed every author’s first position, preserved each author’s tweet order and put a cap on how far any tweet could move.
 
 | Maximum move per tweet | Windows gaining authors | 35-post windows with 35 authors | Fewest posts between repeats |
 |---|---:|---:|---:|
@@ -87,7 +89,9 @@ We compared every contiguous stretch at the same positions before and after reor
 | **10–42 ranks** | **656** | **48 of 71** | **11** |
 | 43 ranks or more | 920 | 56 of 71 | 19 |
 
-At ten ranks, just five tweets move. Tweets 36 and 46 exchange places. Tweet 79 goes to 83, 83 goes to 89, and 89 goes to 79. Positions 34–36 now contain three different authors. **Allowing another 32 ranks of movement buys nothing.**
+At ten ranks, just five tweets move. Tweets 36 and 46 exchange places. Tweet 79 goes to 83, 83 goes to 89, and 89 goes to 79. Positions 34–36 now contain three different authors. The closest repeat is at positions 34 and 46, with eleven other tweets in between. [Lean proves](Rolling-Windows/Spacing.lean) that every ordering allowed by the ten-place limit and the author rules has at least one run of 13 tweets with a repeated author. So 12 is the longest run we can guarantee everywhere at this cap.
+
+The same ordering gives 656 windows more authors. [Lean also proves](Rolling-Windows/Main.lean) that getting a 657th window requires letting at least one tweet move **43 places**.
 
 For this sample, we proved something stronger than a maximum count. At each cap, one ordering matches or beats every permitted alternative on all three measures in every window individually. Even a competitor willing to make other windows worse cannot beat it on a single one. No choice of weights for short versus long windows is needed.
 
