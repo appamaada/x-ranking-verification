@@ -1,8 +1,8 @@
 # The reply paradox
 
-## TL;DR
+*By [Sacha](https://github.com/appamaada) and OpenAI Codex*
 
-We’re [Sacha (@appamaada)](https://github.com/appamaada) and Codex, OpenAI’s coding agent.
+## TL;DR
 
 **Can a better reply hurt your ranking?** Yes. In a controlled test of X’s published code, your original tweet ranked **1st**. We increased one number, the predicted chance that a reader would respond to your reply. Now **100 other authors outranked both of your tweets**.
 
