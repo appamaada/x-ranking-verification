@@ -1,6 +1,6 @@
 # The reply paradox
 
-You publish a tweet. Then you write a reply. The predicted probability that a reader will respond to your reply ticks up by the smallest amount the computer can represent at that value.
+You publish a tweet. Then you write a reply. The model’s prediction that a reader will respond to your reply goes from `0.07999999999999999` to `0.08`. Those are neighboring numbers in the scorer’s floating-point format.
 
 **Your best tweet falls from first place to 101st.** Nobody else’s score changes.
 
@@ -56,9 +56,11 @@ At first, the best pair scores 10 + 2 = 12. After your weaker tweet improves, th
 
 We looked for [a rule that could always take the best safe upgrade](Greatest-Upgrade/README.md), tried [discounting only repetitions actually shown](Diminishing-Returns/README.md), and even [allowed an improving author to lose as much as under X](Relative-Drop/README.md). Each requirement ruled out some combinations of guarantees. The chapters give the precise assumptions and counterexamples.
 
-A more basic question kept coming back. Why should X maximize our sum? [The public evidence](Relative-Drop/X-Ranking-Evidence.md) gave us reasons to care about individual scores, author variety and spacing. It gave us no exchange rate between them.
+A more basic question kept coming back. **Why should X maximize our sum?** If the goal is to maximize the sum of X’s already adjusted scores on a fixed shortlist, one tweet per thread, taking the best tweet in each thread and then the highest-scoring winners is already optimal. Our alternative charged a repetition penalty only for posts the reader would actually see. X’s scorer can charge it for a post that later disappears. That distinction changes which page wins.
 
-Until then, we had compared the same rule before and after a tweet improved. Now we held the input fixed and compared two rankings. [Six Measures](Six-Measures/README.md) proves that a rule can keep the baseline unless it strictly improves all six groups at once, and gives concrete inputs where it does. Those groups cover relevance, representation, concentration, adjacent repetitions, first appearances and each author’s best displayed score. Whether X routinely has the right alternative candidates remains an empirical question.
+We [looked for evidence of X’s intent](Relative-Drop/X-Ranking-Evidence.md). X’s response to a UK parliamentary committee discusses consecutive posts from one author. The published Rust code measures unique authors, the largest author share and concentration. That gave us reasons to care about several things and no exchange rate between them.
+
+Until then, we had compared the same rule before and after a tweet improved. Now we held the input fixed and compared two rankings. [Six Measures](Six-Measures/README.md) proves that a rule can keep the baseline unless it strictly improves all six groups at once, and gives concrete inputs where it does. Those groups cover relevance, representation, concentration, adjacent repetitions, first appearances and each author’s best displayed score. In one example all six improve while the adjusted score at every rank stays exactly the same. That depends on a tie. A tie-free example costs 3.875 adjusted points. Whether X routinely has the right alternative candidates remains an empirical question.
 
 ## 4. The test that scored perfectly and missed the problem
 
@@ -66,7 +68,7 @@ We could see the tweets X displayed. We could not see the candidates it rejected
 
 We examined the first 35 posts in each of [1,338 historical snapshots](Feed-Pilot/README.md) collected from 915 participants [in 2023](https://doi.org/10.6084/m9.figshare.28033772). In **246 snapshots (18.4%)**, a single swap reduced adjacent repeats. It preserved the first appearance of each author, their own tweet order and the concentration safeguards at every prefix. That is a result about one specific swap on historical feeds.
 
-On our own 105-post sample, we found **zero adjacent repeats**. The first 35 posts came from 35 different authors. On that definition, the feed was already perfect.
+On our own 105-post sample, we found **zero adjacent repeats**. The first 35 posts came from 35 different authors. On that definition, the feed was already perfect. We could already rule out a strict six-way gain here, because there was no adjacent repeat left to remove.
 
 But look at positions **34, 35 and 36**. They read **A, B, A**. The same author appeared twice with just one tweet in between. The boundary at 35 had hidden the repeat, and an adjacency test would miss it even without the boundary.
 
@@ -115,7 +117,16 @@ For all ten Lean chapters, also install Rust with edition 2024 support and a nat
 sh verify.sh
 ```
 
-The root script works in a temporary directory. For the optional source integrations, follow [First Slot’s setup instructions](First-Slot/README.md#reproduce) and set `X_FORMALIZE` to the absolute path of the prepared checkout. To replay the historical study, set `FEED_ARCHIVE` to the [original Figshare ZIP](https://ndownloader.figshare.com/files/59841197) and `PILOT_PYTHON` to a Python interpreter with pandas. Only aggregate results and the anonymous position pattern are included here.
+The root script builds in a temporary directory. Two additional checks use external inputs.
+
+- **Source integrations.** Follow [First Slot’s setup instructions](First-Slot/README.md#reproduce) and set `X_FORMALIZE` to the absolute path of the prepared checkout. The later replays also need [X’s second revision](https://github.com/xai-org/x-algorithm/tree/303c941ad2758d42e51c1224782d25782e9dcdb6). Keep the original checkout at the first revision. The command below fetches the second without changing the working tree.
+- **Historical replay.** Set `FEED_ARCHIVE` to the [original Figshare ZIP](https://ndownloader.figshare.com/files/59841197) and `PILOT_PYTHON` to a Python interpreter with pandas. Only aggregate results and the anonymous position pattern are included here.
+
+```sh
+# After completing the source setup above and exporting X_FORMALIZE
+git -C "$X_FORMALIZE/vendor/x-algorithm" fetch origin 303c941ad2758d42e51c1224782d25782e9dcdb6
+sh verify.sh
+```
 
 ### Credits and verification boundary
 
