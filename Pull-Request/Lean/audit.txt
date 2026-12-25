@@ -6,3 +6,8 @@ Fresh Charon/Aeneas output matches the checked-in extraction byte for byte.
 'rounding.reaches_high' depends on axioms: [propext, Classical.choice, Quot.sound]
 'rounding.extracted_ranking' depends on axioms: [propext, Classical.choice, Quot.sound]
 'rounding.extracted_upgrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upstream.offset_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upstream.offset_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upstream.topic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upstream.wide_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upstream.topic_normal' depends on axioms: [propext, Classical.choice, Quot.sound]

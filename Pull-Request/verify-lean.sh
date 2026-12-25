@@ -62,7 +62,7 @@ export LEAN_PATH="$stage:$lp"
 for m in Repair Duels Connection Bound Swap TopK Total Binary64 Guarded; do
   lean "+$tc" -o "ReplyParadox/$m.olean" "ReplyParadox/$m.lean"
 done
-for m in Rounding GuardProof PairProof Bridge; do
+for m in Rounding GuardProof PairProof Bridge Upstream; do
   lean "+$tc" -o "$m.olean" "$m.lean"
 done
 lean "+$tc" Audit.lean > audit.txt
