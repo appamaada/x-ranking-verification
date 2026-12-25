@@ -17,6 +17,7 @@ open ReplyParadox
 #print axioms Swap.same_diversity
 #print axioms Swap.best_swap
 #print axioms Swap.pointwise_monotone
+#print axioms Swap.posting_monotone
 #print axioms Swap.no_cycles
 #print axioms TopK.cut_exact
 #print axioms TopK.local_swap
