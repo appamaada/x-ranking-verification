@@ -22,3 +22,5 @@ open ReplyParadox
 #print axioms TopK.local_swap
 #print axioms TopK.top_k
 #print axioms TopK.top_k_for
+#print axioms Total.top_k_total_for
+#print axioms Total.top_k_total

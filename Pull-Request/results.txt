@@ -1,0 +1,26 @@
+Three tweets. Final scores for your reply or repost, your original and Ada's original.
+  Reply at 7.875. X [3.69140625, 8.0, 7.0], switch on [3.69140625, 8.0, 7.0]
+  Reply at 8. X [6.0, 5.0, 7.0], switch on [3.75, 8.0, 7.0]
+  Repost at 7.875. X [3.69140625, 8.0, 7.0], switch on [3.69140625, 8.0, 7.0]
+  Repost at 8. X [6.0, 5.0, 7.0], switch on [3.75, 8.0, 7.0]
+  Reply at 8 in a topic feed. X [4.0, 5.0, 7.0], switch on [2.5, 8.0, 7.0]
+Five tweets. X ranks CACBC, switch on CABCC.
+Switch off, any settings, NaN and infinity included. 2000000 feeds, 12992757 posts.
+  0 feeds differ from X's scorer in any bit.
+Switch on, any settings, finite scores. 2000000 feeds, 277697 changed.
+  0 feeds differ from the First Slot patch in any bit.
+Main For You feed. 2000000 feeds, one post improved in each.
+  X lowered that author's best score 38054 times. Largest loss 25.00%.
+  With the switch on it fell 0 times.
+  The switch changed 243273 feeds and at most 2 posts per author.
+  Of 12002696 cutoffs, 0 had fewer authors and 0 a lower total score.
+Topic feed. 2000000 feeds, one post improved in each.
+  X lowered that author's best score 57579 times. Largest loss 37.50%.
+  With the switch on it fell 0 times.
+  The switch changed 434431 feeds and at most 2 posts per author.
+  Of 11998971 cutoffs, 0 had fewer authors and 0 a lower total score.
+Main feed without the cut on followed accounts' replies and reposts. 2000000 feeds, one post improved in each.
+  X lowered that author's best score 0 times. Largest loss 0.00%.
+  With the switch on it fell 0 times.
+  The switch changed 0 feeds and at most 0 posts per author.
+  Of 12002789 cutoffs, 0 had fewer authors and 0 a lower total score.

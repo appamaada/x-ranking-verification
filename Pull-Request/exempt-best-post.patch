@@ -1,0 +1,188 @@
+From 7836649635cdeb3ade971365af689a207c377e2f Mon Sep 17 00:00:00 2001
+From: sacha <sachacbcb+appamaada@gmail.com>
+Date: Fri, 25 Dec 2026 07:27:26 +0100
+Subject: [PATCH] Exempt an author's best post from author diversity after the
+ OON factor
+
+Author diversity picks each author's exempt post before the out-of-network
+factor, which also covers in-network replies and reposts. A reply that
+improves could therefore lower its author's best score.
+
+With the new switch on, if another post by the author scores higher once
+that factor is in, the two trade diversity multipliers. Off by default.
+
+Co-Authored-By: Opus 5.6 <noreply@anthropic.com>
+---
+ home-mixer/scorers/value_model.rs |  1 +
+ vm-ranker/params.rs               |  6 +++
+ vm-ranker/scoring/value_model.rs  |  1 +
+ xai-value-model/scoring.rs        | 85 ++++++++++++++++++++++++++++++-
+ xai-value-model/weights.rs        |  1 +
+ 5 files changed, 93 insertions(+), 1 deletion(-)
+
+diff --git a/home-mixer/scorers/value_model.rs b/home-mixer/scorers/value_model.rs
+index 85a2884..5004164 100644
+--- a/home-mixer/scorers/value_model.rs
++++ b/home-mixer/scorers/value_model.rs
+@@ -55,6 +55,7 @@ pub(crate) fn weights_for(query: &ScoredPostsQuery) -> ValueModelWeights {
+         enable_author_diversity: false,
+         author_diversity_decay: 1.0,
+         author_diversity_floor: 1.0,
++        author_diversity_exempt_best_post: false,
+         oon_rescore_in_network_replies_retweets: false,
+         multiplier_pre_offset: false,
+         ..Default::default()
+diff --git a/vm-ranker/params.rs b/vm-ranker/params.rs
+index b92a992..add906a 100644
+--- a/vm-ranker/params.rs
++++ b/vm-ranker/params.rs
+@@ -274,6 +274,12 @@ param!(
+     "rust_home_mixer_author_diversity_floor",
+     0.25
+ );
++param!(
++    AuthorDiversityExemptBestPost,
++    bool,
++    "rust_home_mixer_author_diversity_exempt_best_post",
++    false
++);
+ param!(
+     EnableOonRescoreForInNetworkRepliesRetweets,
+     bool,
+diff --git a/vm-ranker/scoring/value_model.rs b/vm-ranker/scoring/value_model.rs
+index b501773..690c7fe 100644
+--- a/vm-ranker/scoring/value_model.rs
++++ b/vm-ranker/scoring/value_model.rs
+@@ -122,6 +122,7 @@ pub fn weights_from_params(params: &Params, viewer_id: u64) -> ValueModelWeights
+         enable_author_diversity: params.get(EnableAuthorDiversity),
+         author_diversity_decay: params.get(AuthorDiversityDecay),
+         author_diversity_floor: params.get(AuthorDiversityFloor),
++        author_diversity_exempt_best_post: params.get(AuthorDiversityExemptBestPost),
+         oon_rescore_in_network_replies_retweets: params
+             .get(EnableOonRescoreForInNetworkRepliesRetweets),
+         multiplier_pre_offset: params.get(MultiplierPreOffset),
+diff --git a/xai-value-model/scoring.rs b/xai-value-model/scoring.rs
+index a6442c2..30f3eed 100644
+--- a/xai-value-model/scoring.rs
++++ b/xai-value-model/scoring.rs
+@@ -488,6 +488,42 @@ pub fn post_fusion_multipliers(
+         .collect()
+ }
+ 
++// Author diversity exempts each author's top post by `adjusted`, before the OON factor.
++// If another of their posts scores higher once that factor is in, the two trade
++// diversity multipliers. No other post changes, and ties keep the existing order.
++fn exempt_best_posts(
++    weights: &ValueModelWeights,
++    ctx: &QueryScoringContext,
++    candidates: &[CandidateScoringInputs],
++    adjusted: &[f64],
++    multipliers: &mut [PostFusionMultiplier],
++) {
++    let standalone: Vec<f64> = candidates
++        .iter()
++        .zip(adjusted)
++        .zip(multipliers.iter())
++        .map(|((c, &s), m)| class_factor_score(weights, ctx, c, s).unwrap_or(s * m.oon))
++        .collect();
++
++    let mut posts: FxHashMap<u64, (usize, usize)> = FxHashMap::default();
++    for (i, c) in candidates.iter().enumerate() {
++        let (exempt, best) = posts.entry(c.author_id).or_insert((i, i));
++        if multipliers[i].author_diversity > multipliers[*exempt].author_diversity {
++            *exempt = i;
++        }
++        if standalone[i] > standalone[*best] {
++            *best = i;
++        }
++    }
++    for (exempt, best) in posts.into_values() {
++        if standalone[best] > standalone[exempt] {
++            let multiplier = multipliers[exempt].author_diversity;
++            multipliers[exempt].author_diversity = multipliers[best].author_diversity;
++            multipliers[best].author_diversity = multiplier;
++        }
++    }
++}
++
+ pub fn compute_value_scores(
+     weights: &ValueModelWeights,
+     ctx: &QueryScoringContext,
+@@ -556,7 +592,10 @@ where
+         .map(|(&w, c)| add_exploration_bonus(w, c.author_exploration_bonus, weights))
+         .collect();
+     let adjusted = adjust_base_scores(&base);
+-    let multipliers = post_fusion_multipliers(weights, ctx, candidates, &adjusted);
++    let mut multipliers = post_fusion_multipliers(weights, ctx, candidates, &adjusted);
++    if weights.author_diversity_exempt_best_post {
++        exempt_best_posts(weights, ctx, candidates, &adjusted, &mut multipliers);
++    }
+     let scores = adjusted
+         .iter()
+         .zip(&multipliers)
+@@ -1177,6 +1216,50 @@ mod tests {
+         assert_eq!(ClassFactors::new(0.6, f64::INFINITY), None);
+     }
+ 
++    #[test]
++    fn exempt_best_post_keeps_a_better_reply_from_lowering_the_authors_best_score() {
++        let ctx = QueryScoringContext {
++            effective_oon_weight: 0.75,
++            ..Default::default()
++        };
++        let scores = |exempt_best_post, posts: &[(u64, bool, f64)]| {
++            let weights = ValueModelWeights {
++                enable_author_diversity: true,
++                author_diversity_decay: 0.5,
++                author_diversity_floor: 0.25,
++                author_diversity_exempt_best_post: exempt_best_post,
++                oon_rescore_in_network_replies_retweets: true,
++                ..Default::default()
++            };
++            let candidates: Vec<_> = posts
++                .iter()
++                .map(|&(author_id, is_reply, score)| CandidateScoringInputs {
++                    author_id,
++                    is_reply,
++                    in_network: Some(true),
++                    weighted_score: Some(score),
++                    ..Default::default()
++                })
++                .collect();
++            compute_value_scores(&weights, &ctx, &candidates).scores
++        };
++
++        let before = [(1, true, 7.875), (1, false, 8.0), (2, false, 7.0)];
++        let after = [(1, true, 8.0), (1, false, 8.0), (2, false, 7.0)];
++        assert_eq!(scores(false, &before), [3.69140625, 8.0, 7.0]);
++        assert_eq!(scores(false, &after), [6.0, 5.0, 7.0]);
++        assert_eq!(scores(true, &before), [3.69140625, 8.0, 7.0]);
++        assert_eq!(scores(true, &after), [3.75, 8.0, 7.0]);
++
++        let reply_is_best = [(1, true, 12.0), (1, false, 8.0)];
++        assert_eq!(scores(true, &reply_is_best), [9.0, 5.0]);
++        assert_eq!(scores(false, &reply_is_best), [9.0, 5.0]);
++
++        let only_two_move = [(1, true, 10.0), (1, true, 9.0), (1, false, 8.0)];
++        assert_eq!(scores(false, &only_two_move), [7.5, 4.21875, 3.5]);
++        assert_eq!(scores(true, &only_two_move), [3.28125, 4.21875, 8.0]);
++    }
++
+     #[test]
+     fn multiplicative_score_is_skip_times_engage_times_time() {
+         let weights = ValueModelWeights {
+diff --git a/xai-value-model/weights.rs b/xai-value-model/weights.rs
+index a18057e..58a1a15 100644
+--- a/xai-value-model/weights.rs
++++ b/xai-value-model/weights.rs
+@@ -54,6 +54,7 @@ pub struct ValueModelWeights {
+     pub enable_author_diversity: bool,
+     pub author_diversity_decay: f64,
+     pub author_diversity_floor: f64,
++    pub author_diversity_exempt_best_post: bool,
+     pub oon_rescore_in_network_replies_retweets: bool,
+     pub multiplier_pre_offset: bool,
+     pub multiplicative: bool,
+-- 
+2.43.0
+
