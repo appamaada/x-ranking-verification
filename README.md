@@ -4,9 +4,13 @@
 
 ## TL;DR
 
-**In X’s published scorer, raising a reply’s or repost’s starting score can cut your best tweet score by 25% for a reader who follows you.** X decides which of your tweets escapes the repetition penalty before discounting replies and reposts. A better reply can take the exemption away from your original, then get marked down itself.
+**The problem.** Reposting something great, or replying with something great, can cause an original tweet of yours to be penalized.
 
-**We found the reversal by reasoning through those two penalties.** Building on [Asher Feldman’s work](https://asherfeldman.com/blog/x-algorithm/), we [reproduced it in Rust](Reply-Paradox/README.md#reproducing-it-from-probabilities). We then used Lean to prove that [25% is the exact worst case](#why-exactly-25) in our model of the main For You scoring step.
+X lets only your top tweet keep its full score and marks down the rest. When a repost or reply takes the top spot, your original gets marked down. X then marks down the repost or reply too, for not being an original. **You can end up with two lower scores instead of one high one.** In X’s current algorithm, this [first appears in the 13 August 2026 release](#the-august-change-that-caused-it).
+
+**How we found it.** Building on [Asher Feldman’s Lean formalization](https://asherfeldman.com/blog/x-algorithm/) of X’s algorithm, we asked whether improving a tweet could ever hurt its author and discovered that the order in which X applies its penalties makes precisely that possible. We found it by reasoning about how the two penalties interact, [reproduced it in Rust](Reply-Paradox/README.md#reproducing-it-from-probabilities), and then used Lean to prove it, establish the [exact worst-case loss of 25%](#why-exactly-25), and verify our proposed fix under [the model’s assumptions](#what-formal-verification-established).
+
+**In X’s published scorer, raising a reply’s or repost’s starting score can cut your best tweet score by 25% for a reader who follows you.** That’s [the exact worst case](#why-exactly-25) in our model of the main For You scoring step.
 
 **We proved a way to prevent the drop.** In that model, our rule protects your best score while keeping at least as many different authors at every cutoff. We [proposed it to X](https://github.com/xai-org/x-algorithm/pull/310) on 25 December 2026.
 
@@ -56,15 +60,21 @@ X [keeps only the highest-scoring tweet in each conversation](https://github.com
 
 Our test lets every tweet through X’s safety checks. It doesn’t run the duplicate, similarity or ad steps.
 
-## It looks like a side effect
+## The August change that caused it
 
-In X’s [May release](https://github.com/xai-org/x-algorithm/blob/0bfc2795d308f90032544322747caacd535f75ae/home-mixer/scorers/ranking_scorer.rs#L263-L275), the cut depended only on whether the reader follows the author. All your tweets got the same cut, whatever its size, so this couldn’t happen. By the [13 August release](https://github.com/xai-org/x-algorithm/blob/47c1bcdadfe4911568fd6db4f8838b194325beab/home-mixer/scorers/ranking_scorer.rs#L743-L755), a 25% cut also covered replies and reposts from accounts the reader follows. X still assigned the repetition penalty from scores before the cut.
+**When it started.** In X’s current algorithm, this problem first appears in the [13 August 2026 release](https://github.com/xai-org/x-algorithm/blob/47c1bcdadfe4911568fd6db4f8838b194325beab/home-mixer/scorers/ranking_scorer.rs#L743-L755). That release takes 25% off replies and reposts from accounts the reader follows, but only after choosing which tweet keeps its full score. The cut has been [on by default](https://github.com/xai-org/x-algorithm/blob/47c1bcdadfe4911568fd6db4f8838b194325beab/home-mixer/params/param.rs#L260-L265) in every public update since.
 
-Turning off the extra cut makes the individual multiplier the same for all of a followed author’s tweets. In [separate runs of two million synthetic feeds per setting](Pull-Request/README.md#reproduce), we raised one tweet’s starting score per feed. We saw 38,054 drops with the cut and none without it. This is our reading of the code. We haven’t found a public comment from X.
+The [January](https://github.com/xai-org/x-algorithm/blob/aaa167b3de8a674587c53545a43c90eaad360010/home-mixer/scorers/oon_scorer.rs#L18-L24) and [May](https://github.com/xai-org/x-algorithm/blob/0bfc2795d308f90032544322747caacd535f75ae/home-mixer/scorers/ranking_scorer.rs#L263-L275) releases had no such cut. For any one reader, all your tweets were treated alike, so this couldn’t happen.
 
-**Why not just turn it off?** That would fix the flaw, and X [already has a setting for it](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/vm-ranker/params.rs#L277-L282). But X [lists the cut](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/README.md?plain=1#L379) as part of its design. Without it, every reply and repost from an account the reader follows would score a third higher on the main feed.
+**It has happened before.** X’s previous algorithm had the same flaw for replies. Its [July 2023](https://github.com/twitter/the-algorithm/blob/72eda9a24f815f6d566818cbf8518138e29d83e9/home-mixer/server/src/main/scala/com/twitter/home_mixer/product/scored_tweets/scorer/HeuristicScorer.scala#L26-L42) and [September 2025](https://github.com/twitter/the-algorithm/blob/c54bec0d4e029fe34926ef3258a86ccacc0d0182/home-mixer/server/src/main/scala/com/twitter/home_mixer/product/scored_tweets/scorer/HeuristicScorer.scala#L31-L67) code also [took 25% off replies](https://github.com/twitter/the-algorithm/blob/c54bec0d4e029fe34926ef3258a86ccacc0d0182/home-mixer/server/src/main/scala/com/twitter/home_mixer/product/scored_tweets/param/ScoredTweetsParam.scala#L471-L477) after [choosing the exempt tweet](https://github.com/twitter/the-algorithm/blob/c54bec0d4e029fe34926ef3258a86ccacc0d0182/home-mixer/server/src/main/scala/com/twitter/home_mixer/product/scored_tweets/scorer/ListwiseRescoringProvider.scala#L41-L50). By its formula, our example gives the same 6, 5 and 7. August brought the flaw back and extended it to reposts.
 
-That can push another author down. Say you have an original at 10 and a reply at 9, and Ada has an original at 5. Today your reply finishes at 4.22 and Ada comes second. With the rule off, [your reply finishes at 5.63](Pull-Request/results.txt#L8) and Ada drops to third. Our fix keeps the cut and leaves this feed alone.
+**Why X made the change.** We haven’t found a public explanation from X. Its code calls the cut a [“deboost”](https://github.com/xai-org/x-algorithm/blob/47c1bcdadfe4911568fd6db4f8838b194325beab/home-mixer/scorers/ranking_scorer.rs#L744-L751) for replies and reposts. Our best guess is that X wanted to favor original tweets. A month earlier, it had [boosted original tweets from people you mutually follow](https://github.com/xai-org/x-algorithm/blob/47c1bcdadfe4911568fd6db4f8838b194325beab/docs/BIDIRECTIONAL_BOOST_CHANGE.md?plain=1#L5).
+
+**Why not just reverse it?** That would remove the flaw. Without the extra cut, all of a followed author’s tweets are treated alike. In [separate runs of two million synthetic feeds per setting](Pull-Request/README.md#reproduce), we raised one tweet’s starting score per feed. We saw 38,054 drops with the cut and none without it. X even [has a setting for it](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/vm-ranker/params.rs#L277-L282).
+
+But it would also throw away the cut itself, which X still [lists as part of its design](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/README.md?plain=1#L379). Without it, every reply and repost from an account the reader follows would score a third higher on the main feed.
+
+That can push another author down. Say you have an original at 10 and a reply at 9, and Ada has an original at 5. Today your reply finishes at 4.22 and Ada comes second. With the cut off, [your reply finishes at 5.63](Pull-Request/results.txt#L8) and Ada drops to third. **Our fix keeps the cut and removes the flaw.** It leaves this feed alone.
 
 ## Why exactly 25%?
 
@@ -162,7 +172,7 @@ Opus 5.6, an AI model made by Anthropic, reviewed this repository on 25 December
 
 **What the review didn’t cover.** Opus 5.6 read the main scoring and feed theorems closely. For the other chapters, it checked only that the proofs compile and the tests pass. It couldn’t check our transcription of the 105-tweet feed, X’s live settings or what readers would prefer.
 
-After the review, Opus 5.6 wrote the [pull request to X and its check](Pull-Request/README.md), the [proof about total scores](First-Slot/ReplyParadox/Total.lean), [the back-to-back test](First-Slot/back_to_back.py), the [test of X’s later steps](After-Scoring/paradox.sh) and this section. It also drafted the problem statement at the top and the passages here on starting scores, X’s later steps, X’s production settings, X’s latest release, the August change, why we kept the cut, reposts, topic feeds, back-to-back tweets and how the fix affects replies. The subsequent rounding fixes, extracted proofs and revised text are outside the scope of that review. This isn’t human peer review or an endorsement by Anthropic.
+After the review, Opus 5.6 wrote the [pull request to X and its check](Pull-Request/README.md), the [proof about total scores](First-Slot/ReplyParadox/Total.lean), [the back-to-back test](First-Slot/back_to_back.py), the [test of X’s later steps](After-Scoring/paradox.sh) and this section. It also drafted the problem statement at the top and the passages here on starting scores, X’s later steps, X’s production settings, X’s latest release, the August change and X’s older algorithm, why we kept the cut, reposts, topic feeds, back-to-back tweets and how the fix affects replies. The subsequent rounding fixes, extracted proofs and revised text are outside the scope of that review. This isn’t human peer review or an endorsement by Anthropic.
 
 ## Reproduce the results
 
