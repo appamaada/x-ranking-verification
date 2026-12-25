@@ -6,7 +6,7 @@
 
 **The problem.** Reposting something great, or replying with something great, can cause an original tweet of yours to be penalized.
 
-X lets only your top tweet keep its full score and marks down the rest. When a repost or reply takes the top spot, your original gets marked down. X then marks down the repost or reply too, for not being an original. **You can end up with two lower scores instead of one high one.** In X’s current algorithm, this [first appears in the 13 August 2026 release](#the-august-change-that-caused-it).
+X lets only your top tweet keep its full score and marks down the rest. When a repost or reply takes the top spot, your original gets marked down. X then marks down the repost or reply too, for not being an original. A consequence of this is that **you can end up with two lower scores instead of one high one.** In X’s current algorithm, this behaviour [first appears in the 13 August 2026 release](#the-august-change-that-caused-it).
 
 **How we found it.** Each tweet has a starting score, X’s estimate of its appeal to one reader, and a final score after these penalties. Building on [Asher Feldman’s Lean formalization](https://asherfeldman.com/blog/x-algorithm/) of X’s algorithm, we asked whether raising one tweet’s starting score could ever lower the highest final score among all its author’s tweets. We discovered that the order in which X applies its penalties makes precisely that possible. We found it by reasoning about how the two penalties interact, [reproduced it in Rust](Reply-Paradox/README.md#reproducing-it-from-probabilities), and then used Lean to prove it, establish the [exact worst-case loss of 25%](#why-exactly-25), and verify our proposed fix under [the model’s assumptions](#what-formal-verification-established).
 
