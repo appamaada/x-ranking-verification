@@ -6,15 +6,7 @@
 
 **The problem.** Reposting something great, or replying with something great, can cause an original tweet of yours to be penalized.
 
-Say X gives your original 8 points for a reader. You also repost something that gets 9.
-
-1. X lets only one of your tweets keep its full score. It picks the highest, so that’s the repost.
-2. Your original gets marked down as a repeat, from 8 to 5.
-3. X then takes 25% off the repost for being a repost, from 9 to 6.75.
-
-You’re left with 6.75 and 5. **Without the repost, your original would have kept its 8.** The same happens with a reply.
-
-The order is the problem. If X compared the two after taking the 25% off, your original would win and keep its 8.
+X lets only your top tweet keep its full score and marks down the rest. When a repost or reply takes the top spot, your original gets marked down. X then marks down the repost or reply too, for not being an original. **You can end up with two lower scores instead of one high one.**
 
 **How we found it.** Building on [Asher Feldman’s Lean formalization](https://asherfeldman.com/blog/x-algorithm/) of X’s algorithm, we asked whether improving a tweet could ever hurt its author and discovered that the order in which X applies its penalties makes precisely that possible. We found it by reasoning about how the two penalties interact, [reproduced it in Rust](Reply-Paradox/README.md#reproducing-it-from-probabilities), and then used Lean to prove it, establish the [exact worst-case loss of 25%](#why-exactly-25), and verify our proposed fix under [the model’s assumptions](#what-formal-verification-established).
 
