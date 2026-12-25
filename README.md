@@ -4,7 +4,7 @@
 
 ## TL;DR
 
-**We’ve proved in Lean that a trade-off in X’s ranking algorithm is unnecessary.**
+**We’ve proved in Lean that X can preserve author diversity and still guarantee that improving a reply never lowers your best tweet score.**
 
 We take X’s main objective to be maximizing what it calls [“unregretted user minutes”](https://transparency.x.com/assets/dsa/dsa-sra/dsa-sra-2023/TIUC-DSA-SRA-Report-2023.pdf#page=65), the time you’re glad you spent on X. For You aims to show [recent, relevant tweets](https://help.x.com/en/resources/recommender-systems/for-you-home-timeline-recommendations), [balance familiar accounts with new discoveries](https://committees.parliament.uk/publications/52491/documents/291727/default/#page=19) and give readers enough context to understand replies.
 
