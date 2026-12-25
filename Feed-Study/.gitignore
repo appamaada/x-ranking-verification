@@ -1,0 +1,6 @@
+# Never stage account exports, generated inputs or local executables.
+*.csv
+*.json
+*.jsonl
+inbox/
+search
