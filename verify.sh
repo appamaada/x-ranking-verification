@@ -68,6 +68,7 @@ if [ -n "${X_FORMALIZE:-}" ]; then
     sh "$stage/$ch/replay.sh" "$X_FORMALIZE"
   done
   sh "$root/Pull-Request/check.sh" "$X_FORMALIZE/vendor/x-algorithm"
+  sh "$root/After-Scoring/paradox.sh" "$X_FORMALIZE/vendor/x-algorithm"
 else
   echo 'Skipped upstream integrations. Set X_FORMALIZE to the prepared upstream checkout to include them.'
 fi
