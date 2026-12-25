@@ -44,6 +44,10 @@ In X’s [May release](https://github.com/xai-org/x-algorithm/blob/0bfc2795d308f
 
 Turn that one rule off in X’s latest scorer and the problem disappears. We [improved one tweet in each of 2 million random feeds](Pull-Request/README.md#check-the-numbers) and no author’s best score fell. With the rule on, 38,054 did. This is our reading of the code. We haven’t found a public comment from X.
 
+**Why not just turn it off?** That would fix the flaw, and X [already has a setting for it](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/vm-ranker/params.rs#L277-L282). But X [lists the cut](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/README.md?plain=1#L379) as part of its design. Without it, every reply and repost from an account the reader follows would score a third higher on the main feed.
+
+That can push another author down. Say you have an original at 10 and a reply at 9, and Ada has an original at 5. Today your reply finishes at 4.22 and Ada comes second. With the rule off, [your reply finishes at 5.63](Pull-Request/results.txt#L8) and Ada drops to third. Our fix keeps the cut and leaves this feed alone.
+
 ## Why exactly 25%?
 
 None of your tweets can finish above your highest starting score. Raise any one of those starting scores and the new leader starts at least as high as the old one. It escapes the repetition penalty and keeps at least 75% of its points.
@@ -136,7 +140,7 @@ Opus 5.6, an AI model made by Anthropic, reviewed this repository on 25 December
 
 **What the review didn’t cover.** Opus 5.6 read the main scoring and feed theorems closely. For the other chapters, it checked only that the proofs compile and the tests pass. It couldn’t check our transcription of the 105-tweet feed, X’s live settings or what readers would prefer.
 
-After the review, Opus 5.6 wrote the [pull request to X and its check](Pull-Request/README.md), the [proof about total scores](First-Slot/ReplyParadox/Total.lean), [the back-to-back test](First-Slot/back_to_back.py) and this section. It also drafted the passages here on X’s latest release, the August change, reposts, topic feeds, back-to-back tweets and how the fix affects replies. Those additions haven’t been independently reviewed. This isn’t human peer review or an endorsement by Anthropic.
+After the review, Opus 5.6 wrote the [pull request to X and its check](Pull-Request/README.md), the [proof about total scores](First-Slot/ReplyParadox/Total.lean), [the back-to-back test](First-Slot/back_to_back.py) and this section. It also drafted the passages here on X’s latest release, the August change, why we kept the cut, reposts, topic feeds, back-to-back tweets and how the fix affects replies. Those additions haven’t been independently reviewed. This isn’t human peer review or an endorsement by Anthropic.
 
 ## Reproduce the results
 
