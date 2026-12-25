@@ -1,4 +1,4 @@
-# The reply paradox: a better reply or repost can push your best tweet down on X
+# On X, a great repost or reply can get your original tweet penalized
 
 *By [Sacha](https://github.com/appamaada) and OpenAI Codex. [Reviewed by Opus 5.6](#ai-review).*
 
