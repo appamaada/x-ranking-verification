@@ -21,8 +21,10 @@ git -C "$x" archive --output="$stage/x.tar" "$pin" xai-value-model \
 cd "$stage"
 tar -xf x.tar
 mkdir -p proposed/xai-value-model
-cp xai-value-model/scoring.rs proposed/xai-value-model/
-(cd proposed && git apply "$root/patches/first-slot.patch")
+cp xai-value-model/scoring.rs xai-value-model/weights.rs proposed/xai-value-model/
+(cd proposed && git apply --include="xai-value-model/*" "$root/../Pull-Request/exempt-best-post.patch")
+# Both copies use this struct. The extra flag defaults to false.
+cp proposed/xai-value-model/weights.rs xai-value-model/
 
 # Reuse the stand-ins from replay.rs. Take only the needed declarations from X's
 # files with service dependencies.

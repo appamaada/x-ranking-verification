@@ -1,0 +1,8 @@
+Fresh Charon/Aeneas output matches the checked-in extraction byte for byte.
+'rounding.guarded_score_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rounding.rescore_pair_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rounding.rescore_pair_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rounding.extracted_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rounding.reaches_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rounding.extracted_ranking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rounding.extracted_upgrade' depends on axioms: [propext, Classical.choice, Quot.sound]

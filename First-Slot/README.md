@@ -2,7 +2,9 @@
 
 **Your reply gets better. Both your tweets lose.**
 
-[Try the three tweets](First-Slot.html) · [See the proposed Rust change](patches/first-slot.patch) · [Read the Lean proof about author counts](ReplyParadox/TopK.lean) · [Check the run log](verification.txt)
+[Try the three tweets](First-Slot.html) · [See the original prototype](patches/first-slot.patch) · [Read the Lean proof about author counts](ReplyParadox/TopK.lean) · [Check the run log](verification.txt)
+
+This chapter preserves the original exact rule and the prototype tested against Feldman’s scorer. Rounding can violate the prototype’s guarantees. [The current Rust proposal and its extracted Lean proof](../Pull-Request/README.md) address the two counterexamples.
 
 ## The original problem
 
@@ -47,7 +49,7 @@ For the author-count theorem, group tweets by author, use unique input positions
 
 [The Aeneas integration](integrations/Swap.lean) composes Feldman’s extracted loops with a handwritten traversal and exchange. Lean checks the composition against its specification and verifies that the exchange stays within each author, preserves network factors and transfers the first diversity factor to a maximizer. The refinement assumes the upstream numeric laws, successful fusion and bonuses, multiplication by one as identity, a batch within the 32-bit counter bound, post-offset scoring and no class factors. See `runSwap_spec` for the precise hypotheses.
 
-The exact proofs and general integration proofs use only standard Lean axioms. The concrete float examples use native compilation. We tested the Rust patch against the Lean composition. A fresh extraction of the modified Rust and a proof connecting the entire floating-point implementation to the exact model remain open.
+The exact proofs and general integration proofs use only standard Lean axioms. The concrete float examples use native compilation. We tested the Rust patch against the Lean composition. The [revised PR](../Pull-Request/README.md) has a fresh extraction of its score update. A proof connecting the entire floating-point implementation to the exact model remains open.
 
 | Check | Result |
 |---|---|

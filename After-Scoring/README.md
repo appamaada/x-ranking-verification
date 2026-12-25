@@ -2,7 +2,7 @@
 
 **The first-slot swap can protect diversity in the score ranking for every reply discount, yet lose an author when a later filter picks one tweet per conversation.** Both statements hold for the same scoring rule.
 
-[Two concrete replays](HARNESS.md) · [Rust trace](replay.txt) · [Lean audit](proof-log.txt) · [Proposed patch](patches/first-slot.patch) · [The README’s main example on X’s 24 December release](paradox.txt)
+[Two concrete replays](HARNESS.md) · [Rust trace](replay.txt) · [Lean audit](proof-log.txt) · [Original prototype](patches/first-slot.patch) · [Corrected PR on X’s 24 December release](paradox.txt)
 
 ## The three tweets
 

@@ -44,7 +44,11 @@ fn feed(tweets: &[Tweet], swap: bool) -> Vec<Post> {
         ..Default::default()
     };
     let scores = if swap {
-        proposed::compute_value_scores(&weights(), &context, &inputs).scores
+        let enabled = weights::ValueModelWeights {
+            author_diversity_exempt_best_post: true,
+            ..weights()
+        };
+        proposed::compute_value_scores(&enabled, &context, &inputs).scores
     } else {
         published::compute_value_scores(&weights(), &context, &inputs).scores
     };
@@ -160,4 +164,55 @@ fn main() {
         }
     }
     println!("At 8.125 the outcomes are the same in all 6 input orders.");
+
+    // This tie previously cost one author in the top two, or in the top
+    // fifty when 48 unrelated originals came first.
+    let mut tweets = vec![
+        Tweet {
+            id: YOUR_OTHER,
+            author: 1,
+            start: 1.2,
+            reply_to: Some(SOMEONE_ELSES),
+            repost_of: None,
+        },
+        Tweet {
+            id: ADAS_ORIGINAL,
+            author: 2,
+            start: 0.5625,
+            reply_to: None,
+            repost_of: None,
+        },
+        Tweet {
+            id: YOUR_ORIGINAL,
+            author: 1,
+            start: 0.9,
+            reply_to: None,
+            repost_of: None,
+        },
+    ];
+    for pad in [0usize, 48] {
+        for i in 0..pad {
+            let id = i as u64 + 1000;
+            tweets.push(Tweet {
+                id,
+                author: id,
+                start: 2.0,
+                reply_to: None,
+                repost_of: None,
+            });
+        }
+        let k = pad + 2;
+        for enabled in [false, true] {
+            let result = feed(&tweets, enabled);
+            let count = result
+                .iter()
+                .take(k)
+                .map(|p| p.author_id)
+                .collect::<std::collections::BTreeSet<_>>()
+                .len();
+            assert_eq!(result.len(), tweets.len().min(50));
+            assert_eq!(count, k);
+            println!("Rounded tie, switch {enabled}, top {k}: {count} authors.");
+        }
+    }
 }
