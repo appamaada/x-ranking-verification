@@ -1,6 +1,6 @@
 # The reply paradox
 
-*By [Sacha](https://github.com/appamaada) and OpenAI Codex. [Reviewed by Claude Opus 5.6](#ai-review).*
+*By [Sacha](https://github.com/appamaada) and OpenAI Codex. [Reviewed by Opus 5.6](#ai-review).*
 
 ## TL;DR
 
@@ -55,7 +55,7 @@ For the proofs, we wrote an [exact mathematical model](First-Slot/ReplyParadox/R
 
 Lean checked each step of our proofs. As a cross-check, [Rust and Lean agreed bit for bit on 512 batches](First-Slot/verification.txt#L190). We haven’t proved that the compiled Rust matches our model on every input.
 
-**Which version of X’s code?** Asher’s translation and those 512 batches use [X’s 11 December release](https://github.com/xai-org/x-algorithm/tree/0045f531483f4797cfba9f326aa1faec5931761d). The functions that apply both penalties, and the defaults we use, are identical in the [24 December release](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/xai-value-model/scoring.rs#L393-L572), the latest when we checked on 25 December 2026. In [its review](#ai-review), Claude ran the three tweets above through that release’s Rust scorer, with and without our fix, and got the same scores.
+**Which version of X’s code?** Asher’s translation and those 512 batches use [X’s 11 December release](https://github.com/xai-org/x-algorithm/tree/0045f531483f4797cfba9f326aa1faec5931761d). The functions that apply both penalties, and the defaults we use, are identical in the [24 December release](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/xai-value-model/scoring.rs#L393-L572), the latest when we checked on 25 December 2026. In [its review](#ai-review), Opus 5.6 ran the three tweets above through that release’s Rust scorer, with and without our fix, and got the same scores.
 
 ## Would X want this change?
 
@@ -108,16 +108,16 @@ We [replayed 1,325 historical feeds](Feed-Study/README.md) from 2023 under the t
 
 ## AI review
 
-Claude Opus 5.6, an AI model made by Anthropic, reviewed this repository on 25 December 2026 at commit [273caba](https://github.com/appamaada/x-ranking-verification/tree/273cabad306c82bd109cdfbafa74c7ca6c92851a).
+Opus 5.6, an AI model made by Anthropic, reviewed this repository on 25 December 2026 at commit [273caba](https://github.com/appamaada/x-ranking-verification/tree/273cabad306c82bd109cdfbafa74c7ca6c92851a).
 
 - **Proofs.** It rebuilt all ten Lean chapters. Every audited theorem used only Lean’s standard axioms, apart from the floating-point checks that also trust compiled code.
 - **X’s code.** It ran all seven upstream replays. It also put 2 million random upgrades per setting through X’s Rust scorer, for both the 11 and 24 December releases. The worst loss was 25% with the main feed’s defaults and 37.5% with the topic feed’s.
 - **Our fix.** It wrote its own version of both rules and compared them on 300,000 random feeds within our model’s limits. The fix never lowered an author’s best score after an upgrade or the author count at any cutoff.
 - **Historical feeds.** It reproduced the 1,325-feed results from the original dataset.
 
-**What the review didn’t cover.** Claude read the main scoring and feed theorems closely. For the other chapters, it checked only that the proofs compile and the tests pass. It couldn’t check our transcription of the 105-tweet feed, X’s live settings or what readers would prefer.
+**What the review didn’t cover.** Opus 5.6 read the main scoring and feed theorems closely. For the other chapters, it checked only that the proofs compile and the tests pass. It couldn’t check our transcription of the 105-tweet feed, X’s live settings or what readers would prefer.
 
-After the review, Claude drafted the passages here on X’s latest release, back-to-back tweets and topic feeds, wrote [the back-to-back test](First-Slot/back_to_back.py) and wrote this section. Those additions haven’t been independently reviewed. This isn’t human peer review or an endorsement by Anthropic.
+After the review, Opus 5.6 drafted the passages here on X’s latest release, back-to-back tweets and topic feeds, wrote [the back-to-back test](First-Slot/back_to_back.py) and wrote this section. Those additions haven’t been independently reviewed. This isn’t human peer review or an endorsement by Anthropic.
 
 ## Reproduce the results
 
