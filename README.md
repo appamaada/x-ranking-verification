@@ -4,11 +4,11 @@
 
 ## TL;DR
 
-**We’ve proved in Lean that X can show at least as many different authors as it does now and still guarantee that improving a reply never lowers your best tweet score.**
+**We’ve proved in Lean that X can show at least as many different authors as it does now and still guarantee that improving a reply or repost never lowers your best tweet score.**
 
 We take X’s main objective to be maximizing what it calls [“unregretted user minutes”](https://transparency.x.com/assets/dsa/dsa-sra/dsa-sra-2023/TIUC-DSA-SRA-Report-2023.pdf#page=65), the time you’re glad you spent on X. For You aims to show [recent, relevant tweets](https://help.x.com/en/resources/recommender-systems/for-you-home-timeline-recommendations), balance familiar accounts with new discoveries and give readers enough context to understand replies.
 
-X also penalizes repeated appearances by the same author to keep the feed varied. But the way it applies this penalty means that **raising the starting score of one reply can cut your best final score across all your tweets by as much as 25%.**
+X also penalizes repeated appearances by the same author to keep the feed varied. But the way it applies this penalty means that **raising the starting score of one reply or repost can cut your best final score across all your tweets by as much as 25%.**
 
 We proved that 25% is the exact worst-case loss in the main For You feed. We then devised a change that eliminates it. X already [counts distinct authors](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/home-mixer/side_effects/response_diversity_stats_side_effect.rs#L204-L305) near the top of the feed. We proved that our rule includes at least as many distinct authors as X’s at **every** cutoff. It can occasionally put more tweets by one author [back to back](#would-x-want-this-change). X’s [stated diversity goal](https://committees.parliament.uk/publications/52491/documents/291727/default/#page=19) is to avoid too many of those.
 
@@ -30,7 +30,13 @@ Your original keeps 62.5% of its points. Your reply escapes that penalty but sti
 
 **Ada wins with the same 7.** A penalty for repetition decides what the reader sees, even though there’s no room for a repeat.
 
-Reposts have the same problem. X [gives them the same 25% cut](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/xai-value-model/scoring.rs#L416-L425) as replies.
+## Reposts have the same problem
+
+X [takes the same 25% off reposts](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/xai-value-model/scoring.rs#L416-L425). Make your reply a repost in the example above and no number changes. Your best score still falls from 8 to 6, and our fix still keeps it at 8.
+
+Reposts add a twist. X [counts a repost as your tweet](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/home-mixer/candidate_hydrators/core_data_candidate_hydrator.rs#L173-L175) but [scores it with its predictions for the tweet you shared](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/home-mixer/scorers/phoenix_scorer.rs#L184-L189). If that tweet starts to look better for a reader, your repost can take the exemption and leave your original with the repetition penalty. **Someone else’s tweet can improve and pull your best score down.**
+
+The 25% bound, our fix and its proofs cover any mix of originals, replies and reposts.
 
 ## It looks like a side effect
 
@@ -44,7 +50,7 @@ None of your tweets can finish above your highest starting score. Raise any one 
 
 So your best final score must retain at least 75% of its previous value. [Lean checked that bound](Reply-Paradox/ReplyParadox/Bound.lean#L43-L75). The fall from 8 to 6 shows it’s exact.
 
-**Topic feeds can lose more.** There, X’s [default](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/vm-ranker/params.rs#L295-L300) takes 50% off replies instead of 25%. In the example above, your best score would fall from 8 to 5, a loss of 37.5%. Improving one tweet can’t cost more than that, because each of your other tweets moves down at most one step in the repetition penalty. Our Lean proofs of the 25% bound and the author count don’t cover topic feeds. The proof that our fix protects your best score does.
+**Topic feeds can lose more.** There, X’s [default](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/vm-ranker/params.rs#L295-L300) takes 50% off replies and reposts instead of 25%. In the example above, your best score would fall from 8 to 5, a loss of 37.5%. Improving one tweet can’t cost more than that, because each of your other tweets moves down at most one step in the repetition penalty. Our Lean proofs of the 25% bound and the author count don’t cover topic feeds. The proof that our fix protects your best score does.
 
 ## We kept both penalties
 
@@ -56,7 +62,7 @@ We first assigned repetition penalties in order of what each tweet would score o
 - **The author count can’t fall when we switch rules.** Give both rules the same tweets. At every cutoff, from the first tweet to the whole list, our ranking includes [at least as many distinct authors](First-Slot/ReplyParadox/TopK.lean#L241-L254).
 - **The top scores can’t add up to less.** Pick any cutoff. The final scores above it [total at least as much](First-Slot/ReplyParadox/Total.lean#L162-L166) under our rule as under X’s.
 
-**There’s no new penalty.** The swap moves X’s repetition penalty from your original to your reply. In the example above, your original rises from 5 to 8 and your reply falls from 6 to 3.75. Your better tweet always gains more than the reply loses. On the main feed, the swap only happens when the reply starts level with your original or ahead of it by less than a third. Your best score then gains at most a third.
+**There’s no new penalty.** The swap moves X’s repetition penalty from your original to your reply. In the example above, your original rises from 5 to 8 and your reply falls from 6 to 3.75. Your better tweet always gains more than the reply loses. On the main feed, the swap only happens when the reply starts level with your original or ahead of it by less than a third. Your best score then gains at most a third. The same goes for reposts.
 
 We [proposed the change to X](https://github.com/xai-org/x-algorithm/pull/310) on 25 December 2026, switched off by default. [One script](Pull-Request/README.md) reproduces the numbers in that pull request.
 

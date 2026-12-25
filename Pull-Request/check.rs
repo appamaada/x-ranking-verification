@@ -277,6 +277,7 @@ fn main() {
     for (label, start, repost, cut) in [
         ("Reply at 7.875", 7.875, false, 0.75),
         ("Reply at 8", 8.0, false, 0.75),
+        ("Repost at 7.875", 7.875, true, 0.75),
         ("Repost at 8", 8.0, true, 0.75),
         ("Reply at 8 in a topic feed", 8.0, false, 0.5),
     ] {

@@ -1,6 +1,7 @@
 Three tweets. Final scores for your reply or repost, your original and Ada's original.
   Reply at 7.875. X [3.69140625, 8.0, 7.0], switch on [3.69140625, 8.0, 7.0]
   Reply at 8. X [6.0, 5.0, 7.0], switch on [3.75, 8.0, 7.0]
+  Repost at 7.875. X [3.69140625, 8.0, 7.0], switch on [3.69140625, 8.0, 7.0]
   Repost at 8. X [6.0, 5.0, 7.0], switch on [3.75, 8.0, 7.0]
   Reply at 8 in a topic feed. X [4.0, 5.0, 7.0], switch on [2.5, 8.0, 7.0]
 Five tweets. X ranks CACBC, switch on CABCC.
