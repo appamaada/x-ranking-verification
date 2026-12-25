@@ -222,6 +222,16 @@ theorem pointwise_monotone {ps qs : List Post}
   rw [best_swap hp, best_swap hq, ← best_repaired hp, ← best_repaired hq]
   exact Repair.pointwise_monotone hlen base0 weight0 improve
 
+/-- Posting more never lowers the author's best score. The old posts keep their
+starting scores and weights. Input order may change. -/
+theorem posting_monotone {ps qs : List Post} (h : Nonnegative qs)
+    (sub : ∀ p ∈ ps, p ∈ qs) : best (score ps) ≤ best (score qs) := by
+  rw [best_swap fun p hp => h p (sub p hp), best_swap h]
+  apply peak_le (peak_nonnegative _)
+  intro x hx
+  obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hx
+  exact le_peak (List.mem_map_of_mem (sub p hp))
+
 
 /-! ## Pairwise comparisons
 

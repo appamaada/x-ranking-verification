@@ -10,11 +10,11 @@ X lets only your top tweet keep its full score and marks down the rest. When a r
 
 **How we found it.** Each tweet has a starting score, X’s estimate of its appeal to one reader, and a final score after these penalties. Building on [Asher Feldman’s Lean formalization](https://asherfeldman.com/blog/x-algorithm/) of X’s algorithm, we asked whether raising one tweet’s starting score could ever lower the highest final score among all its author’s tweets. We discovered that the order in which X applies its penalties makes precisely that possible. We found it by reasoning about how the two penalties interact, [reproduced it in Rust](Reply-Paradox/README.md#reproducing-it-from-probabilities), and then used Lean to prove it, establish the [exact worst-case loss of 25%](#why-exactly-25), and verify our proposed fix under [the model’s assumptions](#what-formal-verification-established).
 
-**In X’s published scorer, raising a reply’s or repost’s starting score can cut the highest final score among all your tweets by 25% for a reader who follows you.** That’s [the exact worst case](#why-exactly-25) in our model of the main For You scoring step.
+**In X’s published scorer, posting a reply or repost can cut the highest final score among all your tweets by 25% for a reader who follows you.** This can happen when the new tweet’s starting score is level with your best original’s, or less than a third ahead. It can also happen with a reply or repost you’ve already posted, if X raises its starting score. 25% is [the exact worst case](#why-exactly-25) in our model of the main For You scoring step.
 
-**The fix.** We’ve proved in Lean, for [an exact model](#what-formal-verification-established) of X’s scoring step, that X can show at least as many different authors as it does now and still guarantee that raising one tweet’s starting score never lowers the highest final score among all your tweets. We [proposed it to X](https://github.com/xai-org/x-algorithm/pull/310) on 25 December 2026.
+**The fix.** We’ve proved in Lean, for [an exact model](#what-formal-verification-established) of X’s scoring step, that X can show at least as many different authors as it does now and still guarantee that neither posting another tweet nor raising one tweet’s starting score ever lowers the highest final score among all your tweets. We [proposed it to X](https://github.com/xai-org/x-algorithm/pull/310) on 25 December 2026.
 
-**The first Rust version broke two guarantees through rounding.** It could lose one author in the top 50 or slightly lower the total score. We fixed both failures and [used Lean to verify the two Rust functions that update the scores](Pull-Request/README.md). The ranking guarantees depend on how the surrounding code supplies those scores. Later filters can still change what a reader sees.
+**The first Rust version broke two guarantees through rounding.** We fixed both failures and [used Lean to verify the two Rust functions that update the scores](Pull-Request/README.md).
 
 We take X’s main objective to be maximizing what it calls [“unregretted user minutes”](https://transparency.x.com/assets/dsa/dsa-sra/dsa-sra-2023/TIUC-DSA-SRA-Report-2023.pdf#page=65), the time you’re glad you spent on X. For You aims to show [recent, relevant tweets](https://help.x.com/en/resources/recommender-systems/for-you-home-timeline-recommendations), balance familiar accounts with new discoveries and give readers enough context to understand replies.
 
@@ -78,7 +78,7 @@ That can push another author down. Say you have an original at 10 and a reply at
 
 ## Why exactly 25%?
 
-None of your tweets can finish above your highest starting score. Raise any one of those starting scores and the new leader starts at least as high as the old one. It escapes the repetition penalty and keeps at least 75% of its points.
+None of your tweets can finish above your highest starting score. Raise any one of those starting scores, or post another tweet, and the new leader starts at least as high as the old one. It escapes the repetition penalty and keeps at least 75% of its points.
 
 So your best final score must retain at least 75% of its previous value. [Lean checked that bound](Reply-Paradox/ReplyParadox/Bound.lean#L43-L75). The fall from 8 to 6 shows it’s exact.
 
@@ -92,7 +92,7 @@ We first assigned repetition penalties in order of what each tweet would score o
 
 [Our exact rule](First-Slot/README.md) changes at most two scores per author. We compare your tweets after individual penalties, before any repetition penalty. If the strongest outscores the tweet currently exempt, the two swap repetition penalties. Ties change nothing. Lean proved three properties of this rule in exact arithmetic.
 
-- **Your best score can’t fall when a starting score rises.** It [always equals your highest standalone score](First-Slot/ReplyParadox/Swap.lean#L175-L220). With the tweets and weights fixed, raising a starting score can’t lower that maximum.
+- **Your best score can’t fall when a starting score rises.** It [always equals your highest standalone score](First-Slot/ReplyParadox/Swap.lean#L175-L220). With the tweets and weights fixed, raising a starting score can’t lower that maximum. [Posting another tweet can’t either](First-Slot/ReplyParadox/Swap.lean#L225-L234).
 - **The author count can’t fall when we switch rules.** Give both rules the same tweets. At every cutoff, from the first tweet to the whole list, our ranking includes [at least as many distinct authors](First-Slot/ReplyParadox/TopK.lean#L241-L254).
 - **The top scores can’t add up to less.** Pick any cutoff. The final scores above it [total at least as much](First-Slot/ReplyParadox/Total.lean#L162-L166) under our rule as under X’s.
 
