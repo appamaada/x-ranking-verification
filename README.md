@@ -4,15 +4,27 @@
 
 ## TL;DR
 
+We used **formal verification** to prove when a change to X’s ranking rules protects authors and how far we could reduce repetition in a real feed. Lean, a computer program that checks mathematical proofs, verified each step.
+
 **Can a better reply hurt your ranking?** Yes. In a controlled test of X’s published code, your original tweet ranked **1st**. We increased one number, the predicted chance that a reader would respond to your reply. Now **100 other authors outranked both of your tweets**.
 
-X penalized your original for repeating an author, then penalized your reply for being a reply. We changed which tweet gets the first penalty and proved in Lean that this prevents the drop at the scoring stage. Later filters can still undo the fix.
+X gave your reply the only spot exempt from the repeat-author penalty. Your original lost points, and the reply still paid its own penalty. We changed which tweet gets the first penalty and proved in Lean that this prevents the drop at the scoring stage. Later filters can still undo the fix.
 
 **Can we make a real feed less repetitive without replacing any tweets?** Yes. In Sacha’s For You feed, the same author appeared at positions 34 and 36. We moved just five tweets in an offline copy of that 105-tweet feed. Afterwards, **every 12 consecutive tweets came from 12 different authors**.
 
 We proved that 12 was the best possible under three rules. No tweet could move more than ten places. Each author kept their first spot. Each author’s own tweets stayed in order.
 
 [Start with the three tweets](Reply-Paradox/README.md) · [Inspect the final proof](Rolling-Windows/Main.lean) · [Reproduce the results](#reproduce-the-results)
+
+## What did formal verification add?
+
+**One example can expose a flaw.** We reproduced the 100-place drop in X’s published Rust code and [ran the same case in Lean](First-Slot/integrations/AgainstAeneas.lean#L80) using the [Lean translation of the adapted Rust scorer](https://github.com/AsherFeldman1/x-formalize/tree/ed4238b3299c82c44b2d837b2315d9337d9e3ce1) from Asher Feldman’s project. That establishes that the drop can happen in this configuration. It tells us nothing about how often it happens.
+
+**A fix has to work beyond that example.** We [reused Feldman’s scoring routines](First-Slot/integrations/Swap.lean) to model the change. We then wrote a [mathematical model](First-Slot/ReplyParadox/Swap.lean#L205) of our rule. Give an author any number of tweets with nonnegative scores and weights. Hold the weights and discount schedule fixed. Lean checked our proof that raising any of those scores can never lower the author’s best final score. Under the [conditions of our second proof](First-Slot/ReplyParadox/TopK.lean#L251), the first 10 tweets still show at least as many authors as before, and the same holds for any other cutoff. Both guarantees apply before conversation filtering.
+
+**Could a different ordering guarantee 13 distinct authors in a row?** Lean checked that [our search covered every legal reordering](Rolling-Windows/Reduction.lean) of the 105 posts. The [spacing proof](Rolling-Windows/Spacing.lean) establishes two facts under the ten-place limit. Our ordering works for every stretch of 12. Every allowed ordering has at least one stretch of 13 with a repeated author. Together, those facts prove that 12 is optimal for this feed.
+
+These proofs apply to the stated models. We separately [compared Rust and Lean on 512 batches](First-Slot/verification.txt). Agreement on those tests leaves open whether the compiled Rust code and the model agree on every possible input.
 
 ## 1. How a better reply costs you a hundred places
 
