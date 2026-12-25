@@ -1,0 +1,7 @@
+name = "Diminishing"
+version = "1.0.0"
+defaultTargets = ["Proof"]
+
+[[lean_lib]]
+name = "Proof"
+

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The price of keeping your best tweet</title>
+<style>
+:root{--ink:#172e31;--sub:#425b5c;--paper:#f8f8f4;--green:#006654;--mint:#e1f3eb;--orange:#9a4016;--peach:#ffecdd;--edge:#cad5cf}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.49 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{width:min(944px,92%);margin:clamp(22px,5vw,58px) auto}
+h1,h2,.num{font:normal clamp(40px,6.1vw,66px)/1.07 Georgia,serif;letter-spacing:-.043em;margin:12px 0}
+h2{font-size:clamp(29px,4vw,41px)}h3{font-size:18px;margin:0 0 7px}p{margin:10px 0;max-width:76ch}b,strong{font-weight:690}
+.label{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:var(--green)}.row,.head{display:flex;align-items:center;justify-content:space-between;gap:12px}.head{border-bottom:1px solid;padding-bottom:14px;margin-bottom:22px}
+.head span:last-child{color:var(--sub);font-size:13px}.lede{font-size:clamp(18px,2.4vw,22px);max-width:62ch}.box{padding:clamp(16px,2.6vw,27px);border:1px solid var(--edge);background:white;border-radius:15px;margin-top:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.tweets{margin-top:20px}.thread{border-left:2px solid var(--edge);padding-left:16px}.tweet{padding:10px 0 0}.tweet span{color:var(--sub);font-size:15px;display:block}.tweet b{display:flex;justify-content:space-between;gap:8px}.tweet em,output{font-style:normal;color:var(--green);font-weight:740}
+#slider{width:100%;margin:16px 0 10px;accent-color:var(--green);cursor:pointer}button{background:white;border:1px solid #9aafaa;color:var(--ink);border-radius:8px;cursor:pointer;font:600 14px system-ui,sans-serif;min-height:39px;padding:8px 12px}
+button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}button:hover{box-shadow:inset 0 0 0 1px var(--green)}
+:focus-visible{outline:3px solid #a35416;outline-offset:3px}input{min-height:25px}output{font-size:28px;line-height:1}
+.compare{margin:20px 0 12px;gap:12px}.option{background:var(--mint);color:var(--green);padding:16px;border-radius:12px}.option:last-child{background:var(--peach);color:var(--orange)}.option .num{font-size:44px;margin:6px 0}.option small{display:block;color:var(--ink);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:right;padding:10px 3px;border-bottom:1px solid #dfe5e1}th{font-size:13px;color:var(--sub);font-weight:600}th:first-child,td:first-child{text-align:left}td:first-child{font-weight:650}td:last-child{font-weight:700}section{border-top:1px solid var(--ink);padding-top:18px;margin-top:36px}
+#why{font-size:16px;min-height:3em;margin:15px 0 0}.muted,footer{font-size:14px;color:var(--sub)}.note{border-left:3px solid var(--green);padding-left:16px;margin:18px 0}details{border-top:1px solid var(--edge);margin-top:18px;padding-top:14px}summary{cursor:pointer;font-weight:670}a{color:var(--green);text-underline-offset:3px}.rate{color:var(--green);font:normal clamp(48px,8vw,82px)/1 Georgia,serif;letter-spacing:-.04em}
+#chart{display:block;width:100%;height:auto}.plot{padding:8px 8px 13px}.plot p{margin:0 14px}.break{margin-top:18px}.legend{display:flex;flex-wrap:wrap;gap:14px;padding:8px 14px 0;font:650 14px system-ui}.legend span:first-child{color:var(--green)}.legend span:nth-child(2){color:var(--orange)}
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--edge)}@media(max-width:620px){.tweets{grid-template-columns:1fr}.thread{padding-left:12px}.head{align-items:flex-start}.head span:last-child{font-size:11px;text-align:right}.option{padding:12px}.option .num{font-size:34px}.option b{font-size:15px}.option small,table,th{font-size:12px}.compare{gap:7px}.box{padding:14px}button{padding:7px 8px;font-size:12px}.row{gap:5px}.plot{padding:3px}.plot p{margin:0 10px 10px}.legend{font-size:12px;gap:10px}.option small{min-height:36px}#why{min-height:6em}}
+@media print{body{background:white;font-size:13px}.box,.option,table,.thread,section{break-inside:avoid}button,input{display:none}main{margin:0 auto}h1{font-size:36px}}
+</style></head>
+<body><main>
+<div class="head"><span class="label">The reply paradox</span><span>3 tweets &nbsp; / &nbsp; 2 threads &nbsp; / &nbsp; 2 places</span></div>
+<h1>The price of keeping your best tweet</h1>
+<p class="lede">You improve a reply. Your original tweet disappears. Could a better algorithm keep it without giving up a single point of feed value?</p>
+<div class="grid tweets">
+<div class="thread"><div class="label">Thread A · Pick one</div>
+<div class="tweet"><b>Sacha <em>56</em></b><span>“I found a bug in the feed.”</span></div>
+<div class="tweet"><b>↳ Ada <em>45</em></b><span>“Can you give me a small example?”</span></div></div>
+<div class="thread"><div class="label">Thread B · Always shown</div>
+<div class="tweet"><b>Sacha <em id="ys">24</em></b><span>“Try improving just one reply.”</span></div><p class="muted">Only this score changes. Each score already includes the individual reply discount.</p></div>
+</div>
+<div class="box">
+<div class="row"><label for="slider"><b>Your reply in thread B</b></label><output id="y" for="slider">24</output></div>
+<input id="slider" type="range" min="24" max="48" step="1" value="24">
+<div class="row" id="presets"><button data-v="24">24 · Before</button><button data-v="36">36 · Strict gain</button><button data-v="48">48 · After</button></div>
+<div class="grid compare">
+<div class="option"><b>Keep your original</b><div class="num" id="both">71</div><small id="fb">56 + 62.5% × 24</small></div>
+<div class="option"><b>Show Ada instead</b><div class="num" id="split">69</div><small id="fs">45 + 24</small></div>
+</div>
+<p class="muted">Each author’s strongest displayed tweet earns full value. Their second earns 62.5%. These are the only two possible full pages.</p>
+<table aria-label="Comparison of policies"><thead><tr><th>Rule</th><th>Thread A</th><th>Your best</th><th>Page value</th></tr></thead><tbody id="results"></tbody></table>
+<p id="why" aria-live="polite"></p>
+</div>
+<section>
+<div class="label">01 &nbsp; / &nbsp; Why the switch is forced</div>
+<h2>Both endpoints have a unique winner.</h2>
+<p>At 24, your original wins by two points. At 48, Ada wins by seven. X’s scoring and conversation filter pick the better page at both ends. Matching those totals forces every competing rule to make the same switch.</p>
+<div class="box plot">
+<div class="legend"><span>━━ Two of yours</span><span>┅┅ You and Ada</span><span>● Current reply</span></div>
+<svg id="chart" viewBox="0 0 650 253" role="img" aria-label="Page values as your reply rises from 24 to 48. The pages tie at 29 and one third. The published rule changes after 42."></svg>
+<p class="muted">The best page changes at 29⅓. The published rule waits until your reply passes 42. Between those thresholds, switching earlier gains value.</p>
+</div>
+<p class="note"><strong>Why 42?</strong> The reply keeps 75% of its starting score. Above 42, its starting score beats your original’s 56. It takes your first author slot, so the original falls to 35 and loses to Ada’s 45. At equal starting scores this demo favors the original.</p>
+<p>The result survives every reply multiplier strictly between zero and one and every second-tweet multiplier from zero up to, but excluding, one. The scores needed for the example can change. A separate five-tweet proof works when every candidate is a reply.</p>
+</section>
+<section>
+<div class="label">02 &nbsp; / &nbsp; What we can keep</div>
+<h2>Protect the person’s place in the feed.</h2>
+<p>Pick the highest-value page. For each winning author, calculate the best full page available without them. Put the author whose absence would cost most first. Give each author one place before showing repeats. Keep a fixed rule for ties.</p>
+<p>If only your tweets improve, the best page without you stays the same. The best page without anyone else can only improve. You cannot disappear or slip behind another author. The proof allows any fixed collection of feasible pages.</p>
+<p class="note">In this example every page needs your reply in thread B. You stay first under this rule. At 36, pairing you with Ada earns <b>81</b> instead of <b>78.5</b>, but the best tweet of yours on the page falls from 56 to 36.</p>
+<details><summary>What if every tweet has its own thread?</summary>
+<p>Then all three protections are free under this objective. Apply individual discounts first. For each author, order tweets strongest first and apply the diminishing multipliers in that order. Take the highest resulting scores overall. Lean verifies optimality, visibility, first position and the best displayed score, including ties.</p></details>
+</section>
+<section>
+<div class="label">03 &nbsp; / &nbsp; What all three guarantees cost</div>
+<h2>The best possible worst-case guarantee</h2>
+<div class="rate">86.93%</div>
+<p>For this three-tweet arrangement, one rule always gets at least this fraction of the highest possible value. No fully protective rule can beat the exact bound below even when compared only to the published baseline. This is a worst case over <b>all</b> nonnegative scores in this arrangement. It says nothing about average loss on a live feed.</p>
+<p>Keep your original when Ada’s score is at most 86.93% of its score, using the exact boundary below. Otherwise choose Ada. Always show you first. The choice in thread A never depends on your reply in B.</p>
+<details><summary>Where does 86.93% come from?</summary>
+<p>Normalize your original to 1. Let Ada score <i>a</i> and the repeat multiplier be <i>d</i>. Your reply can start near zero and end just below 1. If we keep your original at the start, protecting its score forces us to keep it at the end.</p>
+<p>Choosing Ada early can leave us with a fraction close to <i>a</i>. Keeping the original late can leave us with a fraction close to (1 + <i>d</i>) / (1 + <i>a</i>). The bounds meet at <b>r(1 + r) = 1 + d</b>. With d = 5/8 we get r = (√7.5 − 1) / 2 ≈ 0.869306394. The Lean proof checks a matching lower bound for every score, including zero and ties.</p></details>
+</section>
+<footer><strong>Scope.</strong> Synthetic scores, fixed eligible tweets, one per thread, no later reranking. We apply diminishing returns to the tweets that make the page. X assigns its repeat discounts in the candidate pool. The page objective is our interpretation of that design. It does not measure reader satisfaction. The demo uses the <a href="https://github.com/xai-org/x-algorithm/blob/0045f531483f4797cfba9f326aa1faec5931761d/xai-value-model/scoring.rs">published scorer</a> and <a href="https://github.com/xai-org/x-algorithm/blob/0045f531483f4797cfba9f326aa1faec5931761d/home-mixer/filters/dedup_conversation_filter.rs">thread filter</a> as references. All calculations run locally.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function evaluate(y){
+ const both=56+5*y/8, split=45+y;
+ return {both,split,published:y>42,optimum:split>both,cut:8*45*(45+56)>13*56*56};
+}
+function draw(y,b,s){
+ const X=u=>55+(u-24)*23.5,Y=v=>211-5.3*(v-65);
+ const line=(x,y,r,t,c,w=1,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+r+'" y2="'+t+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
+ const label=(x,y,text,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="18" fill="#435b5b">'+text+'</text>';
+ let z='';
+ for(const v of [70,80,90])z+=line(55,Y(v),619,Y(v),'#d0dbd6')+label(43,Y(v)+6,v,'end');
+ for(const t of [24,30,36,42,48])z+=label(X(t),239,t);
+ for(const [u,t] of [[88/3,'29⅓ · tie'],[42,'42 · X cutoff']])z+=line(X(u),35,X(u),211,'#7c8e8d',1.3,'4 4')+label(X(u),25,t);
+ z+=line(55,Y(71),619,Y(86),'#006654',4)+line(55,Y(69),619,Y(93),'#a44216',4,'10 5');
+ z+=line(X(y),38,X(y),211,'#203738',1.6);
+ for(const [v,c] of [[b,'#006654'],[s,'#a44216']])z+='<circle cx="'+X(y)+'" cy="'+Y(v)+'" r="6.8" fill="'+c+'" stroke="white" stroke-width="2"/>';
+ $('chart').innerHTML=z;
+}
+function render(){
+ const y=+$('slider').value,m=evaluate(y), {both:b,split:s}=m;
+ $('ys').textContent=$('y').textContent=y;
+ $('both').textContent=b;$('split').textContent=s;
+ $('fb').textContent='56 + 62.5% × '+y;$('fs').textContent='45 + '+y;
+ $('results').innerHTML=[['X components',m.published],['Maximize value',m.optimum],['Protect all three',m.cut]].map(([label,split])=>'<tr><td>'+label+'</td><td>'+(split?'Ada':'Sacha')+'</td><td>'+(split?y:56)+'</td><td>'+(split?s:b)+'</td></tr>').join('');
+ $('why').textContent=!m.optimum?'Keeping your 56 wins by '+(b-s)+' points. Every rule shown agrees.':!m.published?'Choosing Ada gains '+(s-b)+' points over X. Your best displayed score would fall from 56 to '+y+'.':'X now picks the unique best pair. Protecting your 56 costs '+(s-b)+' points on this page.';
+ document.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(+button.dataset.v===y)));
+ draw(y,b,s);
+}
+$('slider').addEventListener('input',render);
+document.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{$('slider').value=button.dataset.v;render()}));
+render();
+</script></body></html>

@@ -1,0 +1,43 @@
+X 0045f531483f4797cfba9f326aa1faec5931761d
+x-formalize ed4238b3299c82c44b2d837b2315d9337d9e3ce1
+rustc 1.88.0 (6b00bc388 2025-06-23)
+
+Cached, Sacha reply input 32
+  Entering conversation filter: Sacha 56.00000000 -> Ada-reply 45.00000000 -> Sacha-reply 15.00000000
+  Returned: Sacha 56.00000000 -> Sacha-reply 15.00000000
+  Page value with two Sacha tweets 71.00000000, with Ada 69.00000000.
+
+Cached, Sacha reply input 48
+  Entering conversation filter: Sacha 56.00000000 -> Ada-reply 45.00000000 -> Sacha-reply 22.50000000
+  Returned: Sacha 56.00000000 -> Sacha-reply 22.50000000
+  Page value with two Sacha tweets 78.50000000, with Ada 81.00000000.
+
+Cached, Sacha reply input 64
+  Entering conversation filter: Sacha-reply 48.00000000 -> Ada-reply 45.00000000 -> Sacha 35.00000000
+  Returned: Sacha-reply 48.00000000 -> Ada-reply 45.00000000
+  Page value with two Sacha tweets 86.00000000, with Ada 93.00000000.
+
+Prediction, Sacha reply input 32
+  Entering conversation filter: Sacha 2.80100000 -> Ada-reply 2.25075000 -> Sacha-reply 0.75046875
+  Returned: Sacha 2.80100000 -> Sacha-reply 0.75046875
+  Page value with two Sacha tweets 3.55146875, with Ada 3.45150000.
+
+Prediction, Sacha reply input 48
+  Entering conversation filter: Sacha 2.80100000 -> Ada-reply 2.25075000 -> Sacha-reply 1.12546875
+  Returned: Sacha 2.80100000 -> Sacha-reply 1.12546875
+  Page value with two Sacha tweets 3.92646875, with Ada 4.05150000.
+
+Prediction, Sacha reply input 64
+  Entering conversation filter: Sacha-reply 2.40075000 -> Ada-reply 2.25075000 -> Sacha 1.75062500
+  Returned: Sacha-reply 2.40075000 -> Ada-reply 2.25075000
+  Page value with two Sacha tweets 4.30146875, with Ada 4.65150000.
+
+72 checks passed, covering all six focal input orders both alone and on 35-post pages. Cached scores and fresh synthetic predictions both passed.
+All replies, Cached, raised=false, returned IDs [300, 100, 401], four utilities [128.250000, 126.750000, 59.812500, 61.125000]
+All replies, Cached, raised=true, returned IDs [300, 402, 401], four utilities [139.500000, 144.750000, 90.000000, 104.250000]
+All replies, Prediction, raised=false, returned IDs [300, 100, 401], four utilities [6.414469, 6.339750, 2.992172, 3.058219]
+All replies, Prediction, raised=true, returned IDs [300, 402, 401], four utilities [6.976969, 7.239750, 4.501547, 5.214469]
+480 extra all-reply checks passed. All 120 permutations agreed in each case.
+Independent threads, Cached. Last two published IDs [200, 401], focal utility 13.075000, achievable 15.000000.
+Independent threads, Prediction. Last two published IDs [200, 401], focal utility 0.655500, achievable 0.752000.
+12 extra independent-thread checks passed. Total checks: 564.

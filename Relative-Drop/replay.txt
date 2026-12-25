@@ -1,0 +1,12 @@
+X 303c941ad2758d42e51c1224782d25782e9dcdb6
+x-formalize ed4238b3299c82c44b2d837b2315d9337d9e3ce1
+rustc 1.88.0 (6b00bc388 2025-06-23)
+P Cached | adjusted winners Sacha 56.00000000 -> Dan 29.37500000 | page values SD SS AD AS DD DS [103.000000, 71.000000, 101.000000, 78.000000, 69.500000, 60.000000]
+Q Cached | adjusted winners Ada-reply 54.00000000 -> Dan 47.00000000 | page values SD SS AD AS DD DS [103.000000, 84.125000, 101.000000, 99.000000, 65.750000, 75.000000]
+M Cached | adjusted winners Ada-reply 54.00000000 -> Sacha-reply 45.00000000 | page values SD SS AD AS DD DS [103.000000, 84.125000, 101.000000, 99.000000, 69.500000, 81.000000]
+T Cached | adjusted winners Ada-reply 54.00000000 -> Sacha-reply 51.00000000 | page values SD SS AD AS DD DS [103.000000, 87.875000, 101.000000, 105.000000, 69.500000, 87.000000]
+P Prediction | adjusted winners Sacha 2.80100000 -> Dan 1.46937500 | page values SD SS AD AS DD DS [5.152000, 3.551469, 5.051750, 3.901500, 3.476469, 3.001500]
+Q Prediction | adjusted winners Ada-reply 2.70075000 -> Dan 2.35100000 | page values SD SS AD AS DD DS [5.152000, 4.207719, 5.051750, 4.951500, 3.288969, 3.751500]
+M Prediction | adjusted winners Ada-reply 2.70075000 -> Sacha-reply 2.25075000 | page values SD SS AD AS DD DS [5.152000, 4.207719, 5.051750, 4.951500, 3.476469, 4.051500]
+T Prediction | adjusted winners Ada-reply 2.70075000 -> Sacha-reply 2.55075000 | page values SD SS AD AS DD DS [5.152000, 4.395219, 5.051750, 5.251500, 3.476469, 4.351500]
+Passed 1920 five-tweet checks, 12 two-place and 48 three-place diversity checks.

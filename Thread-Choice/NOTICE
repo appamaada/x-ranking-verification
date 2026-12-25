@@ -1,0 +1,17 @@
+Thread Choice
+
+This experiment builds on Asher Feldman's x-formalize (Apache-2.0),
+https://github.com/AsherFeldman1/x-formalize/tree/ed4238b3299c82c44b2d837b2315d9337d9e3ce1
+and xai-org/x-algorithm (Apache-2.0),
+https://github.com/xai-org/x-algorithm/tree/0045f531483f4797cfba9f326aa1faec5931761d
+
+patches/first-slot.patch modifies the post-offset path in xai-value-model/scoring.rs.
+replay.sh selects declarations from the pinned repositories and compiles
+them with the original selected components, a patched scorer and local
+stand-ins in replay.rs. No change is made to either upstream repository.
+Both upstream repositories distribute the Apache-2.0 license in LICENSE.
+No endorsement from X, xAI or Asher Feldman is implied.
+
+The earlier patch is a comparison case only. The new selector is in
+choice.rs. The visibility adapter is in deferred.rs. All input tweets
+are synthetic. This experiment makes no live requests to X.

@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Slot · The Reply Paradox</title>
+<meta name="description" content="A three-card challenge and a scoring experiment based on X’s published ranking rules.">
+<style>
+:root{--ink:#1d211e;--muted:#595c54;--sheet:#f8f6ec;--rule:#c9c7bc;--red:#b6341d;--a:#ff8964;--b:#a6bbfa;--c:#eddb68;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--serif:'Iowan Old Style','Palatino Linotype',Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px;background:var(--sheet);color:var(--ink)}
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+button,input{font:inherit;color:inherit}
+button,a,input,label{touch-action:manipulation}
+button,label,input{cursor:pointer}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--red)}
+button{border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,.switch input:focus-visible+span{outline:3px solid #2655bd;outline-offset:4px}
+[hidden]{display:none!important}
+main,header,footer{width:min(946px,92%);margin:auto}
+header,nav,.identity,.section,.cap,.callout,.score,.rank,.ruleline,.postmeta,.duelhead,.barname,.setting,.winner,footer{display:flex;align-items:center;justify-content:space-between}
+header{height:68px;border-bottom:1px solid var(--ink)}
+.identity{gap:9px}
+.identity svg{width:26px;height:26px}
+.mono,.identity,.section,.cap .base,.postmeta,.pick,.tag,nav,.barname,.numbers,.winner,.status,.oneliner,.outcome{font:600 12px/1.4 var(--mono);letter-spacing:.065em;text-transform:uppercase}
+nav{gap:28px;letter-spacing:0}
+nav a,.identity{text-decoration:none}
+#play{padding:clamp(28px,5vh,58px) 0 42px}
+h1,h2,p{margin:0}
+h1,h2,.duelhead strong,.cap .id,.display,.quote,.winner strong{font-family:var(--serif);font-weight:500;letter-spacing:-.043em;line-height:1.04}
+h1{text-align:center;font-size:clamp(48px,7vw,80px);letter-spacing:-.055em}
+em{color:var(--red)}
+.intro{font-size:clamp(16px,1.9vw,19px);text-align:center;margin:13px auto 28px;color:#43463e}
+.cards,.cycle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,25px)}
+.card{position:relative;display:flex;flex-direction:column;text-align:left;background:#fffef8;border:1.5px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);transition:transform .18s ease,box-shadow .18s ease,opacity .18s ease;overflow:hidden}
+.A{--tint:var(--a)}
+.B{--tint:var(--b)}
+.C{--tint:var(--c)}
+.art{position:relative;width:100%;background:var(--tint);display:grid;place-items:center;aspect-ratio:1.65;border-bottom:1.5px solid var(--ink);isolation:isolate}
+.art:before{content:'';position:absolute;inset:0;opacity:.13;background:radial-gradient(var(--ink) .7px, transparent .85px) 1px 2px/5px 5px;z-index:-1}
+.art>svg{width:62%;max-height:100%;overflow:visible;transform:translateY(4%);transition:transform .2s ease}
+.cap{position:absolute;top:11px;left:15px;right:15px;align-items:flex-start;z-index:1}
+.cap .id{font-weight:bold;font-size:30px}
+.cap .base{padding-top:5px;font-size:12px}
+.textbox{padding:17px 18px 14px;display:flex;flex-direction:column;flex:1;width:100%}
+.postmeta{justify-content:flex-start;gap:6px;color:#53564d;letter-spacing:.03em}
+.quote{font-size:clamp(20px,2.05vw,24px);line-height:1.14;letter-spacing:-.025em;min-height:2.55em;margin:8px 0 12px;text-wrap:pretty;flex:1}
+.pick{border-top:1px solid var(--rule);padding-top:12px;display:flex;justify-content:space-between;align-items:center}
+.pick b{font-size:1.1em;letter-spacing:0}
+.arrow{font:21px/16px sans-serif}
+.card.dim{opacity:.55;box-shadow:0 2px 0 var(--ink)}
+.card.mine{box-shadow:0 4px 0 var(--red);border-color:var(--red)}
+.card.mine .pick{color:var(--red)}
+.card.cpu{box-shadow:0 5px 0 var(--ink)}
+.card.cpu .pick{background:var(--ink);color:white;margin:-1px -18px -14px;padding:13px 18px 14px}
+@media (hover:hover){.card:hover{transform:translateY(-5px);box-shadow:0 8px 0 var(--ink);opacity:1}.card:hover svg{transform:translateY(0) rotate(-4deg)}}
+.card:active{transform:translateY(3px);box-shadow:none}
+.oneliner{padding:23px 0 0;text-align:center;color:var(--muted);font-size:11px}
+.callout{padding:24px 0 12px;gap:18px}
+.duelhead{gap:16px;justify-content:flex-start}
+.duelhead strong{font-size:30px}
+#reason{margin-top:5px;font-size:15px;color:var(--muted)}
+.outline,.filled{display:inline-flex;align-items:center;justify-content:center;min-height:42px;border:1px solid var(--ink);border-radius:24px;padding:8px 17px;font-size:14px;font-weight:600;white-space:nowrap;transition:background .15s ease}
+.outline:hover,.outline.active,.filled{background:var(--ink);color:var(--sheet)}
+.filled:hover{background:#41463e}
+details{border-top:1px solid var(--rule)}
+summary{list-style:none;padding:16px 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-weight:600;gap:15px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font:22px/1 var(--mono)}
+details[open] summary:after{content:'−'}
+.details-text{max-width:760px;margin:0 0 18px;color:var(--muted);font-size:15px}
+.cycle{margin:0 0 16px}
+.match{padding:12px 4px 15px;border:1px solid var(--rule);border-radius:10px;text-align:center}
+.match:hover{border-color:var(--ink)}
+.token{display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;border:1px solid var(--ink);border-radius:50%;background:var(--tint);font:bold 17px var(--serif)}
+.match .mono{font-size:11px}
+.match small{display:block;color:var(--muted);font:13px var(--mono);margin-top:8px}
+#lab{border-top:1px solid var(--ink);padding:24px 0 40px}
+.section{color:var(--red);font-size:11px}
+.section a{color:var(--muted)}
+h2{font-size:clamp(34px,4.65vw,54px);max-width:840px;text-wrap:balance;margin:22px 0 14px}
+.subtitle{max-width:710px;color:#484c44}
+.panel{border:1.5px solid var(--ink);border-radius:15px;background:#fffef8;margin:24px 0 22px;overflow:hidden}
+.control{display:grid;grid-template-columns:1fr 1.28fr;gap:0}
+.knob{padding:25px;border-right:1px solid var(--rule)}
+.setting{font-weight:600;gap:8px}
+.display{font-size:36px;font-variant-numeric:tabular-nums}
+input[type=range]{accent-color:var(--ink);width:100%;display:block;min-height:32px;margin:10px 0 4px}
+.presets{display:flex;gap:10px;margin-bottom:24px}
+.presets button{flex:1;padding:8px 6px;min-width:0;font:600 16px/1.3 var(--mono)}.presets button small{display:block;margin-left:5px;font:500 11px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.presets .outline{border-radius:11px}
+.switch{display:flex;border:1px solid var(--ink);border-radius:30px;padding:3px;margin:10px 0 4px}
+.switch label{position:relative;flex:1;text-align:center}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch span{display:block;border-radius:26px;font-size:14px;font-weight:600;padding:8px 4px;white-space:nowrap}
+.switch input:checked+span{background:var(--ink);color:white}
+.hint{font-size:14px;color:var(--muted);margin:10px 0 0;line-height:1.42}
+.readout{padding:28px;align-self:center}
+.winner{margin:0 0 20px;gap:10px}
+.winner strong{font-size:28px;text-transform:none;letter-spacing:-.035em;text-align:right}
+.rank{gap:12px}
+.rank+.rank{margin-top:18px}
+.rank .token{width:33px;height:33px;flex-shrink:0}
+.metric{flex:1}
+.barname{font-size:11px;margin-bottom:6px;gap:8px;letter-spacing:.03em}
+.barname b{font-size:14px;letter-spacing:0}
+.track{height:10px;border-radius:8px;overflow:hidden;background:#ecebe2}
+.track div{height:100%;background:var(--tint);border-radius:8px;transition:width .25s ease}
+.numbers{margin-top:4px;font-size:11px;color:var(--muted);letter-spacing:0;text-transform:none;font-weight:500}.formula{font-size:11px;color:var(--muted);font-family:var(--mono);letter-spacing:0;white-space:nowrap;margin-top:12px}.math{white-space:nowrap;font-family:var(--serif);font-size:1.15em;color:var(--ink)}
+.diagnosis{padding:19px 25px;border-top:1px solid var(--rule);background:#f2f0e5;font-size:16px;min-height:86px}
+.note{font-size:15px;max-width:800px;color:var(--muted);margin:0 0 22px}
+.note strong{color:var(--ink)}
+.note p+p{margin-top:12px}
+footer{border-top:1px solid var(--ink);align-items:flex-start;gap:16px;padding:20px 0 28px;color:var(--muted);font-size:13px}
+footer p{max-width:520px}
+footer div{display:flex;gap:18px;white-space:nowrap}
+@media(max-width:840px){
+.textbox{padding:14px}
+.cap{left:10px;right:10px;top:6px}
+.cap .base{font-size:10px}
+.card.cpu .pick{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}
+.pick,.postmeta{font-size:11px}
+.knob,.readout{padding:18px}
+.control{grid-template-columns:1fr 1.12fr}
+.winner strong{font-size:24px}
+}
+@media(max-width:680px){
+header,main,footer{width:min(92%,500px)}
+header{height:55px}
+.identity svg{width:22px;height:22px}
+.identity,.section,nav{font-size:10.5px}
+nav a:first-child{display:none}
+#play{padding:28px 0 26px}
+h1{font-size:clamp(37px,9vw,52px);line-height:1.02;max-width:9em;margin:auto}
+h1 em{display:block}
+.intro{margin:13px auto 21px;max-width:330px;font-size:16px;line-height:1.35;text-wrap:balance}
+.cards{grid-template-columns:1fr;gap:13px}
+.card{flex-direction:row;align-items:stretch;box-shadow:0 3px 0 var(--ink);border-radius:12px}
+.art{flex:0 0 28%;aspect-ratio:auto;min-height:109px;border-bottom:0;border-right:1px solid var(--ink)}
+.art>svg{width:87%;max-width:102px;transform:translateY(6%)}
+.cap{top:5px;left:8px;right:8px}
+.cap .base{font-size:10px;padding-top:3px}
+.cap .id{font-size:20px}
+.textbox{padding:11px 13px 10px;min-width:0}
+.quote{font-size:clamp(18px,4.55vw,21px);line-height:1.09;min-height:0;margin:6px 0 9px}
+.pick{padding-top:7px}
+.card.cpu .pick{margin:0 -13px -10px;padding:7px 13px 10px}
+.callout{padding:19px 0 14px;align-items:flex-start;gap:8px}
+.callout button{font-size:13px;padding:8px 12px;min-height:37px}
+.duelhead strong{font-size:24px}
+#reason{font-size:14px;line-height:1.38}
+.oneliner{font-size:10px;padding:18px 0 0}
+summary{font-size:15px}
+.cycle{gap:5px}
+.match .token{width:23px;height:23px;font-size:14px}
+.match .mono{font-size:9px;letter-spacing:0}
+.match small{font-size:10.5px}
+.match{padding:10px 0}
+.control{grid-template-columns:1fr}
+.knob{border-right:0;border-bottom:1px solid var(--rule)}
+.readout{padding-bottom:22px}
+.presets{margin-bottom:20px}
+#lab{padding:20px 0}
+h2{margin-top:16px}
+.diagnosis{padding:16px 18px;font-size:15px}
+footer{flex-direction:column}
+}
+@media(max-width:355px){
+.presets button {display:block}.presets button small{margin-left:0}.formula{font-size:10px;white-space:normal}
+nav,.identity{font-size:9px}
+.cap .base{font-size:8px}
+.match .token{font-size:12px;width:19px;height:19px}
+.textbox{padding-left:10px;padding-right:10px}
+.quote{font-size:17px}
+.display{font-size:31px}
+.knob,.readout{padding:13px}
+.switch span,.outline{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+#story{padding:clamp(28px,5vh,52px) 0 32px}
+#story h1{font-size:clamp(42px,6.1vw,76px);max-width:13em;margin:auto;line-height:1;text-wrap:balance}
+#story .intro{max-width:700px;text-wrap:pretty}
+#story em{display:inline}
+#compare,#play{border-top:1px solid var(--ink);padding:24px 0 36px}
+#play h2{text-align:center;margin:26px auto 16px;font-size:clamp(37px,7vw,72px);max-width:100%}
+.board{border:1.5px solid var(--ink);border-radius:16px;box-shadow:0 3px 0 var(--ink);background:#fffef8;overflow:hidden;margin:22px 0}
+.board table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.board th,.board td{padding:15px 20px;text-align:right}
+.board th:first-child,.board td:first-child{text-align:left}
+.board thead{background:#eeecdf}
+.board th{font:600 11px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.board tr+tr,.board tbody{border-top:1px solid var(--rule)}
+.board .token{margin-right:10px;flex-shrink:0}
+.board blockquote{margin:2px 0 0 40px;font:20px/1.2 var(--serif);letter-spacing:-.02em}
+.board td{font:16px/1.45 var(--mono)}
+.board td:first-child{font:600 15px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.board .lead{background:#f9edab;font-weight:700}
+.rulecopy{max-width:795px;font-size:17px;margin:20px 0 0}
+.rulecopy p+p{margin-top:10px}
+#lab .switch span{font-size:12px}
+#compare .switch{max-width:540px;margin:22px auto 0}
+#compare .board{margin:15px 0 20px}
+#compare .board tr:nth-child(2){border-bottom:2px dashed var(--ink)}
+#compare .board tr:nth-child(-n+2){background:#f7f1cf}
+#compare .board th,#compare .board td{padding:12px 16px}
+#compare .board .diagnosis{min-height:0}
+#compare .board td:first-child{font-weight:500}
+#two{font-weight:bold;display:block;margin-bottom:4px}
+#lab .switch,#compare .switch{gap:1px}
+.policies input{cursor:pointer}
+#compare .switch label,#lab .switch label{min-width:0}
+.D{--tint:#b4d7b7}
+@media(max-width:680px){
+nav{gap:16px}
+#story h1{font-size:clamp(36px,8.9vw,48px)}
+.board th,.board td{padding:12px 8px}
+.board th{font-size:10px}
+.board td,.board td:first-child{font-size:13px}
+.board blockquote{margin:5px 0 0;font-size:16px}
+.board .token{width:20px;height:20px;margin-right:5px;font-size:13px}
+#compare .board th,#compare .board td{padding:10px 6px}
+#compare .board td{font-size:12px}
+#compare .board th{font-size:9px}
+.rulecopy{font-size:16px}
+}
+@media(max-width:840px){
+#lab .switch span,#compare .switch span{font-size:12px;white-space:normal;line-height:1.2}
+}
+@media(max-width:390px){
+#lab .switch span,#compare .switch span{font-size:11px;padding:8px 0}
+#compare .board td,#compare .board td:first-child{font-size:11px}
+}
+</style>
+</head>
+<body>
+<header id="top">
+<a class="identity" href="#top">
+<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path id="turn" d="M5 8A9.5 9.5 0 0 1 19 5.65L20 2M19 5.65L15 6.4"/><use href="#turn" transform="rotate(120 13 13)"/><use href="#turn" transform="rotate(240 13 13)"/></svg>
+First Slot</a>
+<nav><a href="#lab">Try it</a><a href="#compare">Compare rules</a><a href="#play">Play ↓</a></nav>
+</header>
+<main>
+<section id="story" aria-labelledby="headline">
+<h1 id="headline">A <em>better reply</em> just cost you first place.</h1>
+<p class="intro">A reader follows you and your friend Ada. X has room for one tweet at the top of their feed. Who gets it?</p>
+<div class="board">
+<table aria-label="Three fictional tweets and their final scores, before and after the reply improves">
+<thead><tr><th>Tweet · starting points</th><th>Before</th><th>After</th></tr></thead>
+<tbody>
+<tr><td><span class="token B">B</span>Your tweet · 8<blockquote>“I’ve proved the algorithm is fair.”</blockquote></td><td class="lead">8</td><td>5</td></tr>
+<tr><td><span class="token A">A</span>Your reply · 7.9 → 8.1<blockquote>“You’re overlooking a small detail.”</blockquote></td><td>3.703125</td><td>6.075</td></tr>
+<tr><td><span class="token C">C</span>Ada’s tweet · 7<blockquote>“Have you tried logging off?”</blockquote></td><td>7</td><td class="lead">7</td></tr>
+</tbody>
+</table>
+</div>
+<div class="rulecopy">
+<p><strong>Before, you win.</strong> In this example, X gives one gold star per person. The star protects your highest-scoring tweet from a discount for showing the same author twice. Your 8 beats your reply’s 7.9, so your original keeps all 8 points. That beats Ada’s 7.</p>
+<p><strong>Now only your reply improves.</strong> It goes from 7.9 to 8.1 and takes the star. Your original loses the star and drops from 8 to 5. Only now does X take a quarter off your reply because it’s a reply. That leaves it with about 6.1.</p>
+<p><strong>Ada wins with the same 7.</strong> She didn’t change a word. Neither did your original. Your reply got better, and now both of your tweets lose.</p>
+</div>
+<p class="hint">These are made-up scores at one stage of X’s public ranking code. The live feed can reorder tweets later.</p>
+</section>
+<section id="lab" aria-labelledby="lab-title">
+<div class="section"><span>01 / The experiment</span><a href="#top">Back to top ↑</a></div>
+<h2 id="lab-title">Who should get the star?</h2>
+<p class="subtitle">Choose 8.1 and watch Ada take first place. Then try each alternative. Both give your original the star because it still beats the reply after the 25% cut.</p>
+<div class="panel">
+<div class="control">
+<div class="knob">
+<div class="setting"><label for="slider">A · Reply base score</label><output class="display" for="slider" id="base">7.9</output></div>
+<input type="range" min="6" max="12" value="7.9" step="0.1" id="slider">
+<div class="presets"><button type="button" class="outline" data-val="7.9">7.9<small>Before</small></button><button type="button" class="outline" data-val="8.0">8.0<small>Tie</small></button><button type="button" class="outline" data-val="8.1">8.1<small>After</small></button></div>
+<div class="mono" id="rulelabel">Order of operations</div>
+<div class="switch" role="radiogroup" aria-labelledby="rulelabel">
+<label><input name="policy" type="radio" value="published" checked><span>Published</span></label>
+<label><input name="policy" type="radio" id="fixed" value="full"><span>Full reorder</span></label>
+<label><input name="policy" type="radio" id="swap" value="swap"><span>First-slot swap</span></label>
+</div>
+<p class="hint" id="policyhelp"></p>
+</div>
+<div class="readout">
+<div class="winner"><span>First place</span><strong id="winner"></strong></div>
+<div id="ranks"></div>
+<div class="formula">Base × type × diversity = score</div>
+</div>
+</div>
+<div class="diagnosis" id="diagnosis" role="status" aria-live="polite" aria-atomic="true"></div>
+</div>
+<p class="note"><strong>How bad can it get?</strong> Set the reply to 8.0 under the published rule. Sacha’s best score falls from 8 to 6. That 25% drop is the largest possible in this model, even with more posts by the same author. If 100 different authors each had one post scoring 7, Sacha’s best post would fall from first to 101st.</p>
+<p class="note"><strong>Why the full reorder works.</strong> If we discount the reply first, the strongest remaining post from each author gets the full diversity multiplier. The rest can only lose points. With nonnegative scores and fixed discounts, raising one post’s base score can never lower that author’s best score.</p>
+<details>
+<summary>Does this also happen with predicted probabilities?</summary>
+<div class="note"><p>Yes. We ran X’s published Rust scorer and Asher Feldman’s Lean extraction with the same synthetic candidates. The only prediction supplied was how likely the viewer was to reply to each post. We set it to 8% for Sacha’s original and 7% for each of 100 other authors’ originals.</p>
+<p>Raising that prediction for Sacha’s reply from 7.9% to 8.1% moved his best score from first to 101st. He stayed first under both alternatives. We also reproduced that drop by moving between adjacent floating-point values right at 8%, with the reply earlier in the input.</p>
+<p>This is a controlled scoring experiment. The live feed may use different settings and can reorder posts later.</p></div>
+</details>
+</section>
+<section id="compare" aria-labelledby="compare-title">
+<div class="section"><span>02 / The trade-off</span><a href="#lab">Back to slider ↑</a></div>
+<h2 id="compare-title">Who gets the second spot?</h2>
+<p class="subtitle">Give Sacha three posts, worth 10, 9 and 8. The 9 is a reply. Give Ada a single tweet worth 4.5. Imagine the reader only sees two tweets. Switch rules to see who makes the cut.</p>
+<div class="switch" role="radiogroup" aria-label="Compare four-tweet scoring rules">
+<label><input type="radio" name="comparison" value="published" checked><span>Published</span></label>
+<label><input type="radio" name="comparison" value="full"><span>Full reorder</span></label>
+<label><input type="radio" name="comparison" value="swap"><span>First-slot swap</span></label>
+</div>
+<div class="board">
+<table aria-label="Four tweets sorted by final score. The top two are highlighted.">
+<thead><tr><th>Tweet</th><th>Base</th><th>Type ×</th><th>Diversity ×</th><th>Final</th></tr></thead>
+<tbody id="four"></tbody>
+</table>
+<div class="diagnosis" role="status" aria-live="polite"><span id="two"></span><span id="contrast"></span></div>
+</div>
+<p class="note"><strong>Why change less?</strong> The full reorder assigns every position again. The narrower rule only trades the star for a different position when another tweet from that author strictly beats the current star after the reply discount. Every other tweet keeps its original penalty.</p>
+<p class="note">Here Sacha’s strongest tweet already has the star. Leaving the other two alone keeps Ada on screen. <strong>Does that hold for bigger feeds?</strong> We proved in Lean that for the same set of tweets, the swap shows at least as many different authors as the published rule, whether you look at the first 2, the first 20 or any other number. Which authors appear can change.</p>
+<details>
+<summary>Inspect the rules and assumptions</summary>
+<div class="note">
+<p>These fictional posts have fixed base scores. All authors are followed. There are no boosts, label changes or class adjustments. The reply’s individual multiplier is 0.75. Each original’s is 1.</p>
+<p>For each author, number their posts from zero in descending order. The published rule orders them by base score. Full reordering uses base score times individual multiplier. The first-slot swap exchanges the published leader’s position with the strongest individually adjusted post only on a strict improvement. Among tied challengers the earliest in the input wins. The three-tweet example uses A, B, C as input order.</p>
+<p>The post at position <i>k</i> for its author receives a diversity multiplier of 0.25 + 0.75 × 0.5<sup><i>k</i></sup>. That gives 1 for the first post, 0.625 for the second, and approaches 0.25. Multiply the base score by the individual and diversity multipliers for the final score.</p>
+<p>The Lean proofs cover the cycle, the 25% bound and both alternatives. The author-count proof assumes nonnegative scores, individual multipliers from 0.75 to 1, the diversity formula above and a fixed input order for ties. It compares two rules on identical tweets using exact arithmetic. The browser independently computes the examples. The arithmetic uses exact integer units for these examples. The largest pool here has three posts by one author and the slider moves in tenths. The experiment makes no claim about later reranking, live configuration or how often this happens.</p>
+</div>
+</details>
+</section>
+<section id="play" aria-labelledby="title">
+<div class="section"><span>03 / The game</span><a href="#top">Back to top ↑</a></div>
+<h2 id="title">Rock, Paper, <em>Shitpost.</em></h2>
+<p class="intro">Back to the published rule. Your reply now starts at 9. Pick a tweet and I’ll pick one that beats it.</p>
+<noscript><p>Open this file in a browser with JavaScript enabled to play.</p></noscript>
+<div class="cards">
+<button class="card A" data-id="A">
+<span class="art"><span class="cap"><span class="id">A</span><span class="base">Base 9</span></span>
+<svg viewBox="0 0 160 145" aria-hidden="true" fill="#fffdf0" stroke="#1d211e" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="83" cy="117" rx="57" ry="7" stroke="none" fill="#1d211e"/>
+<path d="M25 92 42 54 70 29 107 34 134 66 138 97 117 115 56 119 23 106Z"/>
+<path d="M25 92 51 84 78 103 110 86 110 55 107 34 72 49 51 84M42 54 72 49 110 55 134 66M78 103 74 118M110 86 138 97M51 84 56 119"/>
+<path d="M110 86 138 97 117 115 74 118 78 103Z" fill="#1d211e"/>
+<path d="M112 60 128 72M112 68 131 82M112 76 132 90M42 62 32 84M46 66 39 83M50 72 46 81M64 42 82 35M38 99 40 95M45 104 46 100M86 89 92 85M93 89 98 85" stroke-width="2"/>
+<path d="M91 102 87 111M99 98 94 111M107 96 101 110M114 96 109 109M121 98 116 108" stroke="#fffdf0" stroke-width="1.8"/>
+<path d="M23 51 14 46M30 43 23 30M39 37 37 29M125 33 132 26M132 45 144 42" fill="none"/>
+</svg>
+</span>
+<span class="textbox"><span class="postmeta">Sacha · Reply</span><span class="quote">“You’re overlooking a small detail.”</span>
+<span class="pick"><span>Pick A</span><span class="arrow">↗</span></span></span>
+</button>
+<button class="card B" data-id="B">
+<span class="art"><span class="cap"><span class="id">B</span><span class="base">Base 8</span></span>
+<svg viewBox="0 0 160 145" aria-hidden="true" fill="#fffdf0" stroke="#1d211e" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="79" cy="123" rx="52" ry="5" stroke="none" fill="#1d211e"/>
+<g transform="rotate(12 80 70)">
+<path d="M48 22H107L129 43 121 116Q120 122 111 122H38Q49 102 48 22Z" fill="#1d211e"/>
+<path d="M40 17H100L122 39Q122 96 110 115H30Q43 93 40 17Z"/>
+<path d="M99 17 96 43 122 39Z"/>
+<path d="M51 34H83M51 43H69M51 60H111M51 69H97M50 78H108M49 87H80" fill="none"/>
+<path d="M105 102Q96 108 93 104T84 105Q81 106 86 98T77 100L66 104" stroke-width="2" fill="none"/>
+</g>
+<path d="M25 57 16 48M31 49 30 39M128 95 141 98M131 85 146 80" fill="none"/>
+</svg>
+</span>
+<span class="textbox"><span class="postmeta">Sacha · Original</span><span class="quote">“I’ve proved the algorithm is fair.”</span>
+<span class="pick"><span>Pick B</span><span class="arrow">↗</span></span></span>
+</button>
+<button class="card C" data-id="C">
+<span class="art"><span class="cap"><span class="id">C</span><span class="base">Base 7</span></span>
+<svg viewBox="0 0 160 145" aria-hidden="true" fill="#fffdf0" stroke="#1d211e" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="81" cy="117" rx="57" ry="7" stroke="none" fill="#1d211e"/>
+<path d="M126 85C135 71 121 57 109 59Q117 26 73 18C86 42 51 33 54 58Q26 57 34 84C13 88 17 116 36 117H125C148 117 149 88 126 85Z"/>
+<path d="M33 84Q39 81 50 83M126 85Q122 81 114 82M54 58Q72 56 85 58M109 59Q105 57 99 57"/>
+<path d="M65 48 69 44M73 48 78 43M40 72 46 66M42 78 51 69M27 99 34 92M28 105 40 93M32 109 43 98" fill="none" stroke-width="2"/>
+<path d="M53 74H72L67 86Q51 90 53 74ZM88 74H108Q109 89 93 86ZM72 75H88" fill="#1d211e"/>
+<path d="M59 78 57 81M94 78 92 81" stroke="#fffdf0" stroke-width="2"/>
+<path d="M74 98Q82 103 92 95M124 38Q123 30 132 29Q123 28 124 19Q123 28 115 29Q123 30 124 38ZM27 60Q27 51 36 50Q27 49 27 40Q26 49 18 50Q26 51 27 60Z" stroke-width="2.5"/>
+</svg>
+</span>
+<span class="textbox"><span class="postmeta">Ada · Original</span><span class="quote">“Have you tried logging off?”</span>
+<span class="pick"><span>Pick C</span><span class="arrow">↗</span></span></span>
+</button>
+</div>
+<p class="oneliner" id="invitation">Two followed authors · Three fictional posts · Highest score wins</p>
+<div id="result" class="callout" hidden>
+<div role="status" aria-live="polite" aria-atomic="true"><div class="duelhead"><strong id="verdict"></strong></div><p id="reason"></p></div>
+<button class="outline" type="button" id="again">Play again</button>
+</div>
+<details id="secret" style="margin-top:18px">
+<summary>Why can I always beat you?</summary>
+<div class="cycle" id="cycle"></div>
+<p class="details-text">I choose second. When Sacha’s two posts meet, the lower-scoring one keeps 62.5% of its base score for author diversity. His reply always keeps 75% of its score after any diversity adjustment. Against Ada, his original gets all 8 points. Against his own reply it gets just 5. Each matchup is scored anew.</p>
+<p class="details-text">Score all three together and Ada wins with 7, then Sacha’s reply with 6.75, then his original with 5. The cycle only appears when you compare pairs.</p>
+<p class="details-text"><strong>When does this happen?</strong> For these post types and tie order, the cycle holds exactly when the three nonnegative base scores satisfy <span class="math">0.75 × A &lt; C &lt; B ≤ A</span>. Here we get <span class="math">6.75 &lt; 7 &lt; 8 ≤ 9</span>.</p>
+</details>
+</section>
+</main>
+<footer><p>Based on the public X scorer at revision <code>0045f53</code> as modeled by Asher Feldman. Synthetic examples only. No live X data.</p>
+<div><a href="https://github.com/xai-org/x-algorithm/blob/0045f531483f4797cfba9f326aa1faec5931761d/xai-value-model/scoring.rs" rel="noopener noreferrer" target="_blank">X scorer ↗</a><a href="https://github.com/AsherFeldman1/x-formalize/tree/ed4238b3299c82c44b2d837b2315d9337d9e3ce1" rel="noopener noreferrer" target="_blank">Lean model ↗</a></div></footer>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const cards=[...document.querySelectorAll('.card')];
+const names={A:'Sacha’s reply',B:'Sacha’s original',C:'Ada’s original'};
+const ids=['A','B','C'];
+// Integers in tenths, quarters and sixteenths make all four example scores exact.
+const adjusted=p=>p.base*p.factor;
+function rank(items,policy){
+  const byBase=(a,b)=>b.base-a.base||a.index-b.index;
+  const byIndividual=(a,b)=>adjusted(b)-adjusted(a)||a.index-b.index;
+  const result=[];
+  for(const name of new Set(items.map(x=>x.author))){
+    const pool=items.filter(x=>x.author===name).sort(policy==='full'?byIndividual:byBase);
+    if(policy==='swap'){
+      const best=[...pool].sort(byIndividual)[0];
+      if(adjusted(best)>adjusted(pool[0])){
+        const i=pool.indexOf(best);
+        [pool[0],pool[i]]=[pool[i],pool[0]];
+      }
+    }
+    pool.forEach((post,k)=>{
+      const div=4+12*0.5**k;
+      result.push({...post,div,points:adjusted(post)*div});
+    });
+  }
+  return result.sort((x,y)=>y.points-x.points||x.index-y.index);
+}
+function score(pool,replyTenths=90,policy='published'){
+  const bases={A:replyTenths,B:80,C:70};
+  return rank(pool.map(id=>({id,index:ids.indexOf(id),author:id==='C'?'Ada':'Sacha',base:bases[id],factor:id==='A'?3:4})),policy);
+}
+const four=[
+  {id:'D',index:0,author:'Sacha',base:100,factor:4},
+  {id:'A',index:1,author:'Sacha',base:90,factor:3},
+  {id:'B',index:2,author:'Sacha',base:80,factor:4},
+  {id:'C',index:3,author:'Ada',base:45,factor:4}
+];
+const number=points=>String(points/640);
+const token=id=>'<span class="token '+id+'">'+id+'</span>';
+const reasons={
+  A:'Your reply keeps 75% of 9. Ada’s 7 points are enough to beat it.',
+  B:'Both posts are Sacha’s. Your original takes the second-post discount, dropping from 8 to 5.',
+  C:'Sacha’s original has no other post by him to compete with. It keeps all 8 points.'
+};
+function duel(id){
+  // Find an actual winning response rather than storing a fixed lookup table.
+  const [cpu,player]=ids.filter(x=>x!==id).map(x=>score([id,x])).find(([a,b])=>a.id!==id&&a.points>b.points);
+  cards.forEach(card=>{
+    const mine=card.dataset.id===id, theirs=card.dataset.id===cpu.id;
+    card.classList.remove('mine','cpu','dim');
+    card.classList.add(mine?'mine':theirs?'cpu':'dim');
+    card.querySelector('.pick').innerHTML=mine?'<span>You chose '+id+'</span><b>'+number(player.points)+'</b>':theirs?'<span>I chose '+cpu.id+' · Win</span><b>'+number(cpu.points)+'</b>':'<span>Not played</span><span class="arrow">↗</span>';
+  });
+  byId('invitation').hidden=true;
+  byId('result').hidden=false;
+  byId('verdict').textContent='I win. '+number(cpu.points)+' beats '+number(player.points)+'.';
+  byId('reason').textContent=reasons[id];
+}
+cards.forEach(card=>card.addEventListener('click',()=>duel(card.dataset.id)));
+byId('again').addEventListener('click',()=>{
+  cards.forEach(card=>{
+    card.classList.remove('mine','cpu','dim');
+    card.querySelector('.pick').innerHTML='<span>Pick '+card.dataset.id+'</span><span class="arrow">↗</span>';
+  });
+  byId('invitation').hidden=false;
+  byId('result').hidden=true;
+  byId('secret').open=false;
+  cards[0].focus({preventScroll:true});
+});
+ids.forEach((id,i)=>{
+  const [winner,other]=score([id,ids[(i+1)%3]]);
+  const match=document.createElement('button');
+  match.className='match';
+  match.innerHTML=token(winner.id)+' <span class="mono">beats</span> '+token(other.id)+'<small>'+number(winner.points)+' vs '+number(other.points)+'</small>';
+  match.setAttribute('aria-label','Play as '+other.id+' against '+winner.id);
+  match.addEventListener('click',()=>{duel(other.id);byId('play').scrollIntoView();});
+  byId('cycle').append(match);
+});
+const slider=byId('slider');
+const presets=[...document.querySelectorAll('[data-val]')];
+const rows={};
+ids.forEach(id=>{
+  const row=document.createElement('div');
+  row.className='rank '+id;
+  row.innerHTML=token(id)+'<div class="metric"><div class="barname"><span>'+names[id]+'</span><b></b></div><div class="track"><div></div></div><div class="numbers"></div></div>';
+  byId('ranks').append(row);
+  rows[id]=row;
+});
+function update(){
+  const tenths=Math.round(Number(slider.value)*10), policy=byId('fixed').checked?'full':byId('swap').checked?'swap':'published', repair=policy!=='published';
+  const ranked=score(ids,tenths,policy);
+  byId('base').textContent=(tenths/10).toFixed(1);
+  presets.forEach(button=>{
+    const selected=Math.round(Number(button.dataset.val)*10)===tenths;
+    button.classList.toggle('active',selected);
+    button.setAttribute('aria-pressed',String(selected));
+  });
+  byId('policyhelp').textContent=policy==='swap'?'Only swap the star and its challenger’s penalty if the challenger is stronger after the reply discount.':repair?'Apply the reply discount first. Use those scores to assign the diversity discount.':'Assign the diversity discount by base score. Then apply the reply discount.';
+  byId('winner').textContent=names[ranked[0].id];
+  for (const post of ranked){
+    const row=rows[post.id];
+    row.querySelector('b').textContent=number(post.points);
+    row.querySelector('.track div').style.width=(post.points/6400*100)+'%';
+    row.querySelector('.numbers').textContent=post.base/10+' × '+post.factor/4+' × '+post.div/16+' = '+number(post.points);
+  }
+  const who=ranked[0].id;
+  const message=repair
+    ? who==='B'?'Sacha keeps first place. After the reply discount, his original still leads his reply. It keeps all 8 points.':'Sacha keeps first place. His reply now beats 8 even after its 25% discount. His original drops to 5.'
+    : tenths===80?'Tied base scores. A comes first in the input, so it gets the first slot. Sacha’s best score falls from 8 to 6, the full 25% drop. Ada wins with 7.'
+    : who==='B'?'Sacha wins. His original has the higher base score, so it keeps all 8 points. The reply takes both discounts.'
+      : who==='C'?'The reply takes Sacha’s first slot. His original falls to 5. The reply’s own discount puts it below 7. Ada wins without changing a thing.'
+      :'Sacha wins again. The reply is now strong enough to clear Ada’s 7 even after the 25% discount.';
+  byId('diagnosis').textContent=message;
+}
+presets.forEach(button=>button.addEventListener('click',()=>{slider.value=button.dataset.val;update()}));
+slider.addEventListener('input',update);
+document.querySelectorAll('input[name="policy"]').forEach(radio=>radio.addEventListener('change',update));
+update();
+function compare(policy){
+  const ranking=rank(four,policy);
+  byId('four').innerHTML=ranking.map(p=>
+    '<tr><td>'+p.author+(p.factor===3?' · reply':' · tweet')+'</td><td>'+p.base/10+'</td><td>'+p.factor/4+'</td><td>'+p.div/16+'</td><td><b>'+number(p.points)+'</b></td></tr>'
+  ).join('');
+  byId('two').textContent='Top two · '+ranking[0].author+' and '+ranking[1].author;
+  byId('contrast').textContent={
+    published:'Sacha’s reply gets the second multiplier but also loses 25%. Its 4.21875 falls short of Ada’s 4.5.',
+    full:'The reply discount moves Sacha’s 8 ahead of his 9. That 8 now gets the second multiplier and becomes 5. Ada slips to third.',
+    swap:'The 10 already has the star and still deserves it. No one swaps. Ada stays second with 4.5.'
+  }[policy];
+}
+document.querySelectorAll('input[name="comparison"]').forEach(r=>r.addEventListener('change',()=>compare(r.value)));
+compare(document.querySelector('input[name="comparison"]:checked').value);
+</script>
+</body>
+</html>

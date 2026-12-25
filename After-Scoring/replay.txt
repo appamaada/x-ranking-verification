@@ -1,0 +1,62 @@
+X 0045f531483f4797cfba9f326aa1faec5931761d
+x-formalize ed4238b3299c82c44b2d837b2315d9337d9e3ce1
+rustc 1.88.0 (6b00bc388 2025-06-23)
+Cached uses base scores. Prediction uses the numbers as percentages of predicted reader replies.
+
+Author count | Cached | Sacha replies in another thread (9), Sacha original (8), Ada replies to Sacha (7)
+  Published | before dedup  Sacha-reply 6.75000000 > Ada-reply 5.25000000 > Sacha 5.00000000
+            after dedup   Sacha-reply 6.75000000 > Ada-reply 5.25000000  (removed Sacha)
+  Swap | before dedup  Sacha 8.00000000 > Ada-reply 5.25000000 > Sacha-reply 4.21875000
+            after dedup   Sacha 8.00000000 > Sacha-reply 4.21875000  (removed Ada-reply)
+  Top-two authors, published -> swap: 2 -> 2 before dedup, 2 -> 1 after. All 6 input orders passed.
+
+Best rank | Cached | Ada (9), Sacha (8), Bob (7), Sacha replies to Ada (10 -> 11)
+  Swap | before dedup  Ada 9.00000000 > Sacha 8.00000000 > Bob 7.00000000 > Sacha-reply 4.68750000
+            after dedup   Ada 9.00000000 > Sacha 8.00000000 > Bob 7.00000000  (removed Sacha-reply)
+  Swap | before dedup  Ada 9.00000000 > Sacha-reply 8.25000000 > Bob 7.00000000 > Sacha 5.00000000
+            after dedup   Ada 9.00000000 > Bob 7.00000000 > Sacha 5.00000000  (removed Sacha-reply)
+  Best Sacha rank, low -> high: 2 -> 2 before dedup, 2 -> 3 after. All 24 input orders passed.
+
+Author count | Cached | Sacha replies in another thread (9), Sacha original (8), Ada replies to Sacha (8)
+  Published | before dedup  Sacha-reply 6.75000000 > Ada-reply 6.00000000 > Sacha 5.00000000
+            after dedup   Sacha-reply 6.75000000 > Ada-reply 6.00000000  (removed Sacha)
+  Swap | before dedup  Sacha 8.00000000 > Ada-reply 6.00000000 > Sacha-reply 4.21875000
+            after dedup   Sacha 8.00000000 > Sacha-reply 4.21875000  (removed Ada-reply)
+  Top-two authors, published -> swap: 2 -> 2 before dedup, 2 -> 1 after. All 6 input orders passed.
+
+Best rank | Cached | Ada (9), Sacha (8), Bob (7), Sacha replies to Ada (10.6 -> 10.7)
+  Swap | before dedup  Ada 9.00000000 > Sacha 8.00000000 > Bob 7.00000000 > Sacha-reply 4.96875000
+            after dedup   Ada 9.00000000 > Sacha 8.00000000 > Bob 7.00000000  (removed Sacha-reply)
+  Swap | before dedup  Ada 9.00000000 > Sacha-reply 8.02500000 > Bob 7.00000000 > Sacha 5.00000000
+            after dedup   Ada 9.00000000 > Bob 7.00000000 > Sacha 5.00000000  (removed Sacha-reply)
+  Best Sacha rank, low -> high: 2 -> 2 before dedup, 2 -> 3 after. All 24 input orders passed.
+
+Author count | Prediction | Sacha replies in another thread (9), Sacha original (8), Ada replies to Sacha (7)
+  Published | before dedup  Sacha-reply 0.33825000 > Ada-reply 0.26325000 > Sacha 0.25062500
+            after dedup   Sacha-reply 0.33825000 > Ada-reply 0.26325000  (removed Sacha)
+  Swap | before dedup  Sacha 0.40100000 > Ada-reply 0.26325000 > Sacha-reply 0.21140625
+            after dedup   Sacha 0.40100000 > Sacha-reply 0.21140625  (removed Ada-reply)
+  Top-two authors, published -> swap: 2 -> 2 before dedup, 2 -> 1 after. All 6 input orders passed.
+
+Best rank | Prediction | Ada (9), Sacha (8), Bob (7), Sacha replies to Ada (10 -> 11)
+  Swap | before dedup  Ada 0.45100000 > Sacha 0.40100000 > Bob 0.35100000 > Sacha-reply 0.23484375
+            after dedup   Ada 0.45100000 > Sacha 0.40100000 > Bob 0.35100000  (removed Sacha-reply)
+  Swap | before dedup  Ada 0.45100000 > Sacha-reply 0.41325000 > Bob 0.35100000 > Sacha 0.25062500
+            after dedup   Ada 0.45100000 > Bob 0.35100000 > Sacha 0.25062500  (removed Sacha-reply)
+  Best Sacha rank, low -> high: 2 -> 2 before dedup, 2 -> 3 after. All 24 input orders passed.
+
+Author count | Prediction | Sacha replies in another thread (9), Sacha original (8), Ada replies to Sacha (8)
+  Published | before dedup  Sacha-reply 0.33825000 > Ada-reply 0.30075000 > Sacha 0.25062500
+            after dedup   Sacha-reply 0.33825000 > Ada-reply 0.30075000  (removed Sacha)
+  Swap | before dedup  Sacha 0.40100000 > Ada-reply 0.30075000 > Sacha-reply 0.21140625
+            after dedup   Sacha 0.40100000 > Sacha-reply 0.21140625  (removed Ada-reply)
+  Top-two authors, published -> swap: 2 -> 2 before dedup, 2 -> 1 after. All 6 input orders passed.
+
+Best rank | Prediction | Ada (9), Sacha (8), Bob (7), Sacha replies to Ada (10.6 -> 10.7)
+  Swap | before dedup  Ada 0.45100000 > Sacha 0.40100000 > Bob 0.35100000 > Sacha-reply 0.24890625
+            after dedup   Ada 0.45100000 > Sacha 0.40100000 > Bob 0.35100000  (removed Sacha-reply)
+  Swap | before dedup  Ada 0.45100000 > Sacha-reply 0.40200000 > Bob 0.35100000 > Sacha 0.25062500
+            after dedup   Ada 0.45100000 > Bob 0.35100000 > Sacha 0.25062500  (removed Sacha-reply)
+  Best Sacha rank, low -> high: 2 -> 2 before dedup, 2 -> 3 after. All 24 input orders passed.
+
+PASS: 8 scenarios, 120 paired comparisons across all input permutations.

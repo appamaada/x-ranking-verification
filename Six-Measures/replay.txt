@@ -1,0 +1,93 @@
+X 303c941ad2758d42e51c1224782d25782e9dcdb6
+x-formalize ed4238b3299c82c44b2d837b2315d9337d9e3ce1
+rustc 1.88.0 (6b00bc388 2025-06-23)
+StrictWinners Cached | eligible IDs and their frozen X scores
+  101 95.00000000
+  301 72.00000000
+  203 70.50000000
+  102 43.75000000
+  303 43.12500000
+  202 42.18750000
+  201 38.93750000
+  X [101, 102, 202] | standalone 232.50000000 displayed 206.25000000 frozen-pool 180.93750000 | authors 2 HHI 5/9 max 2/3 adjacent 1
+    author 1 first 1 best 95.00000000
+    author 2 first 3 best 67.50000000
+  proposal [101, 201, 303] | standalone 253.00000000 displayed 253.00000000 frozen-pool 177.06250000 | authors 3 HHI 3/9 max 1/3 adjacent 0
+    author 1 first 1 best 95.00000000
+    author 2 first 2 best 89.00000000
+    author 3 first 3 best 69.00000000
+OrderOnly Cached | eligible IDs and their frozen X scores
+  101 96.00000000
+  201 88.00000000
+  202 45.00000000
+  102 40.00000000
+  X [101, 201, 202, 102] | standalone 320.00000000 displayed 269.00000000 frozen-pool 269.00000000 | authors 2 HHI 8/16 max 2/4 adjacent 1
+    author 1 first 1 best 96.00000000
+    author 2 first 2 best 88.00000000
+  proposal [101, 201, 102, 202] | standalone 320.00000000 displayed 269.00000000 frozen-pool 269.00000000 | authors 2 HHI 8/16 max 2/4 adjacent 0
+    author 1 first 1 best 96.00000000
+    author 2 first 2 best 88.00000000
+StrictWinners Prediction | eligible IDs and their frozen X scores
+  101 4.75100000
+  301 3.60075000
+  203 3.52575000
+  102 2.18812500
+  303 2.15671875
+  202 2.10984375
+  201 1.94731250
+  X [101, 102, 202] | standalone 11.62775000 displayed 10.31487500 frozen-pool 9.04896875 | authors 2 HHI 5/9 max 2/3 adjacent 1
+    author 1 first 1 best 4.75100000
+    author 2 first 3 best 3.37575000
+  proposal [101, 201, 303] | standalone 12.65275000 displayed 12.65275000 frozen-pool 8.85503125 | authors 3 HHI 3/9 max 1/3 adjacent 0
+    author 1 first 1 best 4.75100000
+    author 2 first 2 best 4.45100000
+    author 3 first 3 best 3.45075000
+OrderOnly Prediction | eligible IDs and their frozen X scores
+  101 4.80100000
+  201 4.40100000
+  202 2.25062500
+  102 2.00062500
+  X [101, 201, 202, 102] | standalone 16.00400000 displayed 13.45325000 frozen-pool 13.45325000 | authors 2 HHI 8/16 max 2/4 adjacent 1
+    author 1 first 1 best 4.80100000
+    author 2 first 2 best 4.40100000
+  proposal [101, 201, 102, 202] | standalone 16.00400000 displayed 13.45325000 frozen-pool 13.45325000 | authors 2 HHI 8/16 max 2/4 adjacent 0
+    author 1 first 1 best 4.80100000
+    author 2 first 2 best 4.40100000
+Passed 20,160 six-dimension replays (7! focal permutations × 2 score paths × 2 sizes) and 48 order-only replays (4! × 2).
+ThreadTies Cached | eligible IDs and their frozen X scores
+  101 95.00000000
+  301 72.00000000
+  203 70.50000000
+  102 43.12500000
+  303 43.12500000
+  204 42.18750000
+  202 28.87500000
+  201 28.87500000
+  X [101, 102, 202] | standalone 230.00000000 displayed 204.12500000 frozen-pool 167.00000000 | authors 2 HHI 5/9 max 2/3 adjacent 1
+    author 1 first 1 best 95.00000000
+    author 2 first 3 best 66.00000000
+  proposal [101, 201, 303] | standalone 248.00000000 displayed 248.00000000 frozen-pool 167.00000000 | authors 3 HHI 3/9 max 1/3 adjacent 0
+    author 1 first 1 best 95.00000000
+    author 2 first 2 best 84.00000000
+    author 3 first 3 best 69.00000000
+ThreadTies | verified 10080 stable-compatible input orders out of 40320 permutations.
+RankTies Cached | eligible IDs and their frozen X scores
+  101 95.00000000
+  301 72.00000000
+  203 70.50000000
+  302 43.12500000
+  204 42.18750000
+  304 28.87500000
+  102 18.04687500
+  202 18.04687500
+  201 18.04687500
+  303 18.04687500
+  X [101, 102, 202] | standalone 165.12500000 displayed 154.29687500 frozen-pool 131.09375000 | authors 2 HHI 5/9 max 2/3 adjacent 1
+    author 1 first 1 best 95.00000000
+    author 2 first 3 best 41.25000000
+  proposal [101, 201, 303] | standalone 200.00000000 displayed 200.00000000 frozen-pool 131.09375000 | authors 3 HHI 3/9 max 1/3 adjacent 0
+    author 1 first 1 best 95.00000000
+    author 2 first 2 best 52.50000000
+    author 3 first 3 best 52.50000000
+RankTies | verified 453600 stable-compatible input orders out of 3628800 permutations.
+Passed 483888 replay checks in total.

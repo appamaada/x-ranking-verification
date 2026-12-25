@@ -1,0 +1,73 @@
+Build completed successfully (22 jobs).
+'ThreadChoice.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.reps_tier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.reps_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Monotone.representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.ahead_of_unused' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.every_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.restrict_page' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.validated_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.run_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.prefix_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Examples.count_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Examples.tradeoff' depends on axioms: [propext, Quot.sound]
+'ThreadChoice.Examples.rank_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.two_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.relevance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.run_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.run_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Pointwise.forced_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Pointwise.no_pointwise_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Pointwise.cannot_dominate_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Pointwise.bonus_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Pointwise.bonus_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Pointwise.bonus_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Pointwise.bestPair_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Pointwise.bestPair_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Pointwise.bestPair_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Pointwise.bestPair_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Pointwise.protected_of_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Pointwise.bestPair_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Pointwise.best_safe_upgrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Cycle.perfect_iff' depends on axioms: [propext, Quot.sound]
+'ThreadChoice.Cycle.both_possible' depends on axioms: [propext, Quot.sound]
+'ThreadChoice.Cycle.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Cycle.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Cycle.vote_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Cycle.vote_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Cycle.free_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+rustc 1.88.0 (6b00bc388 2025-06-23)
+
+running 2 tests
+test tests::examples_and_boundaries ... ok
+test tests::all_profiles_and_own_author_improvements ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+Sacha Y = 1   best sum 12, Sacha (rank, score) (1, 10)   Thread Choice 12, Sacha (1, 10)
+Sacha Y = 4   best sum 13, Sacha (rank, score) (2, 4)   Thread Choice 12, Sacha (1, 10)
+k=  2   same    1000000000/1999999999 = 0.5000000003   1/k = 0.5000000000
+k=  2   shift   1000000000/1999999999 = 0.5000000003   1/k = 0.5000000000
+k=  3   same    1000000001/2999999997 = 0.3333333340   1/k = 0.3333333333
+k=  3   shift   1000000001/2999999997 = 0.3333333340   1/k = 0.3333333333
+k=  5   same    1000000006/4999999990 = 0.2000000016   1/k = 0.2000000000
+k=  5   shift   1000000006/4999999990 = 0.2000000016   1/k = 0.2000000000
+k= 10   same    1000000036/9999999955 = 0.1000000041   1/k = 0.1000000000
+k= 10   shift   1000000036/9999999955 = 0.1000000041   1/k = 0.1000000000
+k= 35   same    1000000561/34999999405 = 0.0285714451   1/k = 0.0285714286
+k= 35   shift   1000000561/34999999405 = 0.0285714451   1/k = 0.0285714286
+k=100   same    1000004851/99999995050 = 0.0100000490   1/k = 0.0100000000
+k=100   shift   1000004851/99999995050 = 0.0100000490   1/k = 0.0100000000
+Passed all 1240 cycle settings, reply toggles and pair controls with a simulated DOM.
+Lean, Rust and the interactive demo agreed on both selectors' ordered tweet IDs on all 6561 profiles.
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.846s
+
+OK
+Verification passed.

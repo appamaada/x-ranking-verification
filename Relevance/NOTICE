@@ -1,0 +1,13 @@
+Relevance and Thread Choice
+
+This experiment follows the earlier Thread Choice study of the public
+X scorer. The work was inspired by Asher Feldman's x-formalize
+https://github.com/AsherFeldman1/x-formalize/tree/ed4238b3299c82c44b2d837b2315d9337d9e3ce1
+and xai-org/x-algorithm
+https://github.com/xai-org/x-algorithm/tree/0045f531483f4797cfba9f326aa1faec5931761d
+
+Both upstream repositories distribute the Apache-2.0 license. This
+standalone package includes the experimental selectors and mathematical
+proofs. All candidate data are synthetic. The code neither queries X
+nor requires a checkout of the upstream repositories.
+No endorsement from X, xAI or Asher Feldman is implied.

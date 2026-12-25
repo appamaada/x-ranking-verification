@@ -1,0 +1,27 @@
+✔ [2/14] Built ReplyParadox.Repair (1.4s)
+✔ [3/14] Built ReplyParadox.Duels (1.4s)
+✔ [4/14] Built ReplyParadox.Bound (355ms)
+✔ [5/14] Built ReplyParadox.Connection (349ms)
+✔ [6/14] Built ReplyParadox.Swap (465ms)
+✔ [7/14] Built ReplyParadox.TopK (1.1s)
+✔ [8/14] Built ReplyParadox.General (572ms)
+✔ [9/14] Built ReplyParadox.Downstream (877ms)
+✔ [10/14] Built ReplyParadox.Sharp (1.5s)
+✔ [11/14] Built ReplyParadox.TwoLevels (1.7s)
+✔ [12/14] Built ReplyParadox.Zeros (1.5s)
+✔ [13/14] Built ReplyParadox (236ms)
+Build completed successfully (14 jobs).
+'ReplyParadox.TopK.cut_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.General.local_iff_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.General.top_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.General.top_k_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.TwoLevels.global_iff_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.TwoLevels.zero_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Sharp.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Sharp.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Sharp.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Zeros.cannot_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Zeros.binary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Zeros.binary_nonincreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Downstream.count_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Downstream.rank_failure' depends on axioms: [propext, Classical.choice, Quot.sound]

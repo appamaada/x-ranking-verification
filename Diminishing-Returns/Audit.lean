@@ -1,0 +1,30 @@
+import Proof
+open Diminishing
+#print axioms Price.sample
+#print axioms Price.ceiling
+#print axioms Price.impossible
+#print axioms Price.cutoff_safe
+#print axioms Price.floor
+#print axioms Price.sharp
+#print axioms Gain.dominates
+#print axioms Gain.strict_gain
+#print axioms Homogeneous.sample
+#print axioms Homogeneous.forced
+#print axioms Homogeneous.impossible
+#print axioms Exclusion.optimal
+#print axioms Exclusion.shown_iff
+#print axioms Exclusion.visibility
+#print axioms Exclusion.ahead
+#print axioms Exclusion.protection
+#print axioms ValueRise.rises
+#print axioms ValueRise.improves
+#print axioms ValueRise.protection
+#print axioms Optimum.prefix_best
+#print axioms Optimum.queues_sorted
+#print axioms Optimum.optimal
+#print axioms Optimum.greedy_optimal
+#print axioms Protection.monotone
+#print axioms Bridge.queue_order
+#print axioms Bridge.page_cut
+#print axioms Bridge.page_optimal
+#print axioms Independent.strict_gain

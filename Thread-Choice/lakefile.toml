@@ -1,0 +1,10 @@
+name = "ThreadChoice"
+version = "1.0.0"
+defaultTargets = ["Proof"]
+
+[[lean_lib]]
+name = "Proof"
+
+[[lean_exe]]
+name = "compare_lean"
+root = "Compare"

@@ -1,0 +1,25 @@
+import Examples
+#print axioms Pareto.sound
+#print axioms Pareto.dominates
+#print axioms Pareto.changes_iff
+#print axioms Pareto.enumerates
+#print axioms Pareto.complete
+#print axioms Pareto.no_universal_strict
+#print axioms Pareto.fast_safe
+#print axioms Pareto.tied_safe
+#print axioms Pareto.seven_input
+#print axioms Pareto.seven_win
+#print axioms Pareto.ten_input
+#print axioms Pareto.ten_win
+#print axioms Pareto.fast_returns
+#print axioms Pareto.actual_strict
+#print axioms Pareto.actual_preserving
+#print axioms Pareto.conservative_declines_strict_winners
+#print axioms Pareto.conservative
+#print axioms Pareto.rigidity
+#print axioms Pareto.strict_pareto
+#print axioms Pareto.sort_mem
+#print axioms Pareto.thread_filter
+#print axioms Pareto.baseline_feasible
+#print axioms Pareto.every_input
+#print axioms Pareto.first_cannot_rise

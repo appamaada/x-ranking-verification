@@ -1,0 +1,146 @@
+✔ [2/14] Built Proof.Monotone (2.6s)
+✔ [3/14] Built Proof.Choices (2.7s)
+✔ [4/14] Built Proof.Priority (391ms)
+✔ [5/14] Built Proof.Best (389ms)
+✔ [6/14] Built Proof.Page (301ms)
+✔ [7/14] Built Proof.Guarantees (341ms)
+✔ [8/14] Built Proof.Contraction (343ms)
+✔ [9/14] Built Proof.Deferred (298ms)
+✔ [10/14] Built Proof.Pipeline (267ms)
+✔ [11/14] Built Proof.Examples (367ms)
+✔ [12/14] Built Proof.Bounded (342ms)
+✔ [13/14] Built Proof (257ms)
+Build completed successfully (14 jobs).
+'ThreadChoice.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.reps_tier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.reps_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Monotone.representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.ahead_of_unused' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.every_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.restrict_page' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.validated_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.run_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.prefix_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Examples.count_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Examples.tradeoff' depends on axioms: [propext, Quot.sound]
+'ThreadChoice.Examples.rank_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.two_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+rustc 1.88.0 (6b00bc388 2025-06-23)
+✔ [14/28] Built Proof.Choices:c.o (270ms)
+✔ [15/28] Built Proof.Monotone:c.o (232ms)
+✔ [16/28] Built Proof.Priority:c.o (237ms)
+✔ [17/28] Built Proof.Page:c.o (249ms)
+✔ [18/28] Built Proof.Best:c.o (231ms)
+✔ [19/28] Built Proof.Guarantees:c.o (231ms)
+✔ [20/28] Built Proof.Contraction:c.o (230ms)
+✔ [21/28] Built Proof.Deferred:c.o (239ms)
+✔ [22/28] Built Proof.Pipeline:c.o (229ms)
+✔ [23/28] Built Proof.Examples:c.o (67ms)
+✔ [24/28] Built Proof.Bounded:c.o (228ms)
+✔ [25/28] Built Proof:c.o (51ms)
+✔ [26/28] Built Compare (296ms)
+✔ [27/28] Built Compare:c.o (77ms)
+✔ [28/28] Built compare_lean:exe (258ms)
+Build completed successfully (28 jobs).
+Rust and Lean returned identical ordered IDs on 4096 fixtures, with and without eligibility exclusions.
+
+running 7 tests
+test duplicate_id_rejected - should panic ... ok
+test edges_and_visibility ... ok
+test exhaustive ... ok
+test negative_rejected - should panic ... ok
+test nonfinite_rejected - should panic ... ok
+test previous_counterexamples ... ok
+test sample_cost ... ok
+
+successes:
+
+---- duplicate_id_rejected stdout ----
+
+thread 'duplicate_id_rejected' panicked at choice.rs:131:9:
+duplicate tweet ID
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- exhaustive stdout ----
+4 posts, 3 score levels, 15 partitions per axis: 72900 feed/cap cases, 481140 own-score changes (364363 initially present; 189540 multi-post changes)
+5 posts, 2 score levels, 52 partitions per axis: 432640 feed/cap cases, 1451060 own-score changes (1046400 initially present; 369460 multi-post changes)
+
+---- negative_rejected stdout ----
+
+thread 'negative_rejected' panicked at choice.rs:127:9:
+invalid standalone score
+
+---- nonfinite_rejected stdout ----
+
+thread 'nonfinite_rejected' panicked at choice.rs:127:9:
+invalid standalone score
+
+---- previous_counterexamples stdout ----
+author count at k=2: Sacha 6.75, Ada 5.25
+reply at 10: Ada 9, Sacha 8, Bob 7
+reply at 11: Ada 9, Sacha 8, Bob 7
+
+---- sample_cost stdout ----
+synthetic n=50, cap=35, 31 repeats, median 5.5µs, second-slowest 7.25µs
+synthetic n=500, cap=35, 31 repeats, median 32µs, second-slowest 41.708µs
+synthetic n=5000, cap=35, 31 repeats, median 582µs, second-slowest 697.125µs
+
+
+successes:
+    duplicate_id_rejected
+    edges_and_visibility
+    exhaustive
+    negative_rejected
+    nonfinite_rejected
+    previous_counterexamples
+    sample_cost
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
+
+
+running 6 tests
+test a_denial_can_demote_an_approved_tweet ... ok
+test every_four_tweet_snapshot ... ok
+test representative_costs ... ok
+test second_batch_fails_closed_even_for_an_extra_id ... ok
+test two_batch_costs ... ok
+test unknown_or_inconsistent_results_abort_the_whole_page ... ok
+
+successes:
+
+---- every_four_tweet_snapshot stdout ----
+1458000 snapshots per policy (2,916,000 ordered page comparisons to full validation) across all four-tweet author/thread partitions, three score levels, all eligibility subsets and caps 0 to 4.
+
+---- representative_costs stdout ----
+All pass | checked=35/70, batches=1, denied=0, selections=1, returned=35
+First 20 denied | checked=55/70, batches=2, denied=20, selections=2, returned=35
+34 approvals followed by 35 denials and one approval | checked=70/70, batches=36, denied=35, selections=36, returned=35
+One place, only last passes | checked=70/70, batches=70, denied=69, selections=70, returned=1
+None pass | checked=70/70, batches=2, denied=70, selections=3, returned=0
+51 tweets, two threads, own reply 7.5 | checked=2/51, batches=1, denied=0, selections=1, returned=2
+51 tweets, two threads, own reply 8.25 | checked=2/51, batches=1, denied=0, selections=1, returned=2
+
+---- two_batch_costs stdout ----
+Bounded, all pass | checked=35/70, batches=1, denied=0, selections=1, returned=35
+Bounded, first 20 denied | checked=70/70, batches=2, denied=20, selections=2, returned=35
+Bounded, 34 approvals then 35 denials and one approval | checked=70/70, batches=2, denied=35, selections=3, returned=35
+Bounded, one place, only last passes | checked=70/70, batches=2, denied=69, selections=3, returned=1
+Bounded, recomputed winner was already approved | checked=2/3, batches=1, denied=1, selections=2, returned=1
+
+
+successes:
+    a_denial_can_demote_an_approved_tweet
+    every_four_tweet_snapshot
+    representative_costs
+    second_batch_fails_closed_even_for_an_extra_id
+    two_batch_costs
+    unknown_or_inconsistent_results_abort_the_whole_page
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.48s
+
+PASS · 984 rank cases, six input permutations at both feed limits, tie cases and all controls via a DOM stand-in.

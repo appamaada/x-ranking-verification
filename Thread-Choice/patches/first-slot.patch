@@ -1,0 +1,58 @@
+--- a/xai-value-model/scoring.rs
++++ b/xai-value-model/scoring.rs
+@@ -437,6 +437,43 @@
+     effective
+ }
+ 
++// Keep the published diversity schedule. For each author, exchange only
++// the first slot and a strictly better standalone post's slot. Neither
++// the network factors nor the final multiplication order change.
++fn swap_first_slots(
++    weights: &ValueModelWeights,
++    ctx: &QueryScoringContext,
++    candidates: &[CandidateScoringInputs],
++    adjusted: &[f64],
++    multipliers: &mut [PostFusionMultiplier],
++) {
++    // Strict comparisons in input order implement stable maxima without
++    // sorting again. Leave the published allocation intact on nonfinite data.
++    let mut leaders: FxHashMap<u64, (usize, usize)> = FxHashMap::default();
++    let mut keys = Vec::with_capacity(adjusted.len());
++    for (i, (&s, c)) in adjusted.iter().zip(candidates).enumerate() {
++        let key = class_factor_score(weights, ctx, c, s).unwrap_or_else(|| s * multipliers[i].oon);
++        if !s.is_finite() || !key.is_finite() {
++            return;
++        }
++        keys.push(key);
++        let (first, best) = leaders.entry(c.author_id).or_insert((i, i));
++        if s > adjusted[*first] {
++            *first = i;
++        }
++        if key > keys[*best] {
++            *best = i;
++        }
++    }
++    for (first, best) in leaders.into_values() {
++        if keys[best] > keys[first] {
++            let saved = multipliers[first].author_diversity;
++            multipliers[first].author_diversity = multipliers[best].author_diversity;
++            multipliers[best].author_diversity = saved;
++        }
++    }
++}
++
+ pub fn compute_value_scores_with_adjustment<F>(
+     weights: &ValueModelWeights,
+     ctx: &QueryScoringContext,
+@@ -476,7 +513,10 @@
+         .map(|(&w, c)| add_exploration_bonus(w, c.author_exploration_bonus, weights))
+         .collect();
+     let adjusted = adjust_base_scores(&base);
+-    let multipliers = post_fusion_multipliers(weights, ctx, candidates, &adjusted);
++    let mut multipliers = post_fusion_multipliers(weights, ctx, candidates, &adjusted);
++    if weights.enable_author_diversity {
++        swap_first_slots(weights, ctx, candidates, &adjusted, &mut multipliers);
++    }
+     let scores = adjusted
+         .iter()
+         .zip(&multipliers)

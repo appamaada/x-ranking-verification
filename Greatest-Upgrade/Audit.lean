@@ -1,0 +1,34 @@
+import Proof
+open ThreadChoice
+#print axioms coverage
+#print axioms monotone
+#print axioms Pointwise.best_safe_upgrade
+#print axioms Three.options
+#print axioms Three.rule_safe
+#print axioms Three.individual
+#print axioms Three.no_greatest
+#print axioms Three.incompatible
+#print axioms Three.Sorted.sorted
+#print axioms Three.Sorted.safe
+#print axioms Three.Sorted.individual
+#print axioms Three.Sorted.no_loss
+#print axioms Three.Sorted.upgrades
+#print axioms Three.Sorted.totals
+#print axioms Three.Sorted.no_greatest
+#print axioms Four.factor
+#print axioms Four.policy_safe
+#print axioms Four.priority
+#print axioms Four.no_loss
+#print axioms Four.frontier
+#print axioms Four.incompatible
+#print axioms Four.no_greatest_even_sorted
+#print axioms Four.no_greatest
+#print axioms Four.policy_independent
+#print axioms Four.independent_greatest
+#print axioms Rigid.anchored
+#print axioms Rigid.loser
+#print axioms Rigid.exists_step
+#print axioms Rigid.winner
+#print axioms Rigid.forced
+#print axioms Rigid.no_ties
+#print axioms Rigid.same_tweets

@@ -1,0 +1,53 @@
+Lean (version 4.34.0, arm64-apple-darwin24.6.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+Checking Optimizer.lean
+Checking Arbitrary.lean
+Checking Counterexample.lean
+Checking Reduction.lean
+Checking Windows.lean
+Checking Semantics.lean
+Checking Frontier.lean
+Checking Counts.lean
+Checking Main.lean
+Checking Spacing.lean
+'Optimizer.mem_perms' depends on axioms: [propext, Quot.sound]
+'Optimizer.permutation_optimal' depends on axioms: [propext, Quot.sound]
+'Arbitrary.mem_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arbitrary.windows_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arbitrary.displacement_le' depends on axioms: [propext, Quot.sound]
+'Arbitrary.feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arbitrary.identity_feasible' depends on axioms: [propext]
+'Arbitrary.solve_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arbitrary.gain_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counterexample.exactly_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counterexample.no_pointwise_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counterexample.tied_optima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reduction.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reduction.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reduction.roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reduction.cap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Semantics.window_eq_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rolling.grid_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rolling.greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rolling.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rolling.objective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rolling.full_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rolling.total' does not depend on any axioms
+'Rolling.attained' depends on axioms: [propext, Quot.sound]
+'Rolling.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rolling.all_windows_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rolling.exact_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rolling.minimum_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rolling.clear_winner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rolling.spacing_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 30 axiom reports.
+Cap | maximum move | destinations of posts 36,46,79,83,89 | improved | clean 35 | intervening
+0 | 0 | [36, 46, 79, 83, 89] | 0 | 38 | 1
+5 | 0 | [36, 46, 79, 83, 89] | 0 | 38 | 1
+6 | 6 | [36, 46, 79, 89, 83] | 120 | 38 | 1
+9 | 6 | [36, 46, 79, 89, 83] | 120 | 38 | 1
+10 | 10 | [46, 36, 83, 89, 79] | 656 | 48 | 11
+42 | 10 | [46, 36, 83, 89, 79] | 656 | 48 | 11
+43 | 43 | [79, 36, 83, 89, 46] | 920 | 56 | 19
+53 | 43 | [79, 36, 83, 89, 46] | 920 | 56 | 19
+104 | 43 | [79, 36, 83, 89, 46] | 920 | 56 | 19
+Replay passed for all displacement budgets and all 5,565 windows.

@@ -1,0 +1,6 @@
+name = "ReplyParadox"
+version = "1.0.0"
+defaultTargets = ["ReplyParadox"]
+
+[[lean_lib]]
+name = "ReplyParadox"

@@ -1,0 +1,180 @@
+X 0045f531483f4797cfba9f326aa1faec5931761d
+x-formalize ed4238b3299c82c44b2d837b2315d9337d9e3ce1
+rustc 1.88.0 (6b00bc388 2025-06-23)
+Cached uses base scores. Prediction uses the numbers as percentages of predicted reader replies.
+
+Author count | Cached | Sacha replies in another thread (9), Sacha original (8), Ada replies to Sacha (7)
+  Published | entering conversation filter: Sacha-reply 6.75000000 -> Ada-reply 5.25000000 -> Sacha 5.00000000
+            returned: Sacha-reply 6.75000000 -> Ada-reply 5.25000000
+  Swap | entering conversation filter: Sacha 8.00000000 -> Ada-reply 5.25000000 -> Sacha-reply 4.21875000
+            returned: Sacha 8.00000000 -> Sacha-reply 4.21875000
+  Deferred check matched all ordered IDs (2 checks, 1 batch requests).
+  Choice | entering conversation filter: Sacha-reply 6.75000000 -> Ada-reply 5.25000000
+            returned: Sacha-reply 6.75000000 -> Ada-reply 5.25000000
+  Authors in first two: published 2, swap 1, choice 2. All 6 input orders passed.
+
+Best rank | Cached | Ada (9), Sacha (8), Bob (7), Sacha replies to Ada (10 -> 11)
+  Published | entering conversation filter: Ada 9.00000000 -> Sacha-reply 7.50000000 -> Bob 7.00000000 -> Sacha 5.00000000
+            returned: Ada 9.00000000 -> Bob 7.00000000 -> Sacha 5.00000000
+  Published | entering conversation filter: Ada 9.00000000 -> Sacha-reply 8.25000000 -> Bob 7.00000000 -> Sacha 5.00000000
+            returned: Ada 9.00000000 -> Bob 7.00000000 -> Sacha 5.00000000
+  Swap | entering conversation filter: Ada 9.00000000 -> Sacha 8.00000000 -> Bob 7.00000000 -> Sacha-reply 4.68750000
+            returned: Ada 9.00000000 -> Sacha 8.00000000 -> Bob 7.00000000
+  Swap | entering conversation filter: Ada 9.00000000 -> Sacha-reply 8.25000000 -> Bob 7.00000000 -> Sacha 5.00000000
+            returned: Ada 9.00000000 -> Bob 7.00000000 -> Sacha 5.00000000
+  Deferred check matched all ordered IDs (3 checks, 1 batch requests).
+  Choice | entering conversation filter: Ada 9.00000000 -> Sacha 8.00000000 -> Bob 7.00000000
+            returned: Ada 9.00000000 -> Sacha 8.00000000 -> Bob 7.00000000
+  Deferred check matched all ordered IDs (3 checks, 1 batch requests).
+  Choice | entering conversation filter: Ada 9.00000000 -> Sacha 8.00000000 -> Bob 7.00000000
+            returned: Ada 9.00000000 -> Sacha 8.00000000 -> Bob 7.00000000
+  Sacha's best rank: published 3 -> 3, swap 2 -> 3, choice 2 -> 2. All 24 input orders passed.
+
+Author count | Cached | Sacha replies in another thread (9), Sacha original (8), Ada replies to Sacha (8)
+  Published | entering conversation filter: Sacha-reply 6.75000000 -> Ada-reply 6.00000000 -> Sacha 5.00000000
+            returned: Sacha-reply 6.75000000 -> Ada-reply 6.00000000
+  Swap | entering conversation filter: Sacha 8.00000000 -> Ada-reply 6.00000000 -> Sacha-reply 4.21875000
+            returned: Sacha 8.00000000 -> Sacha-reply 4.21875000
+  Deferred check matched all ordered IDs (2 checks, 1 batch requests).
+  Choice | entering conversation filter: Sacha-reply 6.75000000 -> Ada-reply 6.00000000
+            returned: Sacha-reply 6.75000000 -> Ada-reply 6.00000000
+  Authors in first two: published 2, swap 1, choice 2. All 6 input orders passed.
+
+Best rank | Cached | Ada (9), Sacha (8), Bob (7), Sacha replies to Ada (10.6 -> 10.7)
+  Published | entering conversation filter: Ada 9.00000000 -> Sacha-reply 7.95000000 -> Bob 7.00000000 -> Sacha 5.00000000
+            returned: Ada 9.00000000 -> Bob 7.00000000 -> Sacha 5.00000000
+  Published | entering conversation filter: Ada 9.00000000 -> Sacha-reply 8.02500000 -> Bob 7.00000000 -> Sacha 5.00000000
+            returned: Ada 9.00000000 -> Bob 7.00000000 -> Sacha 5.00000000
+  Swap | entering conversation filter: Ada 9.00000000 -> Sacha 8.00000000 -> Bob 7.00000000 -> Sacha-reply 4.96875000
+            returned: Ada 9.00000000 -> Sacha 8.00000000 -> Bob 7.00000000
+  Swap | entering conversation filter: Ada 9.00000000 -> Sacha-reply 8.02500000 -> Bob 7.00000000 -> Sacha 5.00000000
+            returned: Ada 9.00000000 -> Bob 7.00000000 -> Sacha 5.00000000
+  Deferred check matched all ordered IDs (3 checks, 1 batch requests).
+  Choice | entering conversation filter: Ada 9.00000000 -> Sacha 8.00000000 -> Bob 7.00000000
+            returned: Ada 9.00000000 -> Sacha 8.00000000 -> Bob 7.00000000
+  Deferred check matched all ordered IDs (3 checks, 1 batch requests).
+  Choice | entering conversation filter: Ada 9.00000000 -> Sacha 8.00000000 -> Bob 7.00000000
+            returned: Ada 9.00000000 -> Sacha 8.00000000 -> Bob 7.00000000
+  Sacha's best rank: published 3 -> 3, swap 2 -> 3, choice 2 -> 2. All 24 input orders passed.
+
+Original crossover | Cached | Sacha reply (7.9 -> 8.1), Sacha original (8), Ada (7), separate threads
+  Published | entering conversation filter: Sacha 8.00000000 -> Ada 7.00000000 -> Sacha-reply 3.70312500
+            returned: Sacha 8.00000000 -> Ada 7.00000000 -> Sacha-reply 3.70312500
+  Published | entering conversation filter: Ada 7.00000000 -> Sacha-reply 6.07500000 -> Sacha 5.00000000
+            returned: Ada 7.00000000 -> Sacha-reply 6.07500000 -> Sacha 5.00000000
+  Swap | entering conversation filter: Sacha 8.00000000 -> Ada 7.00000000 -> Sacha-reply 3.70312500
+            returned: Sacha 8.00000000 -> Ada 7.00000000 -> Sacha-reply 3.70312500
+  Swap | entering conversation filter: Sacha 8.00000000 -> Ada 7.00000000 -> Sacha-reply 3.79687500
+            returned: Sacha 8.00000000 -> Ada 7.00000000 -> Sacha-reply 3.79687500
+  Deferred check matched all ordered IDs (3 checks, 1 batch requests).
+  Choice | entering conversation filter: Sacha 8.00000000 -> Ada 7.00000000 -> Sacha-reply 5.92500000
+            returned: Sacha 8.00000000 -> Ada 7.00000000 -> Sacha-reply 5.92500000
+  Deferred check matched all ordered IDs (3 checks, 1 batch requests).
+  Choice | entering conversation filter: Sacha 8.00000000 -> Ada 7.00000000 -> Sacha-reply 6.07500000
+            returned: Sacha 8.00000000 -> Ada 7.00000000 -> Sacha-reply 6.07500000
+  Sacha's best rank: published 1 -> 2, swap 1 -> 1, choice 1 -> 1. All 6 input orders passed.
+
+Later sort | Cached | Sacha original (10), Sacha reply (10), Ada original (7), separate threads
+  Deferred check matched all ordered IDs (3 checks, 1 batch requests).
+  Choice | entering conversation filter: Sacha 10.00000000 -> Ada 7.00000000 -> Sacha-reply 7.50000000
+            returned: Sacha 10.00000000 -> Ada 7.00000000 -> Sacha-reply 7.50000000
+  After applying X's top-K again: Sacha 10.00000000 -> Sacha-reply 7.50000000 -> Ada 7.00000000
+  Different authors in the first two: 2 -> 1 after sorting again. All 6 input orders passed.
+
+Original crowd | Cached | Sacha's two tweets vs 100 other authors, one tweet each
+  Sacha's best rank on the 35-post page: published 1 -> absent, swap 1 -> 1, choice 1 -> 1. Forward and reverse orders.
+
+Candidate gate | Cached | One root (9), 48 other replies, Sacha original (8), Sacha replies to root (10 -> 11)
+  First 50 by standalone score, then choice: Sacha 2 -> absent. All 51, then choice: 2 -> 2. Forward and reverse orders.
+
+Eligibility and refill | Cached | 70 different authors and threads, first 20 excluded
+  8 visibility, 6 ancillary and 6 video exclusions. Published, swap and pre-cut choice return 30. Full choice returns 35. Forward and reverse orders.
+
+Author count | Prediction | Sacha replies in another thread (9), Sacha original (8), Ada replies to Sacha (7)
+  Published | entering conversation filter: Sacha-reply 0.33825000 -> Ada-reply 0.26325000 -> Sacha 0.25062500
+            returned: Sacha-reply 0.33825000 -> Ada-reply 0.26325000
+  Swap | entering conversation filter: Sacha 0.40100000 -> Ada-reply 0.26325000 -> Sacha-reply 0.21140625
+            returned: Sacha 0.40100000 -> Sacha-reply 0.21140625
+  Deferred check matched all ordered IDs (2 checks, 1 batch requests).
+  Choice | entering conversation filter: Sacha-reply 0.33825000 -> Ada-reply 0.26325000
+            returned: Sacha-reply 0.33825000 -> Ada-reply 0.26325000
+  Authors in first two: published 2, swap 1, choice 2. All 6 input orders passed.
+
+Best rank | Prediction | Ada (9), Sacha (8), Bob (7), Sacha replies to Ada (10 -> 11)
+  Published | entering conversation filter: Ada 0.45100000 -> Sacha-reply 0.37575000 -> Bob 0.35100000 -> Sacha 0.25062500
+            returned: Ada 0.45100000 -> Bob 0.35100000 -> Sacha 0.25062500
+  Published | entering conversation filter: Ada 0.45100000 -> Sacha-reply 0.41325000 -> Bob 0.35100000 -> Sacha 0.25062500
+            returned: Ada 0.45100000 -> Bob 0.35100000 -> Sacha 0.25062500
+  Swap | entering conversation filter: Ada 0.45100000 -> Sacha 0.40100000 -> Bob 0.35100000 -> Sacha-reply 0.23484375
+            returned: Ada 0.45100000 -> Sacha 0.40100000 -> Bob 0.35100000
+  Swap | entering conversation filter: Ada 0.45100000 -> Sacha-reply 0.41325000 -> Bob 0.35100000 -> Sacha 0.25062500
+            returned: Ada 0.45100000 -> Bob 0.35100000 -> Sacha 0.25062500
+  Deferred check matched all ordered IDs (3 checks, 1 batch requests).
+  Choice | entering conversation filter: Ada 0.45100000 -> Sacha 0.40100000 -> Bob 0.35100000
+            returned: Ada 0.45100000 -> Sacha 0.40100000 -> Bob 0.35100000
+  Deferred check matched all ordered IDs (3 checks, 1 batch requests).
+  Choice | entering conversation filter: Ada 0.45100000 -> Sacha 0.40100000 -> Bob 0.35100000
+            returned: Ada 0.45100000 -> Sacha 0.40100000 -> Bob 0.35100000
+  Sacha's best rank: published 3 -> 3, swap 2 -> 3, choice 2 -> 2. All 24 input orders passed.
+
+Author count | Prediction | Sacha replies in another thread (9), Sacha original (8), Ada replies to Sacha (8)
+  Published | entering conversation filter: Sacha-reply 0.33825000 -> Ada-reply 0.30075000 -> Sacha 0.25062500
+            returned: Sacha-reply 0.33825000 -> Ada-reply 0.30075000
+  Swap | entering conversation filter: Sacha 0.40100000 -> Ada-reply 0.30075000 -> Sacha-reply 0.21140625
+            returned: Sacha 0.40100000 -> Sacha-reply 0.21140625
+  Deferred check matched all ordered IDs (2 checks, 1 batch requests).
+  Choice | entering conversation filter: Sacha-reply 0.33825000 -> Ada-reply 0.30075000
+            returned: Sacha-reply 0.33825000 -> Ada-reply 0.30075000
+  Authors in first two: published 2, swap 1, choice 2. All 6 input orders passed.
+
+Best rank | Prediction | Ada (9), Sacha (8), Bob (7), Sacha replies to Ada (10.6 -> 10.7)
+  Published | entering conversation filter: Ada 0.45100000 -> Sacha-reply 0.39825000 -> Bob 0.35100000 -> Sacha 0.25062500
+            returned: Ada 0.45100000 -> Bob 0.35100000 -> Sacha 0.25062500
+  Published | entering conversation filter: Ada 0.45100000 -> Sacha-reply 0.40200000 -> Bob 0.35100000 -> Sacha 0.25062500
+            returned: Ada 0.45100000 -> Bob 0.35100000 -> Sacha 0.25062500
+  Swap | entering conversation filter: Ada 0.45100000 -> Sacha 0.40100000 -> Bob 0.35100000 -> Sacha-reply 0.24890625
+            returned: Ada 0.45100000 -> Sacha 0.40100000 -> Bob 0.35100000
+  Swap | entering conversation filter: Ada 0.45100000 -> Sacha-reply 0.40200000 -> Bob 0.35100000 -> Sacha 0.25062500
+            returned: Ada 0.45100000 -> Bob 0.35100000 -> Sacha 0.25062500
+  Deferred check matched all ordered IDs (3 checks, 1 batch requests).
+  Choice | entering conversation filter: Ada 0.45100000 -> Sacha 0.40100000 -> Bob 0.35100000
+            returned: Ada 0.45100000 -> Sacha 0.40100000 -> Bob 0.35100000
+  Deferred check matched all ordered IDs (3 checks, 1 batch requests).
+  Choice | entering conversation filter: Ada 0.45100000 -> Sacha 0.40100000 -> Bob 0.35100000
+            returned: Ada 0.45100000 -> Sacha 0.40100000 -> Bob 0.35100000
+  Sacha's best rank: published 3 -> 3, swap 2 -> 3, choice 2 -> 2. All 24 input orders passed.
+
+Original crossover | Prediction | Sacha reply (7.9 -> 8.1), Sacha original (8), Ada (7), separate threads
+  Published | entering conversation filter: Sacha 0.40100000 -> Ada 0.35100000 -> Sacha-reply 0.18562500
+            returned: Sacha 0.40100000 -> Ada 0.35100000 -> Sacha-reply 0.18562500
+  Published | entering conversation filter: Ada 0.35100000 -> Sacha-reply 0.30450000 -> Sacha 0.25062500
+            returned: Ada 0.35100000 -> Sacha-reply 0.30450000 -> Sacha 0.25062500
+  Swap | entering conversation filter: Sacha 0.40100000 -> Ada 0.35100000 -> Sacha-reply 0.18562500
+            returned: Sacha 0.40100000 -> Ada 0.35100000 -> Sacha-reply 0.18562500
+  Swap | entering conversation filter: Sacha 0.40100000 -> Ada 0.35100000 -> Sacha-reply 0.19031250
+            returned: Sacha 0.40100000 -> Ada 0.35100000 -> Sacha-reply 0.19031250
+  Deferred check matched all ordered IDs (3 checks, 1 batch requests).
+  Choice | entering conversation filter: Sacha 0.40100000 -> Ada 0.35100000 -> Sacha-reply 0.29700000
+            returned: Sacha 0.40100000 -> Ada 0.35100000 -> Sacha-reply 0.29700000
+  Deferred check matched all ordered IDs (3 checks, 1 batch requests).
+  Choice | entering conversation filter: Sacha 0.40100000 -> Ada 0.35100000 -> Sacha-reply 0.30450000
+            returned: Sacha 0.40100000 -> Ada 0.35100000 -> Sacha-reply 0.30450000
+  Sacha's best rank: published 1 -> 2, swap 1 -> 1, choice 1 -> 1. All 6 input orders passed.
+
+Later sort | Prediction | Sacha original (10), Sacha reply (10), Ada original (7), separate threads
+  Deferred check matched all ordered IDs (3 checks, 1 batch requests).
+  Choice | entering conversation filter: Sacha 0.50100000 -> Ada 0.35100000 -> Sacha-reply 0.37575000
+            returned: Sacha 0.50100000 -> Ada 0.35100000 -> Sacha-reply 0.37575000
+  After applying X's top-K again: Sacha 0.50100000 -> Sacha-reply 0.37575000 -> Ada 0.35100000
+  Different authors in the first two: 2 -> 1 after sorting again. All 6 input orders passed.
+
+Original crowd | Prediction | Sacha's two tweets vs 100 other authors, one tweet each
+  Sacha's best rank on the 35-post page: published 1 -> absent, swap 1 -> 1, choice 1 -> 1. Forward and reverse orders.
+
+Candidate gate | Prediction | One root (9), 48 other replies, Sacha original (8), Sacha replies to root (10 -> 11)
+  First 50 by standalone score, then choice: Sacha 2 -> absent. All 51, then choice: 2 -> 2. Forward and reverse orders.
+
+Eligibility and refill | Prediction | 70 different authors and threads, first 20 excluded
+  8 visibility, 6 ancillary and 6 video exclusions. Published, swap and pre-cut choice return 30. Full choice returns 35. Forward and reverse orders.
+
+PASS: 144 comparisons over every input order of 12 small scenarios and 12 comparisons in forward and reverse order of 6 larger scenarios.

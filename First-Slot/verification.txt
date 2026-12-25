@@ -1,0 +1,241 @@
+./scripts/verify.sh
+✔ [2/9] Built ReplyParadox.Repair (489ms)
+✔ [3/9] Built ReplyParadox.Duels (546ms)
+✔ [4/9] Built ReplyParadox.Bound (322ms)
+✔ [5/9] Built ReplyParadox.Connection (321ms)
+✔ [6/9] Built ReplyParadox.Swap (452ms)
+✔ [7/9] Built ReplyParadox.TopK (1.0s)
+✔ [8/9] Built ReplyParadox (254ms)
+Build completed successfully (9 jobs).
+'ReplyParadox.Duels.published_cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Connection.score_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Connection.strategy_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Connection.no_repaired_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Repair.crossover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Repair.pointwise_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Repair.best_repaired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Repair.same_diversity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Repair.repaired_descending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Repair.retention' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Repair.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Swap.exchange_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Swap.preserves_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Swap.same_diversity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Swap.best_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Swap.pointwise_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Swap.no_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.TopK.cut_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.TopK.local_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.TopK.top_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.TopK.top_k_for' depends on axioms: [propext, Classical.choice, Quot.sound]
+Source ~/x-formalize at ed4238b3299c82c44b2d837b2315d9337d9e3ce1
+Source ~/x-formalize/vendor/x-algorithm at 0045f531483f4797cfba9f326aa1faec5931761d
+     Locking 2 packages to latest Rust 1.88.0 compatible versions
+   Compiling md5 v0.0.0 (temporary checkout)
+   Compiling rustc-hash v0.0.0 (temporary checkout)
+   Compiling value_model v0.0.0 (temporary checkout)
+    Finished `release` profile [optimized] target(s) in 1.10s
+     Running tests/differential.rs (target/release/deps/differential-0ae390123e6e54e5)
+
+running 44 tests
+test batch_scoring_matches_upstream ... ok
+test constants_match_upstream ... ok
+test first_slot::tests::class_factors_are_ignored_in_multiplicative_and_pre_offset_modes ... ok
+test first_slot::tests::class_factors_reject_invalid_values ... ok
+test first_slot::tests::class_factors_scale_dwell_time_and_engagement_separately ... ok
+test first_slot::tests::class_factors_use_a_cached_weighted_score ... ok
+test first_slot::tests::hand_computed_parity ... ok
+test first_slot::tests::multiplicative_score_is_skip_times_engage_times_time ... ok
+test first_slot::tests::neutral_class_factors_match_the_single_oon_factor ... ok
+test first_slot::tests::zero_completion_weight_leaves_scores_bit_for_bit_unchanged ... ok
+test fresh_request_matches_upstream ... ok
+test generic_scoring_matches_upstream ... ok
+test more_reports_escape_the_label_window ... report 0.01: score 0.0008917664016256897 (0x3f4d38adc3ec77e0) rank 301 of 301
+report 0.012: score 1.6929999999999996 (0x3ffb16872b020c48) rank 201 of 301
+ok
+test reply_paradox::class_factor_can_change_the_winner ... ok
+test reply_paradox::classes_use_their_own_standalone_scores ... ok
+test reply_paradox::exact_tie_and_adjacent_floats ... r=7.999999999999999 first=8.0 revised=8.0
+r=8.0 first=6.0 revised=8.0
+r=8.000000000000002 first=6.000000000000002 revised=8.0
+ok
+test reply_paradox::first_slot_author_counts_at_every_cutoff ... 150000 four-post batches, k=0..4: first-slot improved 1772 batches and lost none; full reordering lost in 140
+ok
+test reply_paradox::first_to_101_and_back ... 1 rivals, reply 7.9: best rank 1 -> 1. Author [3.703125, 8.0] -> [3.703125, 8.0]
+1 rivals, reply 8.1: best rank 2 -> 1. Author [6.074999999999999, 5.0] -> [3.796875, 8.0]
+100 rivals, reply 7.9: best rank 1 -> 1. Author [3.703125, 8.0] -> [3.703125, 8.0]
+100 rivals, reply 8.1: best rank 101 -> 1. Author [6.074999999999999, 5.0] -> [3.796875, 8.0]
+ok
+test reply_paradox::from_predictions_without_cached_scores ... predicted reply 0.079: [0.18562499999999998, 0.401, 0.35100000000000003] -> [0.18562499999999998, 0.401, 0.35100000000000003]
+predicted reply 0.081: [0.3045, 0.250625, 0.35100000000000003] -> [0.19031250000000002, 0.401, 0.35100000000000003]
+predicted reply 0.09: [0.33824999999999994, 0.250625, 0.35100000000000003] -> [0.21140625, 0.401, 0.35100000000000003]
+ok
+test reply_paradox::game_both_orders ... pair 01: [6.75, 5.0] -> [4.21875, 8.0]
+pair 12: [8.0, 7.0] -> [8.0, 7.0]
+pair 20: [7.0, 6.75] -> [7.0, 6.75]
+ok
+test reply_paradox::keep_the_leader_on_a_tie_choose_the_first_strict_challenger ... ok
+test reply_paradox::nonfinite_input_keeps_the_published_schedule ... ok
+test reply_paradox::one_author_schedule_exhaustive_grid ... 50625 four-post batches checked
+ok
+test reply_paradox::one_step_hundred_places ... p=0.07999999999999999 best rank 1 -> 1. Author [0.18796874999999996, 0.401] -> [0.18796874999999996, 0.401]
+p=0.08 best rank 101 -> 1. Author [0.30075, 0.250625] -> [0.18796875, 0.401]
+p=0.079 best rank 1 -> 1. Author [0.18562499999999998, 0.401] -> [0.18562499999999998, 0.401]
+p=0.081 best rank 101 -> 1. Author [0.3045, 0.250625] -> [0.19031250000000002, 0.401]
+ok
+test reply_paradox::only_the_first_and_winning_slots_exchange ... ok
+test reply_paradox::paired_vectors ... 512 deterministic probes: 70 full vs published, 48 first-slot vs published, 34 first-slot vs full
+ok
+test reply_paradox::unchanged_penalties_can_reduce_top_two_author_count ... ok
+test reply_paradox::unmodified_branches_preserve_scores ... ok
+test revised::tests::class_factors_are_ignored_in_multiplicative_and_pre_offset_modes ... ok
+test revised::tests::class_factors_reject_invalid_values ... ok
+test revised::tests::class_factors_scale_dwell_time_and_engagement_separately ... ok
+test revised::tests::class_factors_use_a_cached_weighted_score ... ok
+test revised::tests::hand_computed_parity ... ok
+test revised::tests::multiplicative_score_is_skip_times_engage_times_time ... ok
+test revised::tests::neutral_class_factors_match_the_single_oon_factor ... ok
+test revised::tests::zero_completion_weight_leaves_scores_bit_for_bit_unchanged ... ok
+test scoring::tests::class_factors_are_ignored_in_multiplicative_and_pre_offset_modes ... ok
+test scoring::tests::class_factors_reject_invalid_values ... ok
+test scoring::tests::class_factors_scale_dwell_time_and_engagement_separately ... ok
+test scoring::tests::class_factors_use_a_cached_weighted_score ... ok
+test scoring::tests::hand_computed_parity ... ok
+test scoring::tests::multiplicative_score_is_skip_times_engage_times_time ... ok
+test scoring::tests::neutral_class_factors_match_the_single_oon_factor ... ok
+test scoring::tests::zero_completion_weight_leaves_scores_bit_for_bit_unchanged ... ok
+
+test result: ok. 44 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.77s
+
+Checking ValueModel/Laws
+Checking ValueModel/Batch
+ValueModel/Batch.lean:72:24: warning: This simp argument is unused:
+  ite_eq_left_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.getElem?_map, List.getElem?_append_left (by simp; omega : k < (o.take q).length),
+    List.getElem?_take, hk, ↓reduceIte, List.getElem?_eq_getElem hkw,
+    List.getElem?_eq_getElem (show k < o.length by omega), Option.map_some] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ValueModel/Batch.lean:477:41: warning: This simp argument is unused:
+  lift_at.closure.Insts.CoreOpsFunctionFnOnceTupleU32PairUsizeUsize
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [core.option.Option.map,
+    lift_at.closure.Insts.CoreOpsFunctionFnOnceTupleU32PairUsizeUsize.call_once]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ValueModel/Batch.lean:536:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+ValueModel/Batch.lean:533:29: warning: This simp argument is unused:
+  bind_tc_ok
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [L.max_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ValueModel/Batch.lean:762:69: warning: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [core.option.Option.Insts.CoreOpsTry_traitTry.branch, ho, oon_applies_eq,
+    core.option.Option.Insts.CoreOpsTry_traitFromResidualOptionNever.from_residual]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ValueModel/Batch.lean:764:34: warning: This simp argument is unused:
+  core.option.Option.Insts.CoreOpsTry_traitFromResidualOptionNever.from_residual
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [L.one_eq, hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ValueModel/Batch.lean:907:13: warning: This simp argument is unused:
+  compute_value_scores.closure.Insts.CoreOpsFunctionFnOnceTupleShared4SliceVec
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [compute_value_scores.closure.Insts.CoreOpsFunctionFnOnceTupleShared4SliceVec.call_once]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Checking ValueModel/Sorted
+ValueModel/Sorted.lean:30:5: warning: Variable name `lt_le` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _lt_le
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ValueModel/Sorted.lean:90:5: warning: Variable name `le_refl` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _le_refl
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Checking ValueModel/Creators
+ValueModel/Creators.lean:69:24: warning: Variable name `hf0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hf0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ValueModel/Creators.lean:270:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Checking AgainstAeneas
+Checking Generic
+Checking Swap
+Checking Replay
+Lean and Rust agree bit for bit across all three policies on all 512 batches.
+'ReplyParadox.Generic.same_diversity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Generic.kept_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Generic.author_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Generic.dominates_published' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Generic.runRepaired_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Swap.donor_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Swap.untouched' depends on axioms: [propext]
+'ReplyParadox.Swap.network_unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Swap.source_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Swap.diversity_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Swap.first_goes_to_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplyParadox.Swap.runSwap_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'value_model.ReplyParadox.tournament' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ tournament._native.native_decide.ax_1_1]
+'value_model.ReplyParadox.author_loses_first_place' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ author_loses_first_place._native.native_decide.ax_1_1]
+'value_model.ReplyParadox.tight_loss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ tight_loss._native.native_decide.ax_1_1]
+'value_model.ReplyParadox.one_step_hundred_places' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ one_step_hundred_places._native.native_decide.ax_1_1]
+'Replay.repaired_crowd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Replay.repaired_crowd._native.native_decide.ax_1_1]
+'Replay.swap_crowd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Replay.swap_crowd._native.native_decide.ax_1_1]
+'Replay.same_leader' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Replay.same_leader._native.native_decide.ax_1_1]
+'Replay.swap_same_leader' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Replay.swap_same_leader._native.native_decide.ax_1_1]
+'Replay.top_two_can_lose_an_author' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Replay.top_two_can_lose_an_author._native.native_decide.ax_1_1]
+
+node scripts/demo.mjs
+Demo verified in 6 duels, 1098 three-post configurations, 3 four-post comparisons and 5 tie or swap checks.

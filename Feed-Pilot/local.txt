@@ -1,0 +1,10 @@
+All For You rows, snapshots, participants
+133826 1356 922
+k snapshots participants adjacent_snapshots adjacent_pairs passes_necessary_screen spacing_lean_snapshots spacing_lean_moves
+3 1351 920 93 115 48 0 0
+10 1345 918 186 350 160 8 8
+35 1338 915 395 1151 389 95 116
+100 1325 907 653 2864 651 265 399
+35-row results split by wave, in the same column order
+35 751 751 242 801 237 58 74
+35 587 587 153 350 152 37 42

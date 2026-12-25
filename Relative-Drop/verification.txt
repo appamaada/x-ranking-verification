@@ -1,0 +1,21 @@
+Lean (version 4.34.0, arm64-apple-darwin24.6.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+'Relative.baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relative.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relative.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relative.five_point_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relative.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relative.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relative.sharp_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeGeneral.Family.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeGeneral.Family.raw_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeGeneral.Family.baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeGeneral.Family.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeGeneral.Family.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeGeneral.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 1296 assignment combinations checked. Forced best for Sacha 56 to 51, X 45 to 51.
+2 slots. X 81 vs optimized 84.125.
+  [401, 402] authors 2, max share 1/2, HHI 1/2, adjacent repeats 0
+  [100, 401] authors 1, max share 1, HHI 1, adjacent repeats 1
+3 slots. X 153 vs optimized 156.125.
+  [200, 401, 402] authors 3, max share 1/3, HHI 1/3, adjacent repeats 0
+  [200, 100, 401] authors 2, max share 2/3, HHI 5/9, adjacent repeats 1

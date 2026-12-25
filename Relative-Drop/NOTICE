@@ -1,0 +1,10 @@
+Relative author protection and the X feed
+
+The optional replay builds on Asher Feldman's x-formalize (Apache-2.0),
+https://github.com/AsherFeldman1/x-formalize/tree/ed4238b3299c82c44b2d837b2315d9337d9e3ce1
+and xai-org/x-algorithm (Apache-2.0),
+https://github.com/xai-org/x-algorithm/tree/303c941ad2758d42e51c1224782d25782e9dcdb6
+The replay exports selected source files and declarations to a temporary
+directory for compilation with synthetic fixtures and service stand-ins.
+Both upstream repositories distribute the Apache-2.0 license.
+No endorsement from X, xAI or Asher Feldman is implied.

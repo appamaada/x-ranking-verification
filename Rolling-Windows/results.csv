@@ -1,0 +1,10 @@
+cap_from,cap_through,order_preserving,also_safe,max_move,old_post_at_36,old_post_at_46,old_post_at_79,old_post_at_83,old_post_at_89,total_distinct_gain,more_authors_windows,lower_max_share_windows,lower_hhi_windows,min_intervening_posts,all_distinct_35_windows,pointwise_greatest_all_metrics
+0,3,1,1,0,36,46,79,83,89,0,0,0,0,1,38,True
+4,5,2,1,0,36,46,79,83,89,0,0,0,0,1,38,True
+6,9,3,2,6,36,46,79,89,83,120,120,72,126,1,38,True
+10,32,12,8,10,46,36,89,79,83,656,656,576,662,11,48,True
+33,36,14,8,10,46,36,89,79,83,656,656,576,662,11,48,True
+37,42,15,8,10,46,36,89,79,83,656,656,576,662,11,48,True
+43,46,30,10,43,46,89,36,79,83,920,920,840,926,19,56,True
+47,52,39,11,43,46,89,36,79,83,920,920,840,926,19,56,True
+53,,60,16,43,46,89,36,79,83,920,920,840,926,19,56,True

@@ -1,0 +1,25 @@
+--- a/xai-value-model/scoring.rs
++++ b/xai-value-model/scoring.rs
+@@ -478,3 +478,21 @@
+     let adjusted = adjust_base_scores(&base);
+-    let multipliers = post_fusion_multipliers(weights, ctx, candidates, &adjusted);
++    // Rank each author's posts by their standalone value. Only the ordering
++    // key changes. Keep the final score calculation and its rounding order.
++    let keys = weights.enable_author_diversity.then(|| {
++        adjusted
++            .iter()
++            .zip(candidates)
++            .map(|(&s, c)| {
++                class_factor_score(weights, ctx, c, s).unwrap_or_else(|| {
++                    if oon_applies(weights, c) {
++                        s * ctx.effective_oon_weight
++                    } else {
++                        s
++                    }
++                })
++            })
++            .collect::<Vec<_>>()
++    });
++    let ordering = keys.as_deref().unwrap_or(&adjusted);
++    let multipliers = post_fusion_multipliers(weights, ctx, candidates, ordering);
+     let scores = adjusted

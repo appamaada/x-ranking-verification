@@ -1,0 +1,39 @@
+Build completed successfully (12 jobs).
+'Diminishing.Price.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.Price.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.Price.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.Price.cutoff_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.Price.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.Price.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.Gain.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.Gain.strict_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.Homogeneous.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.Homogeneous.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.Homogeneous.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.Exclusion.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.Exclusion.shown_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.Exclusion.visibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.Exclusion.ahead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.Exclusion.protection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.ValueRise.rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.ValueRise.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.ValueRise.protection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.Optimum.prefix_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.Optimum.queues_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.Optimum.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.Optimum.greedy_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.Protection.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.Bridge.queue_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.Bridge.page_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.Bridge.page_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diminishing.Independent.strict_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 28 axiom reports.
+Reply 24 gives utility 71 and ordered tweet IDs [0, 2].
+Reply 36 gives utility 81 and ordered tweet IDs [2, 1].
+Reply 48 gives utility 93 and ordered tweet IDs [2, 1].
+Exhaustive grids passed on 2673 profiles and 10368 one-point improvements.
+500 seeded pairs passed, including large integer scores and simultaneous changes.
+Lean and the matching solver agreed on the exact utility, winning page ID and ordered tweet IDs on 2698 inputs.
+Lean matched 1458 independent selections and 1000 three-tweet choices.
+Demo passed all 25 slider states and three presets with simulated browser controls.
+Verification passed. Run ./replay.sh separately to test the pinned Rust components.

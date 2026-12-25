@@ -1,0 +1,21 @@
+The Reply Paradox
+
+This project builds on Asher Feldman's x-formalize (Apache-2.0),
+https://github.com/AsherFeldman1/x-formalize/tree/ed4238b3299c82c44b2d837b2315d9337d9e3ce1
+and xai-org/x-algorithm (Apache-2.0),
+https://github.com/xai-org/x-algorithm/tree/0045f531483f4797cfba9f326aa1faec5931761d
+
+integrations/Generic.lean adapts argument lists and refinement steps from
+ValueModel/Funs.lean and ValueModel/Batch.lean in x-formalize. It changes
+the scoring composition, adding an individual key traversal and proofs.
+integrations/AgainstAeneas.lean uses ValueModel/LabelWindow.lean fixtures
+to check new inputs. integrations/Regression.rs extends the upstream
+differential tests in a temporary copy. patches/score-order.patch changes
+the key used for author diversity in xai-value-model/scoring.rs.
+Both upstream repositories distribute the Apache-2.0 license in LICENSE.
+No endorsement from X, xAI or Asher Feldman is implied.
+
+First Slot extends The Reply Paradox. integrations/Swap.lean adapts
+the extracted loop composition and argument lists in ValueModel/Funs.lean
+and ValueModel/Batch.lean. patches/first-slot.patch modifies the post-offset
+scoring path in xai-value-model/scoring.rs to exchange diversity factors.

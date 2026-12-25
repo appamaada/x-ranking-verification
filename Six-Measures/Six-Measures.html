@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three slots, six gains • A ranking experiment</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#142f38;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}main{max-width:950px;margin:auto;padding:32px 24px 64px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #bec9c9;padding-bottom:13px;font:600 11px/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.4px}h1{font:normal clamp(38px,6.7vw,68px)/1.06 Georgia,serif;letter-spacing:-.043em;margin:28px 0 11px}p{margin:8px 0 18px;max-width:76ch;color:#425962}button{font:inherit;font-weight:600;background:white;color:#36505b;cursor:pointer;border:1px solid #c9d2d3;padding:10px 15px;border-radius:8px}button[aria-pressed=true]{color:white;background:#163c49;border-color:#163c49}button:hover{box-shadow:0 0 0 2px #709697}button:focus-visible,summary:focus-visible{outline:3px solid #ef9812}nav,label{display:flex;align-items:center;gap:8px}label{cursor:pointer}nav{flex-wrap:wrap;font-size:14px;margin:22px 0}input{width:18px;height:18px;accent-color:#096e56;margin-left:12px}.status{border-left:4px solid #0e7858;background:#dff0e7;padding:15px 19px;margin:2px 0 20px;font-size:15px}.status.hold{background:#ffecd5;border-color:#b55c16}.status strong{display:block;font-size:18px}.pages{display:grid;grid-template-columns:1fr 1fr;gap:20px}.page{border:1px solid #d5dad6;padding:14px 19px;border-radius:12px;background:white}h2{font-size:18px;margin:0 0 8px}small,.hint{color:#536a73;font-size:13px}.post{display:grid;grid-template-columns:16px 35px 1fr auto;align-items:center;gap:9px;padding:11px 0;border-top:1px solid #e8ebe8;line-height:1.25}.post small{display:block;margin-top:3px}.initial{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font-weight:600}.Alice{background:#dceaf8;color:#215383}.Bob{background:#ffe5cb;color:#8a4904}.Carol{background:#c9efdf;color:#075b42}.score{text-align:right;font-size:17px}.page>small{display:block;margin-bottom:10px}.tab{margin:14px 0 18px;overflow:auto}table{width:100%;border-collapse:collapse;font-size:15px;white-space:nowrap}td,th{border-bottom:1px solid #d9dfdc;padding:8px 9px;text-align:right}td:first-child,th:first-child{text-align:left;padding-left:1px}th{font-size:12px;color:#516973}td.good{color:#05664b;font-weight:650}td.loss{color:#9e4512;font-weight:650}summary{cursor:pointer;font-weight:650;padding:8px 0}details{border-top:1px solid #c8d2d2;padding:4px 0}details p{font-size:14px}footer{margin-top:22px;font-size:13px;color:#536a73}.note{font-weight:600;color:#1c454f}.scroll{font-size:12px;color:#536a73;display:none}
+@media(max-width:720px){main{padding:21px 14px}nav{gap:6px}label{flex-basis:100%;margin-top:8px}input{margin-left:1px}.pages{gap:8px}.page{padding:10px}.post{grid-template-columns:1fr auto;gap:4px;font-size:14px}.post>small,.initial{display:none}.post small{font-size:11px}.score{font-size:14px}h2{font-size:15px}table{font-size:13px}td,th{padding:7px 5px}header{letter-spacing:.6px;font-size:10px}.scroll{display:block}.page>small{font-size:11px}button{padding:10px;font-size:13px}}
+@media(max-width:405px){.page{padding:9px 6px}.post{font-size:13px;gap:2px}.post small{font-size:10px}.score{font-size:13px}.page>small{font-size:10px}.pages{grid-template-columns:repeat(2,minmax(0,1fr))}.score small{overflow-wrap:anywhere}table{font-size:12px}td,th{padding:6px 3px}}
+</style>
+<main>
+<header><span>Ranking experiment &nbsp; / &nbsp; 01</span><span>Lean 4 &nbsp; · &nbsp; Rust</span></header>
+<h1>Three slots, six gains</h1>
+<p>Can a feed show a third author without pushing anyone down or sacrificing relevance? Try two small candidate pools. Each page must contain one tweet per thread.</p>
+<nav aria-label="Experiment">
+<button id="ties" aria-pressed="true">Tied scores</button><button id="clear" aria-pressed="false">No ties</button>
+<label><input id="lock" type="checkbox" checked>Keep X’s score at every rank</label>
+</nav>
+<div class="status" id="status" role="status"></div>
+<div class="pages" id="pages"></div>
+<p class="hint">Large numbers give each tweet’s standalone relevance. The smaller X scores include penalties for other tweets in the pool, even those discarded later.</p>
+<div class="tab"><table><thead><tr><th>Measure</th><th>X model</th><th>Proposal</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<p class="note" id="explain"></p>
+<details open><summary>How the scores arise</summary>
+<p id="story"></p><p class="scroll">Scroll the table horizontally for all columns.</p>
+<div class="tab"><table><thead><tr><th>Tweet</th><th>Thread</th><th>Raw</th><th>Standalone</th><th>Factor</th><th>X score</th><th>Selected by</th></tr></thead><tbody id="inputs"></tbody></table></div>
+<p>Replies keep 75% of their raw value. In raw-score order, the first four tweets by each author receive factors of 1, 0.625, 0.4375 and 0.34375. For each conversation, the highest adjusted score survives. Equal scores keep input order.</p>
+</details>
+<details><summary>What the six checks protect</summary><p>We require gains in both standalone relevance and the page score that reapplies repeat penalties to displayed tweets. The selection must have more authors, lower concentration by both squared shares and largest share, and fewer adjacent repeats. Every existing author must stay visible with a first tweet at least as early and a best tweet at least as strong. Each of these last two tests must improve for someone.</p>
+<p>The search also protects standalone quality at every position. Each prefix protects author count, concentration and the number of adjacent repeats. The optional score lock preserves X’s adjusted score at each position. The search tries all legal orders, including every choice of thread winners.</p>
+<p>Concentration is the sum of squared author shares, also called HHI. For two tweets by Alice and one by Bob, it is (2/3)² + (1/3)² = 5/9.</p></details>
+<footer>Synthetic examples · December 24, 2026 source snapshot · Standalone quality is a model score. A reader’s preference and the frequency of these opportunities in live traffic remain unknown.</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const cases=[
+[[101,101,95],[102,102,28.875],[202,201,55],[201,201,52.5],[303,102,70],[203,101,94],[204,101,90],[301,101,96],[302,101,92],[304,101,88]],
+[[101,101,95],[102,102,70],[201,201,89],[202,201,90],[203,101,94],[301,101,96],[303,102,92]]];
+const factor=i=>.25+.75*.5**i, sum=p=>p.reduce((x,y)=>x+y,0);
+function stats(p){
+ let keys=[...new Set(p.map(t=>t.a))],author=a=>p.filter(t=>t.a===a),counts=keys.map(a=>author(a).length);
+ return {n:keys.length,keys,first:a=>1+p.findIndex(t=>t.a===a),best:a=>Math.max(...author(a).map(t=>t.q)),
+ m:sum(counts.map(n=>n*n)),peak:Math.max(...counts),r:p.filter((t,i)=>i>0&&t.a===p[i-1].a).length,
+ q:sum(p.map(t=>t.q)),x:sum(p.map(t=>t.x)),
+ u:sum(keys.map(a=>sum(author(a).sort((t,v)=>v.q-t.q).map((t,i)=>t.q*factor(i)))))}
+}
+function check(x,y,lock){
+ let a=stats(x),b=stats(y);
+ if(!(b.q>a.q&&b.u>a.u&&b.n>a.n&&b.m<a.m&&b.peak<a.peak&&b.r<a.r))return false;
+ if(!a.keys.every(k=>b.keys.includes(k)&&b.first(k)<=a.first(k)&&b.best(k)>=a.best(k))||
+ !a.keys.some(k=>b.first(k)<a.first(k))||!a.keys.some(k=>b.best(k)>a.best(k)))return false;
+ return x.every((t,i)=>{
+ let l=stats(x.slice(0,i+1)),r=stats(y.slice(0,i+1));
+ return t.q<=y[i].q&&(!lock||t.x===y[i].x)&&l.m>=r.m&&l.peak>=r.peak&&l.r>=r.r&&l.n<=r.n});
+}
+function solve(index,lock){
+ let pool=cases[index].map(([id,h,s])=>({id,h,s,a:['','Alice','Bob','Carol'][Math.floor(id/100)],q:id===h?s:s*.75}));
+ for(let t of pool){t.d=factor(pool.filter(u=>u.a===t.a&&u.s>t.s).length); t.x=t.q*t.d}
+ const distinct=(p,t)=>!p.some(u=>u.h===t.h);
+ let x=[];for(let t of [...pool].sort((a,b)=>b.x-a.x))if(distinct(x,t))x.push(t);
+ let legal=[[]];for(let i=0;i<3;i++)legal=legal.flatMap(p=>pool.filter(t=>distinct(p,t)).map(t=>[...p,t]));
+ let gains=legal.filter(y=>check(x,y,lock)),y=legal.find(y=>check(x,y,false));
+ return {pool,x,y,n:legal.length,g:gains.length}
+}
+let mode=0;
+function draw(i){
+ mode=i;
+ for(let [n,id] of ['ties','clear'].entries())el(id).setAttribute('aria-pressed',String(n===i));
+ let {pool,x,y,n,g}=solve(i,el('lock').checked),a=stats(x),b=stats(y);
+ el('status').className=g?'status':'status hold';
+ el('status').innerHTML='<strong>'+(g?'Use the proposal':'Keep X’s page')+'</strong>'+g+' of '+n+' possible pages '+(g?'passes':'pass')+' all active checks. '+(g?'All six measures improve.':'The proposal below fails the score lock.');
+ el('pages').innerHTML=[x,y].map((p,j)=>'<section class="page"><h2>'+(j?(g?'Accepted proposal':'Rejected proposal'):'X model')+'</h2><small>Relevance per rank</small>'+p.map((t,r)=>'<div class="post"><small>'+(r+1)+'</small><span class="initial '+t.a+'">'+t.a[0]+'</span><div><b>'+t.a+'</b><small>'+(t.id===t.h?'Original':'Reply')+' '+t.id+'</small></div><div class="score">'+t.q+'<small>X '+t.x+'</small></div></div>').join('')+'</section>').join('');
+ const rows=[['Total relevance',a.q,b.q],['Page score with repeats',a.u,b.u],['Distinct authors',a.n,b.n],['Concentration',a.m+'/9',b.m+'/9'],['Largest share',a.peak+'/3',b.peak+'/3'],['Adjacent repeats',a.r,b.r],['First rank · Alice / Bob',a.first('Alice')+' / '+a.first('Bob'),b.first('Alice')+' / '+b.first('Bob')],['Best score · Alice / Bob',a.best('Alice')+' / '+a.best('Bob'),b.best('Alice')+' / '+b.best('Bob')],['X score total',a.x,b.x]];
+ el('metrics').innerHTML=rows.map(([key,l,r],k)=>'<tr><td>'+key+'</td><td>'+l+'</td><td class="'+(k<8?'good':r<l?'loss':'')+'">'+r+'</td></tr>').join('');
+ el('explain').textContent=!i?'Both orders give X exactly the same score at every rank. Bob gains a position and a stronger tweet. Alice keeps the top spot.':g?'The proposal gains 20.5 standalone points and gives up 3.875 points of X’s adjusted total. Turn on the score lock to see why it matters.':'All six measures would improve, but X’s adjusted total would fall by 3.875. Turn off the score lock to allow this tradeoff.';
+ el('story').textContent=!i?'Four candidates tie at 18.046875. Input order gives Alice the second slot and Bob the third. We can break those ties differently.':'Bob and Carol each use their first author slot on a reply to Alice’s strongest tweet. Both lose that thread. The penalty still applies to their other tweets.';
+ el('inputs').innerHTML=pool.map(t=>'<tr>'+[t.a+' '+t.id,t.h,t.s,t.q,t.d,t.x,x.includes(t)?(y.includes(t)?'Both':'X'):y.includes(t)?'Proposal':'—'].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+}
+el('ties').onclick=()=>draw(0);el('clear').onclick=()=>draw(1);el('lock').onchange=()=>draw(mode);draw(0)
+</script></html>

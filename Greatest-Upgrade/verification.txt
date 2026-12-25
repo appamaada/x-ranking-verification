@@ -1,0 +1,46 @@
+Build completed successfully (32 jobs).
+'ThreadChoice.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Pointwise.best_safe_upgrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Three.options' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Three.rule_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Three.individual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Three.no_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Three.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Three.Sorted.sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Three.Sorted.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Three.Sorted.individual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Three.Sorted.no_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Three.Sorted.upgrades' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Three.Sorted.totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Three.Sorted.no_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Four.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Four.policy_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Four.priority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Four.no_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Four.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Four.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Four.no_greatest_even_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Four.no_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Four.policy_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Four.independent_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Rigid.anchored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Rigid.loser' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Rigid.exists_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Rigid.winner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Rigid.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Rigid.no_ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreadChoice.Rigid.same_tweets' depends on axioms: [propext, Classical.choice, Quot.sound]
+rustc 1.88.0 (6b00bc388 2025-06-23)
+Witness totals (Thread Choice, false, true) 22 32 30 -> 22 32 33.
+Switching to the new best assignment drops B from second to third and from 10 to 4.
+Scores 0 through 5 passed 279936 profiles, 18020880 strict changes, 12201 active profiles (U,V,W = [12201, 0, 0]), 358525 entries and 285024 exits.
+Tie and threshold cases passed 307328 profiles, 28043680 strict changes, 51238 active profiles (U,V,W = [33358, 16585, 1295]), 420398 entries and 1141936 exits.
+Ordered IDs match Lean on 1276 three-author fixtures.
+Witness totals (Thread Choice, local, conditional) 35 55 53 -> 35 55 56.
+Choosing each unique best assignment would drop author 2's displayed score 10 -> 4.
+Scores 0 through 4 passed 390625 profiles, 12500000 strict changes, 70 active profiles, 1668 entries and 3360 exits.
+Thresholds around the witness passed 29160 profiles, 539460 strict changes, 1632 active profiles, 9840 entries and 21528 exits.
+Ordered IDs match Lean on 384 four-author fixtures.
+The interactive demo matched the seven-tweet fixtures. Simulated control tests passed.
+Verification passed.

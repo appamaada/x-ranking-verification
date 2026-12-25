@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The price of protecting authors</title>
+<style>
+:root{--ink:#172e31;--sub:#485e5f;--line:#c8d3ce;--teal:#006556;--pale:#dbf4ea;--warm:#974614;--peach:#ffebda}
+*{box-sizing:border-box}
+body{margin:0;background:#f8f8f4;color:var(--ink);font:17px/1.53 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(840px,92%);margin:clamp(20px,5vw,68px) auto}
+header,section{margin-bottom:42px}
+h1,h2,.big{font:normal clamp(37px,7vw,68px)/1.07 Georgia,serif;letter-spacing:-.043em;margin:.22em 0}
+h2{font-size:clamp(29px,4vw,40px)}
+h3,p{margin:10px 0}
+header p{max-width:660px;font-size:1.12em}
+p{max-width:76ch}
+.kicker{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:760;color:var(--teal)}
+section{border-top:1px solid var(--ink);padding-top:22px}
+.panel{padding:clamp(12px,3vw,24px);background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:18px}
+button,select{font:inherit;background:#fff;color:inherit;padding:8px 13px;border:1px solid #879d99;border-radius:9px;min-height:44px;cursor:pointer}
+button[aria-pressed=true],.primary{background:var(--teal);color:white;border-color:var(--teal)}
+button:disabled{opacity:.42;cursor:default}
+button:not(:disabled):hover,summary:hover{box-shadow:0 0 0 2px var(--line)}
+:focus-visible{outline:3px solid #3667d1;outline-offset:3px}
+.flex,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.flex{justify-content:space-between}
+.small,label,summary,.actions{font-size:14px;font-weight:630}
+.muted{color:var(--sub);font-size:.9em}
+.two,.three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.three{grid-template-columns:1fr 1.3fr 1.4fr}
+select{display:block;width:100%;margin-top:5px}
+table{width:100%;border-collapse:collapse;font-size:.93em;margin:12px 0}
+th,td{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}
+td:last-child,th:last-child{text-align:right}
+th{font-size:13px;font-weight:650;color:var(--sub)}
+td.up{font-weight:bold;background:var(--peach);color:var(--warm)}
+.match{background:#f6f7f4;padding:12px;border-radius:10px;border:1px solid transparent}
+.match.green{background:var(--pale);border-color:#b4d9ce}
+.match div{display:flex;justify-content:space-between;align-items:baseline;gap:3px;flex-wrap:wrap}
+.match strong{font-size:25px}
+.note{padding:12px 15px;border-left:3px solid var(--teal);background:#f3f8f6;margin:16px 0 0}
+input[type=range]{width:100%;margin:4px 0;height:32px;accent-color:var(--teal);cursor:pointer}
+input[type=number]{font:inherit;font-weight:650;width:5em;padding:8px 4px 8px 10px;border:1px solid #879d99;border-radius:8px;background:#fafbf8;color:var(--ink)}
+.entries input{max-width:22vw}.control{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+.big{font-size:clamp(36px,6vw,54px);color:var(--teal)}
+.track{background:#e2ebe7;border-radius:4px;height:13px;margin:6px 0 12px}
+.fill{height:100%;background:var(--teal);border-radius:4px}
+.track.alt{background:#b56b38}
+summary{cursor:pointer;padding:12px 0}
+details{margin-top:15px;border-top:1px solid var(--line)}
+.hi{font-weight:730;background:var(--pale)}
+#grid{max-height:330px;overflow:auto}
+#grid th{position:sticky;top:0;background:white}
+footer{padding:20px 0;border-top:1px solid var(--line)}
+@media(max-width:540px){
+body{font-size:16px}.three{grid-template-columns:1fr 1.3fr;gap:9px}.three label:last-child{grid-column:span 2}
+.two{gap:7px}.match{font-size:14px;padding:8px}.actions{gap:5px}button{padding:7px 10px}
+th,td{padding:9px 3px}#grid table{font-size:13px}.note{padding:10px}
+}
+</style>
+</head>
+<body><main>
+<header>
+<div class="kicker">A ranking experiment · Thread Choice</div>
+<h1>The price of protecting authors</h1>
+<p>Can a better tweet hurt its author? Yes, if the feed always takes the highest total score. Try changing one tweet to see why.</p>
+</header>
+<noscript>This experiment needs JavaScript enabled.</noscript>
+<section>
+<div class="kicker">01 &nbsp; Two authors</div>
+<h2>One more point for the feed</h2>
+<p>Show two tweets, one per thread, with as many authors as possible. Each number is a tweet’s standalone relevance score. Only Sacha’s reply in Y changes.</p>
+<div class="panel">
+<div class="flex">
+<strong>Sacha’s reply</strong>
+<div class="actions" role="group" aria-label="Score of Sacha’s reply">
+<button id="before" aria-pressed="false">Before · 1</button>
+<button id="after" aria-pressed="true">After · 4</button>
+</div></div>
+<table aria-label="Standalone tweet scores"><thead><tr><th>Author</th><th>Thread X</th><th>Thread Y</th></tr></thead>
+<tbody><tr><td>Sacha</td><td>10</td><td class="up" id="reply">4</td></tr>
+<tr><td>Ada</td><td>9</td><td>2</td></tr></tbody></table>
+<div class="two">
+<div class="match"><div class="small">Highest total <strong id="best"></strong></div><div id="r1"></div><div id="r2"></div></div>
+<div class="match green"><div class="small">Thread Choice <strong>12</strong></div><div>1. Sacha · X <b>10</b></div><div>2. Ada · Y <b>2</b></div></div>
+</div>
+<p class="note" id="why" aria-live="polite"></p>
+</div>
+<p>Thread Choice gives priority to the strongest tweet that can still fit on a page with maximum author coverage. Here Sacha keeps the 10. Even if we could arrange the tweets in any order, switching to the higher total would cut Sacha’s displayed score from 10 to 4.</p>
+</section>
+<section>
+<div class="kicker">02 &nbsp; A provably better tie-break</div>
+<h2>Two tens, seven points apart</h2>
+<p>Give Sacha two 10s. Picking the lower ID in X leaves Ada just 2 in Y. Picking Sacha’s 10 in Y frees up X for Ada’s 9. Both authors keep their places.</p>
+<div class="panel">
+<div class="flex"><strong>Try your own scores</strong><button id="resetPair">Reset example</button></div>
+<table class="entries" aria-label="Change the scores from 0 to 99">
+<thead><tr><th>Author</th><th>Thread X</th><th>Thread Y</th></tr></thead>
+<tbody><tr><td>Sacha</td><td><input aria-label="Sacha X" type="number" min="0" max="99" id="ax" value="10"></td><td><input aria-label="Sacha Y" type="number" min="0" max="99" id="ay" value="10"></td></tr>
+<tr><td>Ada</td><td><input aria-label="Ada X" type="number" min="0" max="99" id="bx" value="9"></td><td><input aria-label="Ada Y" type="number" min="0" max="99" id="by" value="2"></td></tr></tbody></table>
+<div class="two">
+<div class="match"><div class="small">Thread Choice <strong id="baseSum"></strong></div><div id="baseA"></div><div id="baseB"></div></div>
+<div class="match green"><div class="small">Best Pair <strong id="pairSum"></strong></div><div id="pairA"></div><div id="pairB"></div></div>
+</div>
+<p class="note" aria-live="polite" id="outcome"></p>
+</div>
+<p><b>Best Pair</b> gives the author with the highest score their strongest tweet. If they have two equally strong tweets, it picks the one that lets the other author score more. Here the original IDs put Sacha ahead of Ada on ties, then X ahead of Y for each author.</p>
+<p>Lean checked a precise claim for these four tweets. Require the total to be at least as high as Thread Choice’s on <em>every</em> nonnegative input. Among rules that do this and keep both guarantees, Best Pair earns the highest possible total on <em>each</em> input. Without the condition on every input, the first example shows why that result fails.</p>
+</section>
+<section>
+<div class="kicker">03 &nbsp; More authors</div>
+<h2>How much could the rule give up?</h2>
+<p>Give each author two tweets. Author 1 can use thread 1 or 2, author 2 can use 2 or 3, and the last author can wrap around to thread 1. We need one tweet per author and thread.</p>
+<p>Only two assignments fit. Everyone takes their own thread, or everyone takes the next one. Moving one author over forces the next to move too, all the way around.</p>
+<div class="panel">
+<div class="three">
+<label>Authors (K)<select id="k"><option>2</option><option>3</option><option selected>5</option><option>10</option><option>35</option><option>100</option></select></label>
+<label>Top score (H)<select id="h"><option>250</option><option selected>1000</option><option>1000000</option><option>1000000000</option></select></label>
+<label>Initial page<select id="side"><option value="0">Own threads</option><option value="1">Next threads</option></select></label>
+</div>
+<div class="flex control">
+<label for="step" id="count"></label>
+<div class="actions"><button id="back" aria-label="Previous step">Back</button><button class="primary" id="next">Next</button><button id="end">Finish</button></div>
+</div>
+<input type="range" min="0" max="4" value="1" id="step" aria-label="Number of tweets improved">
+<div aria-live="polite" aria-atomic="true">
+<p class="note" id="change"></p>
+<div class="flex"><div><div class="big" id="ratio"></div><div class="small">of the best total kept</div></div>
+<div><strong id="floor"></strong><div class="muted">Guaranteed floor</div></div></div>
+</div>
+<div style="margin-top:20px">
+<div class="flex small"><span id="kept"></span><span id="sum1"></span></div>
+<div class="track" aria-hidden="true"><div class="fill" id="bar"></div></div>
+<div class="flex small"><span id="other"></span><span id="sum2"></span></div>
+<div class="track alt" aria-hidden="true"></div>
+</div>
+<details open><summary>Compare each author’s tweet and rank</summary>
+<div class="muted">Each cell shows thread, score and rank. The highlighted author just improved a tweet.</div>
+<div id="grid" tabindex="0" role="region" aria-label="Tweet scores and ranks"><table>
+<thead><tr><th>Author</th><th>Kept</th><th>Other page</th></tr></thead>
+<tbody id="rows"></tbody></table></div></details>
+</div>
+<p>Start at zero raises. Both pages tie. Any deterministic rule has to choose one. Now raise a tweet on the other page at each step. If distinct authors appear in descending score order, switching pages would move the improving author down one spot. So the rule must stay with its first choice at every step.</p>
+<p>Try <b>Finish</b>, then increase H. The kept page has one huge score. The other page has K scores close to H. The fraction kept approaches <b>1/K</b> from above, whichever page the rule chose first.</p>
+</section>
+<section>
+<div class="kicker">04 &nbsp; What the proof says</div>
+<h2>A worst-case guarantee</h2>
+<p>Let M be the maximum number of distinct authors that fit. With M positive and scores nonnegative, Thread Choice keeps <b>at least 1/M</b> of the best total among pages with that many authors, the same size limit and no repeated threads.</p>
+<p>In the experiment, M equals K. No deterministic rule can promise more across every such input if it protects improving authors and sorts fully distinct pages by descending score. At every step, a switch would cost the improving author one position.</p>
+<details><summary>What if we allow any display order?</summary>
+<p>The Sacha example still rules out always maximizing the total while protecting scores. For two slots, even the one-half guarantee is sharp. Give both authors a score of H in thread Y and zero in X. One of them gets Y. Raise that author’s X tweet to H minus one. Their displayed score cannot drop, so they must keep Y.</p>
+<p>The total stays H. Swapping gives 2H minus one. The ratio tends to one half regardless of order.</p><p>On these cycles alone, there’s a way to keep at least half for <em>every</em> size. Fix the order of authors. Each votes for the assignment giving them their higher score, with that score as their voting weight. Choose the larger vote total, breaking ties consistently. The winner gets at least half the sum of everyone’s personal bests. Improving a tweet cannot lower the author’s displayed score, and the order never changes.</p>
+<p>Lean checked that one half is sharp on cycles with this freedom. The optimal guarantee for completely general pools with more than two places and arbitrary ordering remains open here.</p></details>
+</section>
+<footer class="muted">These are constructed examples. Relevance means the sum of standalone scores. Eligibility, authors, threads and tie keys stay fixed while scores change. The two protections are maximum author coverage at every prefix and no worse first rank or best displayed score when only that author’s scores rise.</footer>
+</main>
+<script>
+function cycle(k,h,shift,n){
+  const first=shift?k-1:0, last=shift?0:k-1;
+  const order=[first,...Array.from({length:k-2},(_,i)=>i+1),last];
+  const rows=order.map((id,i)=>({
+    id:id+1, current:1+(id+shift)%k, other:1+(id+1-shift)%k,
+    score:i===0?h:k-1-i, rank:i+1,
+    alt:i===k-1?h:i<n?h-i-1:i===0?0:k-1-i
+  }));
+  [...rows].sort((a,b)=>b.alt-a.alt).forEach((a,i)=>a.newRank=i+1);
+  const sum=key=>rows.reduce((s,a)=>s+a[key],0);
+  return {rows,kept:sum('score'),alternative:sum('alt'),changed:rows[n-1]};
+}
+const el=id=>document.getElementById(id);
+const put=(id,t)=>el(id).textContent=t;
+const fmt=x=>x.toLocaleString('en-US');
+function pairs(s) {
+  const [ax,ay,bx,by]=s, first=s.indexOf(Math.max(...s));
+  const order=[first,3-first];
+  const aFirst=Math.max(ax,ay)>=Math.max(bx,by);
+  const best=aFirst ? (ax>ay || (ax===ay && by>=bx) ? [0,3] : [1,2])
+                    : (by>bx || (by===bx && ax>=ay) ? [3,0] : [2,1]);
+  const total=ids=>s[ids[0]]+s[ids[1]];
+  return {order,best,base:total(order),newSum:total(best),max:Math.max(ax+by,ay+bx)};
+}
+const inputs=['ax','ay','bx','by'];
+function drawPair(){
+  const s=inputs.map(id=>Number(el(id).value));
+  if (inputs.some((id,i)=>el(id).value===''||!Number.isInteger(s[i])||s[i]<0||s[i]>99)){
+    for(const id of ['baseA','baseB','pairA','pairB','baseSum','pairSum']) put(id,'–');
+    put('outcome','Enter four whole numbers from 0 to 99.');return;
+  }
+  const {order,best,base,newSum,max}=pairs(s);
+  function paint(id,p,total) {
+    put(id+'Sum',total);
+    p.forEach((v,i)=>{el(id+(i?'B':'A')).innerHTML=(i+1)+'. '+(v<2?'Sacha':'Ada')+' · '+(v%2?'Y':'X')+' <b>'+s[v]+'</b>';});
+  }
+  paint('base',order,base);paint('pair',best,newSum);
+  put('outcome',(newSum>base?'Best Pair gains '+(newSum-base)+(newSum-base===1?' point. ':' points. '):'The two rules tie. ')+
+    (max===newSum?'It reaches the best possible total for these scores.':'The best total here is '+max+'. Reaching it would require a loss on another input or a broken guarantee.'));
+}
+for(const id of inputs) el(id).oninput=drawPair;
+el('resetPair').onclick=()=>{inputs.forEach((id,i)=>el(id).value=[10,10,9,2][i]);drawPair()};
+drawPair();
+function reply(after){
+  for(const id of ['before','after']) el(id).setAttribute('aria-pressed',String((id==='after')===after));
+  put('reply',after?4:1);
+  put('best',after?13:12);
+  el('r1').innerHTML=after?'1. Ada · X <b>9</b>':'1. Sacha · X <b>10</b>';
+  el('r2').innerHTML=after?'2. Sacha · Y <b>4</b>':'2. Ada · Y <b>2</b>';
+  put('why',after?'The highest total rises from 12 to 13. Sacha falls from first to second and loses six displayed points, all because one reply improved.':'Both rules pick the same tweets. Taking Sacha’s 10 and Ada’s 2 beats the other pair’s 9 plus 1.');
+}
+function draw(){
+  const k=+el('k').value,h=+el('h').value,s=+el('side').value,n=+el('step').value;
+  const {rows,kept,alternative,changed:a}=cycle(k,h,s,n);
+  const percent=100*kept/alternative;
+  put('count',n+' of '+(k-1)+' raises');
+  el('back').disabled=n===0;
+  el('next').disabled=el('end').disabled=n===k-1;
+  put('change',n?'Author '+a.id+' improves their tweet in thread '+a.other+' from '+fmt(n===1?0:a.score)+' to '+fmt(a.alt)+'. Switching pages would move them from rank '+a.rank+' to '+a.newRank+'. The rule must keep its page.':'The two totals tie. Pick either initial page, then press Next to improve one tweet.');
+  put('ratio',percent.toFixed(3)+'%');
+  put('floor','1/'+k+' ≈ '+(100/k).toFixed(3)+'%');
+  put('kept',s?'Kept · next threads':'Kept · own threads');
+  put('other',s?'Other · own threads':'Other · next threads');
+  put('sum1',fmt(kept));put('sum2',fmt(alternative));
+  el('bar').style.width=percent+'%';
+  el('rows').innerHTML=rows.map(r=>'<tr'+(r===a?' class="hi"':'')+'><td>'+r.id+'</td><td>'+r.current+' · '+fmt(r.score)+' · #'+r.rank+'</td><td>'+r.other+' · '+fmt(r.alt)+' · #'+r.newRank+'</td></tr>').join('');
+  const hi=el('rows').querySelector('.hi');
+  el('grid').scrollTop=hi?Math.max(0,hi.offsetTop-el('rows').offsetTop-80):0;
+}
+el('before').onclick=()=>reply(false);
+el('after').onclick=()=>reply(true);
+el('k').onchange=()=>{el('step').max=+el('k').value-1;el('step').value=0;draw()};
+el('side').onchange=el('h').onchange=el('step').oninput=draw;
+el('back').onclick=()=>{el('step').stepDown();draw()};
+el('next').onclick=()=>{el('step').stepUp();draw()};
+el('end').onclick=()=>{el('step').value=el('step').max;draw()};
+reply(true);draw();
+</script>
+</body></html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can we take the better feed?</title>
+<style>
+:root{--ink:#172e31;--sub:#435b5b;--green:#006556;--pale:#e1f4ec;--edge:#c9d4ce;--orange:#973e10;--warm:#ffebdb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f8f8f4;font:17px/1.53 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{width:min(920px,93%);margin:clamp(20px,5vw,60px) auto}
+header,section{margin-bottom:38px}h1,h2,.big{font:normal clamp(40px,6.6vw,67px)/1.07 Georgia,serif;letter-spacing:-.043em;margin:12px 0}
+h2{font-size:clamp(30px,4vw,41px)}p{max-width:76ch;margin:12px 0}.eyebrow{font-size:12px;font-weight:750;color:var(--green);letter-spacing:.13em;text-transform:uppercase}
+section,footer{border-top:1px solid var(--ink);padding-top:23px}
+.panel{padding:clamp(12px,2.4vw,24px);background:white;border:1px solid var(--edge);border-radius:16px;margin-top:18px}
+table{width:100%;border-collapse:collapse;font-size:.95em;text-align:left}td,th{padding:9px 5px;border-bottom:1px solid var(--edge)}td:not(:first-child),th:not(:first-child){text-align:center}
+th,small,footer,summary{font-size:14px;color:var(--sub)}summary{font-weight:700;cursor:pointer;padding:14px 0;color:var(--green)}details{border-bottom:1px solid var(--edge)}
+button,input{font:inherit;font-weight:600;min-height:44px;background:white;color:inherit;border:1px solid #879d99;border-radius:8px}button{font-size:15px;cursor:pointer;padding:8px 14px}button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}button:hover{box-shadow:0 0 0 2px var(--edge)}:focus-visible{outline:3px solid #2655bd;outline-offset:3px}
+input[type=number]{width:min(100%,4.5em);padding:3px;text-align:center}input[type=range]{width:100%;accent-color:var(--green);cursor:pointer;margin:1px 0}
+#matrix{table-layout:fixed}#matrix td:first-child,#matrix th:first-child{width:24%}.hi,#matrix .hi input{background:var(--warm);color:var(--orange)}.win{background:var(--pale);color:var(--green);font-weight:bold}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.actions{display:flex;gap:7px;flex-wrap:wrap}.control{margin-top:20px}.small{color:var(--sub);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}.card{border:1px solid var(--edge);border-radius:11px;padding:14px;background:#fafbf8}
+.card.best{background:var(--pale);border-color:#72ad99}.card h3{margin:0;font:650 15px/1.3 system-ui,sans-serif}.big{font-size:46px;color:var(--green);margin:7px 0 11px}.row{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:6px 0;font-size:15px;border-top:1px solid #172e311a}.self{color:var(--orange);font-weight:660}
+.note{padding:14px 16px;border-left:3px solid var(--orange);background:var(--warm);margin:18px 0 0;max-width:none}
+#desc{background:var(--pale);border-left-color:var(--green)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:15px}.pair article{border-top:1px solid var(--edge);padding-top:12px}.pair h3{margin:4px 0}li{margin:6px 0}.math{font:italic 24px/1.4 Georgia,serif}
+@media(max-width:680px){body{font-size:16px}.cards,.pair{grid-template-columns:1fr}.row{font-size:15px;padding:4px 0}.card{padding:10px 12px}.card>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:8px}.big{font-size:32px;margin:0 0 6px}th,td{font-size:14px;padding:8px 2px}.actions{gap:4px}button{font-size:14px;padding:7px 9px}}
+</style></head>
+<body><main>
+<header><div class="eyebrow">Thread Choice · An impossibility proof</div>
+<h1>Can we take the better feed?</h1>
+<p>Two ranking rules can each protect authors and improve on the same baseline. Picking the higher-scoring page each time can still punish someone for writing a better tweet.</p></header>
+<noscript>Enable JavaScript to change the scores. The proof below also works on paper.</noscript>
+<section>
+<div class="eyebrow">01 &nbsp; Seven tweets</div>
+<h2>Improve just one reply</h2>
+<p>Three people, three threads, three places. Each person and each thread must appear once. Sacha has a tweet in every thread. The highlighted one is a reply in Z.</p>
+<div class="panel">
+<table id="matrix" aria-label="Tweet scores, editable from 0 to 99">
+<thead><tr><th>Author</th><th>Thread X</th><th>Thread Y</th><th>Thread Z</th></tr></thead>
+<tbody><tr><td>Ada</td><td><input type="number" min="0" max="99" id="s0" value="20" aria-label="Ada X"></td><td><input type="number" min="0" max="99" id="s1" value="20" aria-label="Ada Y"></td><td>—</td></tr>
+<tr><td>Sacha</td><td><input type="number" min="0" max="99" id="s2" value="10" aria-label="Sacha X"></td><td><input type="number" min="0" max="99" id="s3" value="0" aria-label="Sacha Y"></td><td class="hi"><input type="number" min="0" max="99" id="s4" value="1" aria-label="Sacha Z"></td></tr>
+<tr><td>Ben</td><td><input type="number" min="0" max="99" id="s5" value="9" aria-label="Ben X"></td><td>—</td><td><input type="number" min="0" max="99" id="s6" value="2" aria-label="Ben Z"></td></tr></tbody></table>
+<div class="flex control"><b>Two proof inputs</b>
+<div class="actions"><button id="before" aria-pressed="true">Before · 1</button><button id="after" aria-pressed="false">After · 4</button></div></div>
+<p class="small">Try both buttons, then edit any score. The buttons restore all seven example scores. A dash means no tweet exists. Zero is a real score.</p>
+<div class="cards" id="cards"></div>
+<p class="note" id="desc" role="status"></p>
+<details><summary>Which other pages were possible?</summary>
+<table aria-label="All assignments"><thead><tr><th>Assignment</th><th>Ada</th><th>Sacha</th><th>Ben</th><th>Total</th></tr></thead><tbody id="options"></tbody></table>
+<p class="small">Letters identify threads. These are all three feasible assignments. Each rule sorts its chosen tweets by score. Ties use fixed IDs, in the order you read the score table from left to right, then top to bottom.</p>
+</details>
+</div>
+</section>
+<section>
+<div class="eyebrow">02 &nbsp; The contradiction</div>
+<h2>Two wins that cannot coexist</h2>
+<p>For the two original inputs, Rule A wins before and Rule B wins after. In each column the winner also achieves the highest total of any feasible assignment.</p>
+<div class="panel"><table aria-label="Scores at the two proof inputs">
+<thead><tr><th>Policy</th><th>Before</th><th>After</th></tr></thead>
+<tbody><tr><td>Thread Choice</td><td>22</td><td>22</td></tr>
+<tr><td>Rule A</td><td class="win">32</td><td>32</td></tr>
+<tr><td>Rule B</td><td>30</td><td class="win">33</td></tr>
+<tr><td>If we take the winner</td><td>Sacha gets 10</td><td class="hi">Sacha gets 4</td></tr>
+</tbody></table>
+<p class="note"><b>Only Sacha’s reply improved.</b> Combining the winners replaces Sacha’s 10 with a 4 and moves Sacha from second to third. Even putting Sacha first would leave the score loss.</p></div>
+<p>Any rule at least as good as every safe upgrade must reach both 32 and 33. Those totals force the two incompatible assignments. That rules out even a completely different algorithm that we have yet to invent.</p>
+<details><summary>How do we know both rules are safe?</summary>
+<p>The proof checks every rational score profile on these seven tweets. Both rules keep maximum author coverage at each cutoff. An author who improves one or more scores cannot lose rank or displayed score. Each rule even matches or beats each author’s baseline score on every input.</p>
+<p>Both follow Thread Choice unless Ada’s two tweets tie for the highest score. At that tie, Thread Choice takes Ada X, Sacha Y and Ben Z. Call that assignment U. The two other assignments V and W are listed above.</p>
+<p>Rule A takes V if Sacha’s X is at least as good as Y. Otherwise it keeps U. Rule B uses a fixed threshold of 5 to make a different safe choice. It checks the following conditions in order and takes the first match.</p>
+<ol>
+<li>Take U if Sacha X is below Sacha Y or at most 5.</li>
+<li>Take V if Ben Z is at most Sacha Y, if Sacha Z exceeds 5, or if both Ben scores are at most Sacha Z.</li>
+<li>Take W if Sacha Y ≤ Sacha Z &lt; Ben X and Ben Z ≤ Ben X.</li>
+<li>Otherwise take U.</li></ol>
+<p>The threshold is part of one constructed proof example. It has no meaning for the live X service. These rules demonstrate why a universal winner is impossible.</p>
+</details>
+</section>
+<section>
+<div class="eyebrow">03 &nbsp; When an upgrade is possible</div>
+<h2>What happens without ties?</h2>
+<p>Change Ada’s Y score from 20 to 19. The two upgrades now agree with Thread Choice. There’s a reason that holds far beyond this example.</p>
+<div class="pair">
+<article><h3>Any number of authors</h3><p>Suppose the page fits all eligible authors exactly once. If no selected tweet ties another tweet by its author, every safe rule that always matches or beats the baseline total must choose exactly the same tweets. The order can differ.</p></article>
+<article><h3>Separate conversations</h3><p>For two independent groups, each with two authors and two threads, Best Pair within each group is optimal among rules that choose each group’s tweets independently. The final display order may depend on all the scores.</p></article>
+</div>
+<details><summary>Why an improvement needs a tie</summary>
+<p>Freeze the tweets chosen by Thread Choice. Raising their scores cannot change that set. Any different assignment must cost at least one author something. To cover the loss, it must give someone else a better tweet.</p>
+<p>Raise the baseline tweet of that second author a little, keeping it below the better tweet. The competing rule cannot revert to the baseline, because that would punish the person who just improved. Repeat. Each step raises the baseline total by a fixed positive amount, yet each raised score stays below the original maximum. That cannot continue forever.</p>
+<p>The proof uses a finite pool and exact nonnegative rational scores. The no-loss condition must hold on all profiles, not just the two on screen.</p>
+</details></section>
+<footer>Relevance is the sum of standalone tweet scores. All examples are synthetic. The proof holds the candidate pool, eligibility, authors, threads, IDs and page limit fixed. A later reranking step would need a separate check.</footer>
+</main><script>
+const sets=[[0,3,6],[1,2,6],[1,4,5]];
+const names=['Ada','Ada','Sacha','Sacha','Sacha','Ben','Ben'];
+const threads='XYXYZXZ';
+const sample=z=>[20,20,10,0,z,9,2];
+const total=(s,xs)=>xs.reduce((v,i)=>v+s[i],0);
+function feeds(s){
+ const order=[0,1,2,3,4,5,6].sort((a,b)=>s[b]-s[a]||a-b);
+ let pool=sets.slice();
+ for(const i of order){
+   const keep=pool.filter(x=>x.includes(i)); if(keep.length)pool=keep;
+ }
+ const U=0,V=1,W=2;
+ let base=sets.indexOf(pool[0]), p=base,q=base;
+ const [ax,ay,bx,by,bz,cx,cz]=s;
+ if(ax===ay && Math.max(...s)===ax){
+   p=by<=bx?V:U;
+   q=bx<by||bx<=5?U : cz<=by||bz>5||(cx<=bz&&cz<=bz)?V : by<=bz&&bz<cx&&cz<=cx?W:U;
+ }
+ return [base,p,q].map(k=>order.filter(i=>sets[k].includes(i)));
+}
+const el=id=>document.getElementById(id);
+function paint(){
+ const s=Array.from({length:7},(_,i)=>+el('s'+i).value);
+ const preset=z=>sample(z).every((v,i)=>s[i]===v);
+ for(const [id,z] of [['before',1],['after',4]])el(id).setAttribute('aria-pressed',String(preset(z)));
+ if(s.some((x,i)=>!Number.isInteger(x)||x<0||x>99||el('s'+i).value==='')){
+   el('cards').innerHTML=''; el('options').innerHTML='';
+   el('desc').textContent='Enter seven whole numbers between 0 and 99.';return;
+ }
+ const pages=feeds(s), totals=pages.map(xs=>total(s,xs));
+ const opt=Math.max(...sets.map(xs=>total(s,xs)));
+ el('cards').innerHTML=pages.map((page,k)=>'<article class="card'+(totals[k]===opt?' best':'')+'"><div><h3>'+['Thread Choice','Rule A','Rule B'][k]+'</h3><div class="big">'+totals[k]+'</div></div>'+
+ page.map((i,j)=>'<div class="row'+(names[i]==='Sacha'?' self':'')+'"><span>'+(j+1)+'. '+names[i]+' · '+threads[i]+'</span><b>'+s[i]+'</b></div>').join('')+'</article>').join('');
+ el('options').innerHTML=sets.map((x,k)=>'<tr><td>'+'UVW'[k]+'</td>'+x.map(i=>'<td>'+threads[i]+'</td>').join('')+'<td class="'+(total(s,x)===opt?'win':'')+'">'+total(s,x)+'</td></tr>').join('');
+ el('desc').textContent=preset(1)?'Rule A reaches 32. Sacha is second with 10. Now try After.':preset(4)?'Rule B reaches 33. Choosing it after Rule A would drop Sacha from 10 to 4, even as the reply improves.':'The best feasible total is '+opt+'. '+(s[0]===s[1]&&s[0]===Math.max(...s)?'Ada’s tweets tie at the top. The rules can choose different assignments.':'Without a tie at the top for Ada, these two rules follow Thread Choice.');
+}
+function setProfile(z){sample(z).forEach((v,i)=>el('s'+i).value=String(v));paint()}
+el('before').onclick=()=>setProfile(1);
+el('after').onclick=()=>setProfile(4);
+for(let i=0;i<7;i++)el('s'+i).oninput=paint;
+paint();
+</script></body></html>
