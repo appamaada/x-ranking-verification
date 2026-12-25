@@ -1,6 +1,6 @@
 # The reply paradox
 
-*By [Sacha](https://github.com/appamaada) and OpenAI Codex. [Reviewed by Claude](#ai-review).*
+*By [Sacha](https://github.com/appamaada) and OpenAI Codex. [Reviewed by Claude Opus 5.6](#ai-review).*
 
 ## TL;DR
 
