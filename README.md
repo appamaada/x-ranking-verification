@@ -4,11 +4,9 @@
 
 ## TL;DR
 
-**The problem.** X lets only your top tweet keep its full score and marks down the rest. When a repost or reply takes the top spot, your original gets marked down. X then marks down the repost or reply too, for not being an original. A consequence of this is that **you can end up with two lower scores instead of one high one.** In X’s current algorithm, this behaviour [first appears in the 13 August 2026 release](#the-august-change-that-caused-it).
+**The problem.** X lets only your top tweet keep its full score and marks down the rest. When a repost or reply takes the top spot, your original gets marked down. X then marks down the repost or reply too, for not being an original. A consequence of this is that **you can end up with two lower scores instead of one high one.** In the main feed, your highest score can fall by [as much as 25%](#why-exactly-25) for a reader who follows you. In X’s current algorithm, this behaviour [first appears in the 13 August 2026 release](#the-august-change-that-caused-it).
 
 **How we found it.** Each tweet has a starting score, X’s estimate of its appeal to one reader, and a final score after these penalties. Building on [Asher Feldman’s Lean formalization](https://asherfeldman.com/blog/x-algorithm/) of X’s algorithm, we asked whether raising one tweet’s starting score could ever lower the highest final score among all its author’s tweets. By reasoning about how the two penalties interact, we discovered that the order in which X applies them makes precisely that possible. We [reproduced it in Rust](Reply-Paradox/README.md#reproducing-it-from-probabilities), then used Lean to prove it and verify our proposed fix.
-
-**In X’s published scorer, posting a reply or repost can cut the highest final score among all your tweets by 25% for a reader who follows you.** This can happen when the new tweet’s starting score is level with your best original’s, or less than a third ahead. It can also happen with a reply or repost you’ve already posted, if X raises its starting score. 25% is [the exact worst case](#why-exactly-25) in our model of the main For You scoring step.
 
 **The fix.** We’ve proved in Lean, for [an exact model](#what-formal-verification-established) of X’s scoring step, that X can show at least as many different authors as it does now and still guarantee that neither posting another tweet nor raising one tweet’s starting score ever lowers your highest final score. We [proposed it to X](https://github.com/xai-org/x-algorithm/pull/310) on 25 December 2026.
 
@@ -74,7 +72,9 @@ That can push another author down. Say you have an original at 10 and a reply at
 
 ## Why exactly 25%?
 
-None of your tweets can finish above your highest starting score. Raise any one of those starting scores, or post another tweet, and the new leader starts at least as high as the old one. It escapes the repetition penalty and keeps at least 75% of its points.
+In X’s published scorer, posting a reply or repost can cut the highest final score among all your tweets by 25% for a reader who follows you. This can happen when the new tweet’s starting score is level with your best original’s, or less than a third ahead. It can also happen with a reply or repost you’ve already posted, if X raises its starting score.
+
+**That’s the worst case in our model of the main For You scoring step.** None of your tweets can finish above your highest starting score. Raise any one of those starting scores, or post another tweet, and the new leader starts at least as high as the old one. It escapes the repetition penalty and keeps at least 75% of its points.
 
 So your best final score must retain at least 75% of its previous value. [Lean checked that bound](Reply-Paradox/ReplyParadox/Bound.lean#L43-L75). The fall from 8 to 6 shows it’s exact.
 
