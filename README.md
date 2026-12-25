@@ -18,7 +18,7 @@ X lets only your top tweet keep its full score and marks down the rest. When a r
 
 We take X’s main objective to be maximizing what it calls [“unregretted user minutes”](https://transparency.x.com/assets/dsa/dsa-sra/dsa-sra-2023/TIUC-DSA-SRA-Report-2023.pdf#page=65), the time you’re glad you spent on X. For You aims to show [recent, relevant tweets](https://help.x.com/en/resources/recommender-systems/for-you-home-timeline-recommendations), balance familiar accounts with new discoveries and give readers enough context to understand replies.
 
-X already [counts distinct authors](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/home-mixer/side_effects/response_diversity_stats_side_effect.rs#L204-L305) near the top of the feed. Its [stated diversity goal](https://committees.parliament.uk/publications/52491/documents/291727/default/#page=19) is to avoid too many consecutive tweets from one author. The distinction matters. Our rule can put more tweets by one author [back to back](#would-x-want-this-change).
+X already [counts distinct authors](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/home-mixer/side_effects/response_diversity_stats_side_effect.rs#L204-L305) near the top of the feed. Its [stated diversity goal](https://committees.parliament.uk/publications/52491/documents/291727/default/#page=19) is to avoid too many consecutive tweets from one author. Our rule usually helps there too. On random feeds, it [reduced back-to-back tweets two to nine times as often as it increased them](#would-x-want-this-change).
 
 ## One spot, three tweets
 
@@ -122,7 +122,9 @@ In its [10 April 2025 response to the UK House of Commons, page 19](https://comm
 
 **The goal is X’s. The guarantee at every cutoff is ours.** Counting authors captures only part of that goal. Compare **A B B A** with **A B A B**. Both lists have the same author count at every cutoff. Only the first puts two tweets by B together.
 
-**Our fix can occasionally add back-to-back tweets.** Take five tweets by three authors.
+**Our fix usually means fewer back-to-back tweets.** In [200,000 random synthetic feeds](First-Slot/back_to_back.py), it changed the scores in 43,451. Among those, back-to-back repeats fell in about 26% and rose in about 3%. Nearly every rise was by a single pair. On longer feeds of 30 to 50 tweets the gap was smaller, but repeats still fell in 7% and rose in 2%. Real feeds could differ.
+
+**It can occasionally add a pair.** Take five tweets by three authors.
 
 | Tweet | Starting score | X’s final score | Our final score |
 |---|---:|---:|---:|
@@ -132,7 +134,7 @@ In its [10 April 2025 response to the UK House of Commons, page 19](https://comm
 | C’s second reply | 30 | 9.84 | 9.84 |
 | B’s original | 19 | 19 | 19 |
 
-X ranks them **C A C B C**. We rank them **C A B C C**. B moves up a place, but C’s last two tweets now sit together. In [200,000 random synthetic feeds](First-Slot/back_to_back.py), our fix changed the scores in 43,451. Among those, back-to-back repeats rose in about 3% and fell in about 26%. Real feeds could differ.
+X ranks them **C A C B C**. We rank them **C A B C C**. B moves up a place, but C’s last two tweets now sit together.
 
 Even the author count can fall after scoring. X [keeps one winner per conversation](After-Scoring/README.md). If the swap lets your original beat Ada’s reply in one thread and you already win another, a page with two authors now has one.
 
