@@ -1,0 +1,20 @@
+# Lean builds
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.trace
+# Local builds and caches
+__pycache__/
+*.pyc
+target/
+node_modules/
+.DS_Store
+# Keep personal exports, third-party datasets and credentials outside Git
+.env
+.env.*
+*.zip
+*.dta
+*.har
+*.pem
